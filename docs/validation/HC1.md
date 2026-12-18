@@ -2,6 +2,8 @@
 
 [Try the offline reviewer](../help.html) · [Measurement plan](../experiment_contracts/HC1.md) · [Aggregate results](../../help-results.json)
 
+This report is the original pilot. See [the seven-game extension](seven.md) for the current findings.
+
 ## What did the helper leave behind?
 
 In development game 114243, 135 SkillCorner picks produced 82 windows. The existing

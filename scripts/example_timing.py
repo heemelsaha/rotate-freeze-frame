@@ -8,7 +8,7 @@ from rotate.screens.timing import compare_pauses
 
 
 def demo(margin):
-    html = (Path(__file__).resolve().parents[1] / "docs/index.html").read_text()
+    html = (Path(__file__).resolve().parents[1] / "docs/timing.html").read_text()
     frames = json.loads(html.split("const frames=")[1].split(";")[0])
 
     def positions(t):

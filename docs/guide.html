@@ -6,18 +6,19 @@
 main,header div{width:min(91%,860px);margin:auto}nav{display:flex;flex-wrap:wrap;gap:18px}a{color:#006960;text-underline-offset:4px}header a{color:#94efc9}
 h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.045em;line-height:1.03}h2{line-height:1.16;letter-spacing:-.03em}section{padding:26px 0;border-bottom:1px solid #9cabaa}pre{background:#10313b;color:#d1fff6;padding:18px;overflow:auto;font-size:15px;border-radius:10px}code{overflow-wrap:anywhere}a:focus-visible,pre:focus-visible{outline:3px solid #dd6c17;outline-offset:5px}strong{color:#984319}footer{padding:24px 0}li{margin:10px 0}
 </style></head><body>
-<header><div><nav aria-label="Review tools"><a href="index.html">ROTATE</a><a href="help.html">Help reviewer</a><a href="film.html">Timing lab</a><a href="https://github.com/heemelsaha/rotate-freeze-frame">GitHub</a></nav>
-<h1>Who covers the corner?</h1>Film review and Python guide · v0.3.0</div></header>
+<header><div><nav aria-label="Review tools"><a href="index.html">ROTATE</a><a href="timing.html">Earlier study</a><a href="help.html">Help reviewer</a><a href="film.html">Timing lab</a><a href="https://github.com/heemelsaha/rotate-freeze-frame">GitHub</a></nav>
+<h1>Who covers the corner?</h1>Film review and Python guide · v0.3.1rc1</div></header>
 <main>
 <section><h2>01 &nbsp; Choose the next clip</h2>
 <p>Open the <a href="help.html">help reviewer</a> and select <strong>No sustained return</strong>. Follow attacker C as defender c helps. Who is closest to C a second later?</p>
 <p>Switch back to All screens. Compare Early and Late. The original defender makes the same move in both. Another defender arrives sooner in Early. Check the passing lane, the game plan and which other attacker that rotation leaves free before recommending a change.</p>
-<p>In one development game, 25 of 36 flagged gaps had no sustained return by two seconds. Use that filter to prioritize replay. The examples here are invented. A gap cannot establish a mistake or the value of a shot.</p></section>
+<p>Across seven games, 141 of 205 flagged gaps had no sustained return by two seconds. Use that filter to prioritize replay. The examples here are invented. A gap cannot establish a mistake or the value of a shot.</p></section>
 <section><h2>02 &nbsp; Install and reproduce a review</h2><p>From a local copy of the <a href="https://github.com/heemelsaha/rotate-freeze-frame">repository</a> in a Python 3.12 virtual environment, run the following.</p>
 <pre tabindex="0">python -m pip install .
+python -m rotate.screens.exposure docs/study_b/help-demo.json review.html --illustrative
 rotate-batch docs/study_b/help-demo.json
 rotate-film docs/study_b/film-demo.json my-review</pre>
-<p>Open my-review/review.html locally. Pick a movement on each court. Reveal the result and change the first pause on Play-04 to 0.88 s. At 2.00 s for the last pause, the two calls now agree.</p></section>
+<p>Open review.html for the help reviewer. The earlier timing exercise is in my-review/review.html. Pick a movement on each court. Reveal the result and change the first pause on Play-04 to 0.88 s. At 2.00 s for the last pause, the two calls now agree.</p></section>
 <section><h2>03 &nbsp; Python API</h2>
 <pre tabindex="0">import json
 from pathlib import Path
