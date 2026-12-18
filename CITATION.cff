@@ -5,8 +5,7 @@ type: software
 authors:
   - family-names: Saha
     given-names: Heemel
-version: 0.3.0
-date-released: 2026-12-18
+version: 0.3.1rc1
 license: MIT
 repository-code: "https://github.com/heemelsaha/rotate-freeze-frame"
 url: "https://heemelsaha.github.io/rotate-freeze-frame/"

@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.3.1rc1 · Local candidate
+
+Seven-game help defence comparison, gap cutoff explorer and a separate timing page.
+
 ## 0.3.0 · December 18, 2026
 
 - Follow the original attacker and the nearest defender after help arrives.
