@@ -1,6 +1,6 @@
 # Release notes
 
-## 0.3.1rc1 · Local candidate
+## 0.3.1rc1 · Release candidate
 
 Seven-game help defence comparison, gap cutoff explorer and a separate timing page.
 

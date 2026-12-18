@@ -2,7 +2,7 @@
 
 **A defender leaves the corner to help on a ball screen. Who covers the corner now?**
 
-[Open the interactive reviewer](docs/help.html) · [Read the findings](docs/validation/seven.md) · [Inspect the measurements](src/rotate/screens/exposure.py)
+[Open the interactive reviewer](https://heemelsaha.github.io/rotate-freeze-frame/help.html) · [Read the findings](docs/validation/seven.md) · [Inspect the measurements](src/rotate/screens/exposure.py)
 
 Play **Late**, then **Early**. Watch the same defender make exactly the same move.
 At one second the corner attacker is 11.7 feet from the nearest defender in one
@@ -41,7 +41,7 @@ Independent human validation remains pending.
 
 ## Coaching application
 
-In [the reviewer](docs/help.html), choose **No sustained return**. Pause at the help frame and play forward. On **No-fill**, ask who could cover the corner, then replay **Early** to see what a different rotation would look like. Check the actual coverage call and passing lane with the staff before assigning responsibility. A flagged gap can be a deliberate trade.
+In [the reviewer](https://heemelsaha.github.io/rotate-freeze-frame/help.html), choose **No sustained return**. Pause at the help frame and play forward. On **No-fill**, ask who could cover the corner, then replay **Early** to see what a different rotation would look like. Check the actual coverage call and passing lane with the staff before assigning responsibility. A flagged gap can be a deliberate trade.
 
 ## Does the pause matter?
 
@@ -51,7 +51,7 @@ The game-resampled interval for the switch rate was 5.9–9.1%. The relative ass
 
 ![Illustrative screen at two pauses](artifacts/figures/matchups.gif)
 
-[Try the blind timing exercise](docs/film.html) · [Read the API guide](docs/guide.html) · [Open the story](docs/index.html)
+[Try the blind timing exercise](https://heemelsaha.github.io/rotate-freeze-frame/film.html) · [Read the API guide](https://heemelsaha.github.io/rotate-freeze-frame/guide.html) · [Open the story](https://heemelsaha.github.io/rotate-freeze-frame/index.html)
 
 ## Install and test
 
