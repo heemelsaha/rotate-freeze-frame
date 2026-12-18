@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2029">
-<title>ROTATE · The freeze-frame problem</title>
-<meta name="description" content="Pause one screen at three moments, then test what changes on 906 screens in ten Liga ACB games.">
+<title>ROTATE · The hidden cost of help defence</title>
+<meta name="description" content="Track the space a helper leaves behind and see whether another defender closes the gap.">
 <style>
 :root{--ink:#0b2029;--paper:#f7f4ea;--gold:#ffac52;--blue:#72c9ff;--mint:#94efc9;--muted:#afc5ca;--rule:#37545e;--rust:#af470f;--navy:#116395}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 'Avenir Next',system-ui,sans-serif}button,input{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:5px}button{background:none;border:0}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #278ac0;outline-offset:4px}a:hover,summary:hover{text-decoration-thickness:2px}h1,h2,h3,p,figure{margin:0}p{max-width:54ch}h1,h2,h3{line-height:1.02;letter-spacing:-.047em}h1,h2{font-weight:800}h1{font-size:clamp(54px,5.8vw,89px)}h2{font-size:clamp(42px,4.3vw,70px)}h3{font-size:clamp(25px,2vw,34px)}.dark{background:var(--ink);color:var(--paper)}.wrap{width:min(90%,1320px);margin:auto}.mono,small,output{font:600 12px/1.5 'SFMono-Regular',Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}header,footer,.row,.keys,.controls,.nav,.wordmark{display:flex;align-items:center;gap:18px}header,footer,.row{justify-content:space-between}header{height:80px;border-bottom:1px solid var(--rule)}.wordmark{font-weight:850;letter-spacing:.06em;font-size:21px;gap:11px}.nav{gap:27px;font-size:15px}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}.hero,.split{display:grid;grid-template-columns: .92fr 1.08fr;gap:7%;align-items:center}.hero{padding:44px 0 56px;min-height:min(795px,calc(100svh - 80px))}.tag{color:var(--mint);margin-bottom:22px}.hero p{color:var(--muted);font-size:clamp(17px,1.42vw,21px);margin:24px 0 30px}.gold{color:var(--gold)}.blue{color:var(--blue)}.switch{border-block:1px solid var(--rule)}.switch button{display:flex;width:100%;align-items:center;gap:12px;padding:14px 5px;text-align:left;font-weight:650;font-size:17px}.switch button+button{border-top:1px solid var(--rule)}.switch button:hover,.switch button[aria-pressed=true]{background:#163540}.switch span:last-child{margin-left:auto;font:600 14px Menlo,monospace}.symbol{height:12px;width:12px;background:currentColor;display:inline-block}.round{border-radius:50%}#note{font-size:16px;min-height:4.8em;margin:16px 0 0}.court{width:100%;max-width:590px;margin:auto}.court svg{width:100%;display:block}.keys{font-size:13px;justify-content:center;gap:20px;flex-wrap:wrap;color:var(--muted)}.keys i{margin-right:5px;vertical-align:middle}.controls{gap:15px;border-block:1px solid var(--rule);padding:14px 0;margin:14px 0}.controls button{background:var(--mint);color:var(--ink);font-size:15px;min-width:105px;padding:10px 14px;font-weight:750;border-radius:4px}.controls input{min-width:50px;flex:1;accent-color:var(--mint)}output{min-width:63px;text-align:right}.court .row{color:var(--muted);margin-top:13px;font-size:13px}.court text{font-family:Menlo,monospace;font-weight:700}.court .mono{font-size:11px}
@@ -14,15 +14,28 @@
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:18px 0}td,th{text-align:right;border-bottom:1px solid #bdc9c6;padding:12px 4px}th:first-child{text-align:left}td.flip,.band button[aria-pressed=true]{background:var(--rust);color:white;font-weight:bold}.band button{border:1px solid var(--rust);padding:6px 15px;border-radius:4px}.band{margin-top:18px}.switch button{padding:10px 6px}.readouts{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px;font-weight:bold}.readouts span{white-space:nowrap}.chart{row-gap:32px}@media(max-width:550px){table,.readouts{font-size:14px}.band button{padding:6px 11px}.nav a:last-child{display:none}}
 html{scroll-padding-top:14px}.hero>*{min-width:0}.band button{min-height:44px}.controls button{min-height:44px}
 @media(max-width:600px){.wrap{width:92%}.hero{min-height:0}.hero h1{font-size:clamp(37px,10vw,55px)}.hero p{font-size:16px}.switch button{min-height:44px}.controls{gap:7px}.keys{gap:9px}.keys,.court .mono{font-size:11px}.readouts{gap:4px}.chapter h2{font-size:clamp(30px,9vw,43px)}.chart article,.split>*{min-width:0}.footlinks{font-size:16px}.hero .court{margin-top:0}.court svg{max-height:54svh}footer{flex-wrap:wrap}.court .row{gap:6px}.wordmark{gap:6px;font-size:17px}.nav{font-size:13px}}
+header,.nav{flex-wrap:wrap}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #008ed6;outline-offset:5px}
+@media(max-width:680px){header{height:auto!important;gap:10px;padding-block:14px}.nav{display:flex!important;gap:14px!important;font-size:14px}.nav a{padding-block:8px}.hero{gap:20px}.hero h1{overflow-wrap:anywhere}input[type=range]{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="dark"><div class="wrap">
 <header><div class="wordmark"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 13 A14 14 0 0 1 30 13" stroke="#ffac52" fill="none" stroke-width="4"/><path d="M4 21 A14 14 0 0 0 30 21" stroke="#72c9ff" fill="none" stroke-width="4"/></svg>ROTATE</div>
-<nav class="nav"><a href="film.html">Open film room ↗</a><a href="#evidence">Results ↓</a></nav></header>
-<main class="hero"><div>
+<nav class="nav"><a href="help.html">Help reviewer ↗</a><a href="guide.html">Guide</a><a href="#timing">Timing ↓</a></nav></header>
+<section class="hero"><div><div class="mono tag">Development pilot · One Liga ACB game</div>
+<h1>The hidden cost<br> of help defence</h1>
+<p>When a defender steps in, who covers the corner? Replay the same help with an early or late rotation.</p>
+<a class="gold" href="help.html">Try the help reviewer ↗</a></div>
+<div><h2>Who had more space?</h2>
+<p>At one second, the nearest defender was at least two feet farther away for these off-ball attackers on 61 screens.</p>
+<p>Helper’s matchup · 36 / 61 · 59%</p><div style="width:59%;height:20px;background:var(--gold)"></div>
+<p>Other matchups · 36 / 122 · 29.5%</p><div style="width:29.5%;height:20px;background:var(--blue)"></div>
+<p>In 25 of the 36 flagged cases, the gap had no sustained return by two seconds. Review those first. The spacing alone cannot tell us who was responsible.</p>
+<a class="gold" href="https://github.com/heemelsaha/rotate-freeze-frame/blob/main/docs/validation/HC1.md">Methods and limits ↗</a></div></section>
+<main class="hero" id="timing"><div>
 <div class="mono tag">01 &nbsp; / &nbsp; The freeze-frame problem</div>
-<h1>Same screen.<br> Different read?</h1>
+<h2>Same screen.<br> Different read?</h2><a href="film.html">Timing film room ↗</a>
 <p>Pause a second after the screen. The defender in blue is helping. Give the play another second and watch the attacker in orange. Which movement measures larger?</p>
 <div class="switch" role="group" aria-label="Pause the illustration">
 <button data-frame="100" aria-pressed="true">First look <span>1.00 s</span></button>

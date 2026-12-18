@@ -1,99 +1,83 @@
-# ROTATE — The Freeze-Frame Problem
+# ROTATE — The Hidden Cost of Help Defence
 
-**How much does the pause button change what we see behind a ball screen?**
+**A defender leaves the corner to help on a ball screen. Who covers the corner now?**
 
-Freeze this illustration at one second. Defender **c** has stepped toward the action.
-Let it run another second. Attacker **B** has cut away from where his defender started.
-Which movement looks bigger now?
+[Open the interactive reviewer](https://heemelsaha.github.io/rotate-freeze-frame/help.html) · [Read the findings](docs/validation/HC1.md) · [Inspect the measurements](src/rotate/screens/exposure.py)
 
-![Invented basketball play at one and two seconds. Blue help leads first, then orange relocation.](artifacts/figures/matchups.gif)
+Play **Late**, then **Early**. Watch the same defender make exactly the same move.
+At one second the corner attacker is 11.7 feet from the nearest defender in one
+version and 4.5 feet away in the other. The difference is a teammate's rotation.
+These four examples are invented. All game findings below use tracking data.
 
-[Try the film room](https://heemelsaha.github.io/rotate-freeze-frame/film.html) · [Interactive story](https://heemelsaha.github.io/rotate-freeze-frame/) · [Full analysis](docs/validation/FZ1.md) · [Python example](docs/study_b/reuse.md)
+## What happened in a game?
 
-Open `docs/film.html` offline. It opens blind. Make both calls and reveal the distances.
-Play-02 reverses the first example. On Play-04, move the first pause to 0.88 seconds and watch the call change. All four plays are invented.
-The [batch tool](docs/study_b/film.md) exports a review list and tests how the read changes
-with the pause, the matchup and coordinate uncertainty.
+I started with 135 ball screens in one SkillCorner Liga ACB development game.
+I retained 82 with two full seconds before a qualifying event. This excludes quick finishes.
+At one second I picked the off-ball defender who closed the most ground toward
+the handler or screener. On 61 screens a single defender closed at least two feet.
 
-## One play, three pauses
+I followed the attacker originally matched to that defender. Did the distance to
+the nearest of **all five defenders** grow by at least two feet from the screen?
 
-I measured the same **906 screens** from ten Liga ACB games at **1.00, 1.52 and 2.00 seconds**.
-The players and the next event stay fixed. Only the time allowed for movement changes.
+| Matchups on the same 61 screens | Flags | Rate |
+|---|---:|---:|
+| Helper's original attacker | 36 of 61 | 59.0% |
+| Other two off-ball attackers | 36 of 122 | 29.5% |
 
-- **Help** measures how much ground an off-ball defender closes toward the handler or screener’s position at the pause.
-- **Relocation** measures how much farther an attacker is from their defender’s starting spot than at the screen.
+The flag rate was twice as high for the helper's matchup in this game. In **11 of 36**
+flagged cases the gap returned below the threshold for three straight frames
+during the next second. The other **25** clips ended without a sustained return.
+Start there in film review. Rewind and check the pass, the attacker's movement and
+the next defender before drawing a conclusion.
 
-I kept the largest value for each across the three off-ball matchups. The two can come from different pairs.
-These distances capture changes in spacing. An attacker can run a long arc around a defender's starting spot and register zero relocation.
+The cutoff matters. One extra foot flags 47 of 61, while three feet flags 26.
+The rate difference kept its direction across [11 settings](help-results.json).
+These overlapping checks all use one game. Selecting the largest inward movement
+can itself favour a widening gap. Movement alone cannot establish intent,
+responsibility, shot quality or the causal cost of helping. Independent review is pending.
 
-## How often does the larger movement change?
+## Coaching application
 
-**68 of 906 screens (7.5%)** switched between one and two seconds with a lead of more than
-one foot at each pause. Help gave way to relocation 21 times. The reverse happened 47 times.
-On 520 the same measure led twice. The other 318 were too close at one or both pauses and stayed in the denominator.
+In [the reviewer](https://heemelsaha.github.io/rotate-freeze-frame/help.html), choose **No sustained return**. Pause at the help frame and play forward. On **No-fill**, ask who could cover the corner, then replay **Early** to see what a different rotation would look like. Check the actual coverage call and passing lane with the staff before assigning responsibility. A flagged gap can be a deliberate trade.
 
-The second pause often settled a close call. Of 250 unclear at one second, 184 had a
-clear lead at two seconds. Another 68 went from clear to unclear. These are separate
-from the 68 reversals. Neither pause establishes who was responsible.
+## Does the pause matter?
 
-![Switches at three required margins. Any lead gives 203, over one foot gives 68 and over two feet gives 26.](artifacts/figures/freeze.png)
+A separate [timing study](docs/validation/FZ1.md) measured the same 906 screens across ten games at 1.00, 1.52 and 2.00 seconds. On **68 of 906** screens the larger movement switched between help and attacker relocation with a lead over one foot at both endpoints. The same measure led twice on 520 screens. The remaining 318 were unclear at one or both pauses.
 
-The game-resampled 95% interval for the 7.5% switch rate was 5.9–9.1%. The margin matters. The one-foot rule was set before this matched analysis. It has no verified coaching or tracking-error interpretation.
+The game-resampled interval for the switch rate was 5.9–9.1%. The relative association with shooter identity remained unresolved across 2,000 whole-game resamples (ratio 1.36, 95% interval 0.985–2.041). All ten games informed development. These movement comparisons cannot establish a causal effect.
 
-## Does the pause change the link to who shoots?
+![Illustrative screen at two pauses](artifacts/figures/matchups.gif)
 
-On **297** screens, the next event was a shot by someone outside the handler and screener.
-I modelled that outcome against other qualifying events, adjusting for both movements, coverage,
-screen location, starting geometry, season context and game.
+[Try the blind timing exercise](https://heemelsaha.github.io/rotate-freeze-frame/film.html) · [Read the API guide](https://heemelsaha.github.io/rotate-freeze-frame/guide.html) · [Open the story](https://heemelsaha.github.io/rotate-freeze-frame/)
 
-Per five extra feet, help’s adjusted odds ratio went from **1.34 to 0.93**. Relocation’s went from
-**1.33 to 1.26**. Did their relative association change? The paired estimate was **1.36**
-(95% interval **0.985–2.041**). The interval includes 1, so **the primary question remains unresolved**.
-The switch count above is a separate description of distances.
+## Install and test
 
-I fixed the [comparison](docs/experiment_contracts/FZ1.md) before fitting the matched sample and
-refit all three pauses together in 2,000 whole-game resamples. All ten games had informed earlier work.
-The earlier single-pause comparison used 999 screens at 1.52 seconds
-and gave a relocation-to-help ratio of 1.23 (0.93–1.58).
-
-## What to do in film review
-
-Start with the 68 switches. Keep the 318 uncertain plays on a separate list. Mark the off-ball matchups at the screen. Pause at one second and again at two.
-If the read changes, rewind through the pass and the next rotation. Check who covered the vacated space
-before deciding who was responsible.
-
-## Scope and limits
-
-Only SkillCorner’s `opendata-basketball` release (commit `4bbed2e`) supplied tracking, events
-and season context. Of 1,520 provider screens, 924 qualified at all three pauses. I excluded 18
-with an event exactly at two seconds. The results omit quick finishes and include plays where the
-pass had already happened. The matchups use provider assignments with a distance fallback.
-
-This exploratory analysis cannot establish blame, defensive value or a reliable predictive gain.
-Independent human review remains open. The animation uses invented positions.
-
-## Run the toolkit
-
-Use Python 3.12 from the project root.
+From the repository root with Python 3.12 and Node.js installed, use a fresh virtual environment.
 
 ```sh
 python -m pip install . pytest
-python scripts/example_timing.py
+python -m rotate.screens.exposure docs/study_b/help-demo.json help.html --illustrative
 rotate-film docs/study_b/film-demo.json example-output
+rotate-batch docs/study_b/help-demo.json
 python scripts/audit.py
 python -m pytest -q
 node scripts/check_film.cjs
+node scripts/check_exposure.cjs
 ```
 
-Open `example-output/review.html` locally. Use a new output directory for each run.
-The tests and illustrated demo require no game data.
+Use new output paths. Keep reports made from private coordinates local. The [input guide](docs/study_b/film.md) covers roles, clocks and measurement limits.
 
-## Research scope
+## Reproduce the studies
 
-This distribution includes the measurement API, matching and game-resampling code, and [aggregate estimates](results.json). The audit checks published counts. Re-estimating the model requires separately prepared screen records and season covariates. The provider ingestion pipeline, tracking records and earlier simulation work are excluded.
+Use only authorized local data. The [reproduction guide](docs/reproduction.md) describes the game folder and season files.
 
-With separately prepared study measurements, run `python scripts/refit.py /path/to/picks.json`. The script checks the three baseline fits and compares the matched output with the published estimates. The illustrative JSON exercises the film room only.
+```sh
+python scripts/review_games.py /path/to/114243 --check-pilot
+python scripts/refit.py /path/to/authorized-study
+```
+
+The pilot command verifies the [one-game results](help-results.json). The second refits the ten-game analysis and compares it with the [published estimates](results.json). The synthetic examples exercise the software separately.
 
 ## Attribution
 
-The study used SkillCorner basketball data. ROTATE code and original documentation are MIT licensed. AI assisted with coding, analysis checks and drafting. See [notices](THIRD_PARTY_NOTICES.md).
+Tracking and season data © SkillCorner. The data is excluded from this repository. Original code and documentation are MIT licensed. AI assisted with software, checks and drafting. See [notices](THIRD_PARTY_NOTICES.md) and [citation](CITATION.cff).

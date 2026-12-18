@@ -1,0 +1,39 @@
+name: Public toolkit
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: "0.10.10"
+          enable-cache: false
+      - name: Install isolated wheel and exercise both reviewers
+        run: |
+          uv venv --python "${{ matrix.python }}"
+          source .venv/bin/activate
+          uv build --wheel
+          uv pip install dist/*.whl pytest
+          python -m pytest -q -o pythonpath=
+          python scripts/audit.py
+          python scripts/example_timing.py
+          rotate-film docs/study_b/film-demo.json "$RUNNER_TEMP/film"
+          rotate-batch docs/study_b/help-demo.json
+          python -m rotate.screens.exposure docs/study_b/help-demo.json "$RUNNER_TEMP/help.html" --illustrative
+          node scripts/check_film.cjs
+          node scripts/check_exposure.cjs
