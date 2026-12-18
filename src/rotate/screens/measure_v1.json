@@ -1,0 +1,22 @@
+{
+  "schema_version": "screens-measure-1.0",
+  "written_before_computation": "2026-11-11",
+  "fps": 25,
+  "t_star_frames": 38,
+  "sensitivity_frames": [25, 50],
+  "measured_offsets_frames": [0, 25, 38, 50, 75],
+  "hoop_from_centre_m": 12.425,
+  "paint_radius_ft": 12.0,
+  "rim_distance_ft": 8.0,
+  "primary_measures": ["DSAG", "TAG"],
+  "measures": ["DSAG", "TAG", "SAG", "MAXSAG", "PAINT", "LOW"],
+  "outcomes": {
+    "third_three": ["third_three"],
+    "screener_rim": ["screener_rim"],
+    "handler_rim": ["handler_rim"],
+    "handler_shot_any": ["handler_rim", "handler_two", "handler_three"],
+    "third_any_shot": ["third_three", "third_rim", "third_two"],
+    "turnover": ["turnover"]
+  },
+  "bootstrap": {"unit": "game", "replicates": 4000, "seed": 20261111}
+}

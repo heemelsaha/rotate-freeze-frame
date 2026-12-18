@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ROTATE · Film room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2eb;color:#112f36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:24px 4vw 70px}header,.row,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{border-bottom:1px solid #adbcb8;padding-bottom:15px}h1{font-size:clamp(30px,4vw,60px);line-height:1.05;letter-spacing:-.05em;margin:28px 0 12px}
+h2{font-size:23px;letter-spacing:-.03em;margin:15px 0 8px}p{max-width:75ch;margin:6px 0 16px}
+small,.k,output{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.035em}.k{text-transform:uppercase}
+button,select{background:white;color:inherit;border:1px solid #acbcb9;font:600 14px system-ui;border-radius:7px;padding:10px;cursor:pointer}
+button:hover,select:hover{border-color:#006b68}button[aria-pressed=true],.primary{background:#075b59;color:white;border-color:#075b59}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dc6e24;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+article{background:#0d303a;color:#f7faf4;padding:14px 18px;border-radius:14px}svg{display:block;width:100%;max-height:44vh;margin:8px auto}
+input{accent-color:#00877c}input[type=range]{width:100%;margin:10px 0}.gold{color:#ffbc6f}.blue{color:#82d5ff}
+.read{border-top:1px solid #49636a;padding-top:10px;font-variant-numeric:tabular-nums}article button{background:#244650;color:white;border-color:#648289}
+.panel{background:white;padding:16px;border:1px solid #d5dcd6;border-radius:10px;margin:12px 0}.line{display:flex;gap:1px;height:32px;margin:10px 0}.line>*{flex:1}#stamp{color:#09635b}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}
+.scroll{overflow-x:auto}.muted{color:#506364}label{font-size:14px}summary{cursor:pointer;font-weight:650}#verdict{font-size:22px;font-weight:700}article label{color:#c5d9db}
+@media(max-width:680px){main{padding:14px}.grid{gap:6px}article{padding:8px}.read,.read span,article small{font-size:12px}article .bar{gap:3px}article button{font-size:12px;padding:6px}.row{gap:7px}select{max-width:100%}td,th{padding:5px}.panel{padding:11px}svg{max-height:none}}
+
+[hidden]{display:none!important}
+.read{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.read strong{width:100%}
+.read button[aria-pressed=true]{background:#9aead2;color:#102c35}
+#offsets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:630px;align-items:center;text-align:center}
+#offsets small{font-size:clamp(10px,1.8vw,13px);letter-spacing:0}
+#offsets button{padding:8px 0;border:1px solid transparent;font:600 14px system-ui}
+#offsets button[data-state="Reversal"]{background:#ffe1c3;color:#803807}
+#offsets button[data-state="Stable"]{background:#cfece4;color:#10504b}
+#offsets button[data-state="Unclear"]{background:#e8ebed;color:#354752}
+#offsets button[aria-pressed=true]{border-color:#0d303a;box-shadow:inset 0 0 0 1px #0d303a}
+#offsets button:disabled{background:#eee;color:#5c6668;opacity:1}
+@media(max-width:480px){#offsets{gap:2px}.read button{width:100%}}
+</style></head><body><main>
+<header><strong>ROTATE &nbsp; / &nbsp; FILM ROOM</strong><span class="k" id="stamp"></span></header>
+<h1>Would you change your call?</h1>
+<p>Follow the three off-ball pairs. Which movement leads at each pause? Choose a movement on each court, or switch to the measured view.</p>
+<div class="bar"><div class="row"><select id="play" aria-label="Screen"></select><button id="run" class="primary">▶ Play</button><button id="blind">Show measurements</button></div>
+<div class="row"><label>Focus <select id="focus"><option value="">All pairs</option><option>a–A</option><option>b–B</option><option>c–C</option></select></label>
+<label><input type="checkbox" id="trail" checked> Trails</label><label>Lead over <select id="margin"></select> ft</label></div></div>
+<div class="grid" id="courts"></div>
+<div class="bar"><small>H handler · S screener · Capitals attack · Lowercase defend</small><button id="reset">Restore pauses</button></div>
+<div id="quiz" hidden class="panel"><p>Pick the larger movement on both courts. Your choices stay on this device for this exercise only.</p><button id="reveal">Reveal measurements</button></div>
+<section id="analysis" hidden><div class="panel"><div class="bar"><div id="verdict" aria-live="polite"></div><small id="buffer"></small></div>
+<p id="advice"></p><div class="line" id="trace"></div><small>Blue · help &nbsp; / &nbsp; Orange · relocation &nbsp; / &nbsp; Grey · unclear</small>
+<p id="timing"></p><div class="scroll"><table><thead><tr><th>Pair</th><th>First help / move</th><th>Last help / move</th><th>Within pair</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p id="ids"></p><small>All distances in feet. Focus highlights a pair without changing the overall calculation.</small></div>
+<div class="panel">
+<h2>Would three frames change the read?</h2>
+<p id="offsetNote"></p>
+<p class="muted">Rows shift the first pause. Columns shift the last. Choose a cell to compare the play at those times. The grid stays centred on the original pauses.</p>
+<div id="offsets" role="group" aria-label="Compare nearby pauses in seconds"></div>
+<p><small>R reversal · S stable · ? unclear · — unavailable</small></p>
+<p id="offsetCount"></p>
+</div>
+<h2>Review list</h2><div class="bar"><select id="filter" aria-label="Filter by endpoint result"><option value="">All screens</option><option>Reversal</option><option>Stable</option><option>Unclear</option></select><button id="download">Export filtered CSV ↓</button></div>
+<div id="list" class="row" style="margin:12px 0"></div>
+<p class="muted" id="scope"></p>
+<details class="panel"><summary>Stress tests at the original pauses</summary><p id="stress"></p><p>These scenarios test sensitivity. They do not estimate the probability of a correct judgement. Open the accompanying JSON for every variation.</p></details></section>
+<details class="panel"><summary>How to read the court</summary><p>Help is how much closer a defender gets to the handler or screener, using the target’s position at the pause. Relocation is the increase in an attacker’s distance from their defender’s original position. Compare the largest of each across the three fixed pairs. Ties within the selected margin are unclear. Dashed lines join matchups. Trails begin at the screen.</p><p>For an actual film session, check the pass, the next rotation and the recovery. These distances cannot identify a missed assignment. This exercise is separate from independent human review.</p></details>
+<div id="study"></div>
+</main><script>
+"use strict";
+const report=__FILM_DATA__;
+const $=id=>document.getElementById(id), names="HSABChsabc", screens=report.screens, fmt=n=>n.toFixed(1), sec=t=>(t/report.fps).toFixed(2)+' s';
+let endFrame=report.pauses[1], active=0, times=[...report.pauses], blind=true, answers=['',''], timer=0, guesses=false;
+const create=(tag,txt)=>{let e=document.createElement(tag);e.textContent=txt;return e};
+const option=(el,txt,val)=>el.add(new Option(txt,val));
+screens.forEach((s,i)=>option($('play'),s.id,i));
+[...new Set([0,.5,1,1.5,2,3,report.margin_ft])].sort((a,b)=>a-b).forEach(v=>option($('margin'),v,v));
+$('margin').value=report.margin_ft;$('stamp').textContent=report.evidence+' / '+report.fps+' Hz';
+for(let j=0;j<2;j++){
+ const a=create('article','');a.innerHTML='<div class="bar"><small>'+['FIRST','LAST'][j]+'</small><output id="time'+j+'"></output></div><svg role="img" aria-label="Half court at '+['first','last'][j]+' pause" viewBox="-48 -27 50 54" id="court'+j+'"></svg><input type="range" aria-label="'+['First','Last'][j]+' frame" id="slider'+j+'"><div class="read" id="read'+j+'"></div>';
+ $('courts').append(a);$('slider'+j).oninput=e=>{stop();times[j]=+e.target.value;endFrame=times[1];clearQuiz();draw()};
+}
+function court(s,t){
+ let f=s.frames[t], key=$('focus').value[0], out='<g fill="none" stroke="#76969c" stroke-width=".15"><rect x="-45.93" y="-24.61" width="45.93" height="49.22"/><path d="M-45.93 -8.04H-26.9V8.04H-45.93" fill="#1c414d"/><circle cx="-26.9" r="5.9"/><path d="M0 -5.9A5.9 5.9 0 0 0 0 5.9M-45.93 -21.65H-36.1A22.15 22.15 0 0 1 -36.1 21.65H-45.93M-42 -3V3" /><circle cx="-40.76" r=".78" stroke="white" stroke-width=".25"/></g>';
+ const point=p=>p[0]+','+(-p[1]);
+ for(let k=2;k<5;k++)out+='<polyline points="'+point(f[k])+' '+point(f[k+5])+'" stroke="#adc1c4" stroke-width=".16" stroke-dasharray=".5 .4"/>';
+ for(let k=0;k<10;k++){
+  let col=k<5?'#ffbc6f':'#82d5ff',strong=!key||names[k].toLowerCase()===key;
+  if($('trail').checked&&strong)out+='<polyline fill="none" points="'+s.frames.slice(0,t+1).map(row=>point(row[k])).join(' ')+'" stroke="'+col+'" stroke-width=".31" opacity=".78"/>';
+ }
+ for(let k=0;k<10;k++){let strong=!key||names[k].toLowerCase()===key;
+ out+='<g opacity="'+(strong?1:.36)+'" transform="translate('+point(f[k])+')"><circle r="1.35" stroke="#0d303a" stroke-width=".18" fill="'+(k<5?'#ffbc6f':'#82d5ff')+'"/><text text-anchor="middle" y=".56" font-size="1.65" font-weight="bold" fill="#0d303a">'+names[k]+'</text></g>'}
+ return out
+}
+const lead=(p)=>Math.abs(p[0]-p[1])<=+$('margin').value?'Unclear':p[0]>p[1]?'Help':'Relocation';
+const result=(a,b)=>[a,b].includes('Unclear')?'Unclear':a===b?'Stable':'Reversal';
+const screenStatus=s=>result(...times.map(t=>lead(s.values[t])));
+function offsets(s){
+ const [a,b]=report.pauses, grid=$('offsets'), counts={Reversal:0,Stable:0,Unclear:0};
+ const classify=(x,y)=>result(lead(s.values[x]),lead(s.values[y]));
+ const base=classify(a,b), time=t=>(t/report.fps).toFixed(2);
+ grid.replaceChildren();
+ grid.append(create('small','s'));
+ for(let j=b-3;j<=b+3;j++)grid.append(create('small',time(j)));
+ for(let i=a-3;i<=a+3;i++){
+  grid.append(create('small',time(i)));
+  for(let j=b-3;j<=b+3;j++){
+   const ok=i>0&&j>i&&j<s.values.length;
+   const state=ok?classify(i,j):'Unavailable';
+   const button=create('button',({Reversal:'R',Stable:'S',Unclear:'?',Unavailable:'—'})[state]);
+   button.disabled=!ok;
+   button.title=sec(i)+' → '+sec(j)+' · '+state;
+   button.setAttribute('aria-label',button.title);
+   button.setAttribute('data-state',state);
+   button.setAttribute('aria-pressed',times[0]===i&&times[1]===j);
+   if(ok){
+    counts[state]++;
+    const index=grid.children.length;
+    button.onclick=()=>{
+     stop();times=[i,j];endFrame=j;clearQuiz();draw();grid.children[index].focus();
+    };
+   }
+   grid.append(button);
+  }
+ }
+ const total=counts.Reversal+counts.Stable+counts.Unclear;
+ $('offsetNote').textContent=report.margin_ft===+$('margin').value?
+   'Original view at '+sec(a)+' and '+sec(b)+' · '+base:
+   'At the selected margin of '+$('margin').value+' ft the original pauses give '+base.toLowerCase()+'.';
+ $('offsetCount').textContent=(total-counts[base])+' of '+total+' available combinations change the classification. '+
+    counts.Reversal+' reversals, '+counts.Stable+' stable, '+counts.Unclear+' unclear. '+(49-total)+
+    ' unavailable. These are repeated views of one screen.';
+}
+function clearQuiz(){answers=['',''];guesses=false}
+function stop(){
+ clearInterval(timer);timer=0;$('run').textContent='▶ Play';
+ $('offsets').hidden=false;$('download').disabled=false;
+}
+function select(i){stop();active=i;$('play').value=i;clearQuiz();draw()}
+function draw(){
+ let s=screens[active],v=times.map(t=>s.values[t]),m=+$('margin').value;
+ $('analysis').hidden=blind;$('quiz').hidden=!blind;$('blind').setAttribute('aria-pressed',blind);
+ $('blind').textContent=blind?'Show measurements':'Blind view';$('reveal').disabled=!answers.every(Boolean);
+ for(let j=0;j<2;j++){
+ let t=times[j],r=$('read'+j),slider=$('slider'+j);slider.min=j?times[0]+1:1;slider.max=j?s.frames.length-1:times[1]-1;slider.value=t;
+ $('time'+j).textContent=sec(t);$('court'+j).innerHTML=court(s,t);r.replaceChildren();
+ if(blind){
+  for(let x of ['Help','Relocation','Unclear']){
+   let b=create('button',x);
+   b.disabled=!!timer;
+   b.setAttribute('aria-label',(j?'Last':'First')+' pause · '+x);
+   b.setAttribute('aria-pressed',answers[j]===x);
+   b.onclick=()=>{
+    answers[j]=x;
+    for(let other of r.children)other.setAttribute('aria-pressed',other===b);
+    $('reveal').disabled=!answers.every(Boolean);
+   };
+   r.append(b)
+  }
+ }
+ else{r.innerHTML='<span class="blue">Help '+fmt(v[j][0])+'</span> · <span class="gold">Relocation '+fmt(v[j][1])+'</span><br>';r.append(create('strong',lead(v[j])+(guesses?' · You chose '+answers[j]:'')))}
+ }
+ if(blind)return;
+ offsets(s);
+ let st=screenStatus(s);$('verdict').textContent=st+' · '+v.map(lead).join(' → ');
+ $('advice').textContent={Reversal:'Rewind through the change. Did a different pair take the lead?',Unclear:'Keep this play open. At least one gap is inside the margin.',Stable:'Both endpoints agree. Check the strip for any change between them.'}[st];
+ let spare=Math.min(...v.map(p=>Math.abs(p[0]-p[1])))-m;
+ $('buffer').textContent=spare>0?spare.toFixed(2)+' ft beyond margin at closest pause':'No clear two-pause lead';
+ let trace=$('trace');trace.replaceChildren();let labels=[];
+ for(let t=times[0];t<=times[1];t++){let code=lead(s.values[t]);labels.push(code);let cell=create('span','');cell.style.background={Help:'#187aaa',Relocation:'#cc5c14',Unclear:'#c6cfcc'}[code];cell.title=sec(t)+' · '+code;trace.append(cell)}
+ let sustained=[],prev='',length=0;
+ for(let name of labels){
+  length=name===prev?length+1:1;prev=name;
+  if(length===report.dwell_frames&&name!=='Unclear'&&sustained.at(-1)!==name)sustained.push(name);
+ }
+ let clear=labels.filter(x=>x!=='Unclear'),n=clear.filter((x,i)=>i&&x!==clear[i-1]).length;
+ $('timing').textContent=n+' changes between clear leads · '+Math.max(0,sustained.length-1)+' with runs of at least '+report.dwell_frames+' frames · '+(labels.length-clear.length)+' of '+labels.length+' frames unclear. Grey frames are skipped when counting changes.';
+ $('pairs').replaceChildren();
+ for(let i=0;i<3;i++){let row=create('tr',''),p=v.map(a=>a[2+i]);for(let x of ['abc'[i]+'–'+'ABC'[i],...p.map(a=>a.map(fmt).join(' / ')),result(...p.map(lead))])row.append(create('td',x));$('pairs').append(row)}
+ const best=(p,k)=>p.slice(2).map((a,i)=>a[k]===p[k]?'abc'[i]:'').join('');
+ $('ids').textContent='Pair contributing most help: '+v.map(p=>best(p,0)).join(' → ')+'. Most relocation: '+v.map(p=>best(p,1).toUpperCase()).join(' → ')+'.';
+ $('list').replaceChildren();for(let item of filtered()){let b=create('button',item.id+' · '+screenStatus(item));b.setAttribute('aria-pressed',item===s);b.onclick=()=>select(screens.indexOf(item));$('list').append(b)}
+ $('scope').textContent=filtered().length+' of '+screens.length+' screens in the list. Filter and export use the two displayed pauses. The selected court stays open.';
+ $('stress').textContent=report.margin_ft+' ft rule at '+report.pauses.map(sec).join(' and ')+'. '+s.stress.note;
+}
+const filtered=()=>screens.filter(s=>!$('filter').value||screenStatus(s)===$('filter').value);
+$('run').onclick=()=>{if(timer){stop();draw();return}
+ clearQuiz();
+ if(times[1]>=endFrame)times[1]=times[0]+1;
+ $('run').textContent='Ⅱ Pause';$('download').disabled=true;
+ timer=setInterval(()=>{
+  if(times[1]<endFrame)times[1]++;
+  if(times[1]>=endFrame)stop();
+  draw();
+ },4000/report.fps);
+ draw()};
+$('blind').onclick=()=>{stop();blind=!blind;clearQuiz();draw()};
+$('reveal').onclick=()=>{stop();blind=false;guesses=true;draw()};
+$('play').onchange=e=>select(+e.target.value);$('reset').onclick=()=>{times=[...report.pauses];endFrame=times[1];$('margin').value=report.margin_ft;select(active)};
+for(let el of ['trail','focus','filter','margin'])$(el).onchange=()=>{if(el==='margin')clearQuiz();draw()};
+$('download').onclick=()=>{let rows=['id,first_frame,last_frame,margin_ft,first_lead,last_lead,result',...filtered().map(s=>[s.id,...times,$('margin').value,...times.map(t=>lead(s.values[t])),screenStatus(s)].join(','))];
+let a=create('a','');a.download='rotate-review.csv';a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+select(0);
+</script></body></html>

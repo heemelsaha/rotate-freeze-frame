@@ -1,0 +1,11 @@
+{
+  "version": "FZ1",
+  "frames": [25, 38, 50],
+  "hz": 25,
+  "bootstrap": 2000,
+  "seed": 20261216,
+  "minimum_complete": 1980,
+  "minimum_consistent_deletions": 8,
+  "bands_ft": [0, 1, 2],
+  "primary_band_ft": 1
+}
