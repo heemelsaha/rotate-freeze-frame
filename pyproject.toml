@@ -4,14 +4,23 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rotate-freeze-frame"
-version = "0.2.0"
+version = "0.3.0"
 description = "Timing sensitivity and off-ball movement in basketball film review"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.11,<3.15"
 license = "MIT"
+readme = "README.md"
+authors = [{name = "Heemel Saha"}]
+keywords = ["basketball", "tracking", "sports-analytics"]
 dependencies = ["numpy>=2.2,<3", "pydantic>=2.10,<3"]
 
 
+[project.urls]
+Homepage = "https://heemelsaha.github.io/rotate-freeze-frame/"
+Documentation = "https://heemelsaha.github.io/rotate-freeze-frame/guide.html"
+Repository = "https://github.com/heemelsaha/rotate-freeze-frame"
+
 [project.scripts]
+rotate-batch = "rotate.batch:main"
 rotate-film = "rotate.screens.film:main"
 
 [tool.hatch.build.targets.wheel]

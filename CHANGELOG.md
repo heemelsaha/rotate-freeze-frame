@@ -1,0 +1,13 @@
+# Release notes
+
+## 0.3.0 · December 18, 2026
+
+- Follow the original attacker and the nearest defender after help arrives.
+- Review an invented early rotation, late rotation, missed fill and stay-home case.
+- Convert long CSV coordinates in feet or metres and compare games without counting repeated views as new plays.
+- Check the pilot from an authorized local game folder and refit the matched analysis from local inputs.
+- Use the Python API, three command-line workflows, web guide and software citation.
+
+## 0.2.0
+
+Initial public timing audit and interactive film room.
