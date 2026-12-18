@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2029">
+<title>ROTATE · Earlier freeze-frame study</title>
+<meta name="description" content="Timing sensitivity on 906 screens.">
+<style>
+:root{--ink:#0b2029;--paper:#f7f4ea;--gold:#ffac52;--blue:#72c9ff;--mint:#94efc9;--muted:#afc5ca;--rule:#37545e;--rust:#af470f;--navy:#116395}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 'Avenir Next',system-ui,sans-serif}button,input{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:5px}button{background:none;border:0}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #278ac0;outline-offset:4px}a:hover,summary:hover{text-decoration-thickness:2px}h1,h2,h3,p,figure{margin:0}p{max-width:54ch}h1,h2,h3{line-height:1.02;letter-spacing:-.047em}h1,h2{font-weight:800}h1{font-size:clamp(54px,5.8vw,89px)}h2{font-size:clamp(42px,4.3vw,70px)}h3{font-size:clamp(25px,2vw,34px)}.dark{background:var(--ink);color:var(--paper)}.wrap{width:min(90%,1320px);margin:auto}.mono,small,output{font:600 12px/1.5 'SFMono-Regular',Menlo,monospace;letter-spacing:.09em;text-transform:uppercase}header,footer,.row,.keys,.controls,.nav,.wordmark{display:flex;align-items:center;gap:18px}header,footer,.row{justify-content:space-between}header{height:80px;border-bottom:1px solid var(--rule)}.wordmark{font-weight:850;letter-spacing:.06em;font-size:21px;gap:11px}.nav{gap:27px;font-size:15px}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}.hero,.split{display:grid;grid-template-columns: .92fr 1.08fr;gap:7%;align-items:center}.hero{padding:44px 0 56px;min-height:min(795px,calc(100svh - 80px))}.tag{color:var(--mint);margin-bottom:22px}.hero p{color:var(--muted);font-size:clamp(17px,1.42vw,21px);margin:24px 0 30px}.gold{color:var(--gold)}.blue{color:var(--blue)}.switch{border-block:1px solid var(--rule)}.switch button{display:flex;width:100%;align-items:center;gap:12px;padding:14px 5px;text-align:left;font-weight:650;font-size:17px}.switch button+button{border-top:1px solid var(--rule)}.switch button:hover,.switch button[aria-pressed=true]{background:#163540}.switch span:last-child{margin-left:auto;font:600 14px Menlo,monospace}.symbol{height:12px;width:12px;background:currentColor;display:inline-block}.round{border-radius:50%}#note{font-size:16px;min-height:4.8em;margin:16px 0 0}.court{width:100%;max-width:590px;margin:auto}.court svg{width:100%;display:block}.keys{font-size:13px;justify-content:center;gap:20px;flex-wrap:wrap;color:var(--muted)}.keys i{margin-right:5px;vertical-align:middle}.controls{gap:15px;border-block:1px solid var(--rule);padding:14px 0;margin:14px 0}.controls button{background:var(--mint);color:var(--ink);font-size:15px;min-width:105px;padding:10px 14px;font-weight:750;border-radius:4px}.controls input{min-width:50px;flex:1;accent-color:var(--mint)}output{min-width:63px;text-align:right}.court .row{color:var(--muted);margin-top:13px;font-size:13px}.court text{font-family:Menlo,monospace;font-weight:700}.court .mono{font-size:11px}
+.chapter{padding:84px 0;border-bottom:1px solid #bdc9c6}.number{display:flex;gap:15px;align-items:center;color:var(--rust);margin-bottom:26px}.number:before{content:"";width:34px;height:3px;background:currentColor}.chapter p{margin-top:22px;color:#334f58}.dots{display:grid;grid-template-columns:repeat(37,1fr);gap:clamp(2px,.34vw,5px);margin:24px 0}.dots i{border-radius:50%;aspect-ratio:1;background:#c4cfcb}.dots .active{background:var(--rust)}.dotbox{max-width:505px;width:100%;margin:auto}.big{font-size:clamp(54px,6vw,90px);font-weight:800;letter-spacing:-.06em;line-height:1.1;color:var(--rust)}.big em{font-size:.47em;font-weight:600;color:var(--ink);font-style:normal}.sub{font-size:14px;color:#4b6269}details{margin-top:24px;font-size:16px}summary{font-weight:700;cursor:pointer}summary+div{margin-top:12px}.chart{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:6%}.plot{border-top:3px solid;padding-top:24px}.plot h3{margin-bottom:10px}.plot svg,.direct svg{display:block;width:100%;overflow:visible}.plot p{font-size:17px;margin:0}.chart text,.direct text{font:600 15px 'Avenir Next',system-ui,sans-serif}.direct{padding:32px 0 0;margin-top:52px;border-top:1px solid #bdc9c6}.direct p{font-size:17px}.direct .row{margin-top:8px}.dark .chapter{border:0}.dark .number{color:var(--mint)}.dark p{color:var(--muted)}.film{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:40px 0}.film div{border-top:1px solid var(--rule);padding-top:22px}.film h3{margin:14px 0}.film p{margin-top:12px;font-size:17px}.footlinks{display:flex;gap:24px;flex-wrap:wrap}footer{border-top:1px solid var(--rule);padding:26px 0;color:var(--muted);font-size:13px}
+@media(max-width:850px){.hero,.split,.chart,.film{grid-template-columns:1fr;gap:35px}.hero{padding:35px 0}.hero h1 br{display:none}.hero h1{font-size:clamp(43px,9vw,68px)}.hero p{margin:16px 0 20px}.tag{margin-bottom:13px}.hero{gap:8px}#note{min-height:0}.court{margin-top:10px}.chapter{padding:52px 0}.nav{font-size:14px;gap:14px}.chart{margin-top:28px}.direct{margin-top:32px}.plot{padding-top:20px}.row{gap:6px}.mono{font-size:11px}header{height:68px}footer{flex-wrap:wrap}.keys{gap:10px;font-size:12px}.court .row{flex-wrap:wrap}.film{gap:22px}.film div{padding-top:12px}.wordmark{font-size:18px}.switch button{font-size:15px}.nav a:first-child{display:none}.controls{gap:8px}.controls button{min-width:85px}.court .mono{font-size:10px}.chart svg{margin:6px 0}.sub{font-size:13px}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:18px 0}td,th{text-align:right;border-bottom:1px solid #bdc9c6;padding:12px 4px}th:first-child{text-align:left}td.flip,.band button[aria-pressed=true]{background:var(--rust);color:white;font-weight:bold}.band button{border:1px solid var(--rust);padding:6px 15px;border-radius:4px}.band{margin-top:18px}.switch button{padding:10px 6px}.readouts{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px;font-weight:bold}.readouts span{white-space:nowrap}.chart{row-gap:32px}@media(max-width:550px){table,.readouts{font-size:14px}.band button{padding:6px 11px}.nav a:last-child{display:none}}
+html{scroll-padding-top:14px}.hero>*{min-width:0}.band button{min-height:44px}.controls button{min-height:44px}
+@media(max-width:600px){.wrap{width:92%}.hero{min-height:0}.hero h1{font-size:clamp(37px,10vw,55px)}.hero p{font-size:16px}.switch button{min-height:44px}.controls{gap:7px}.keys{gap:9px}.keys,.court .mono{font-size:11px}.readouts{gap:4px}.chapter h2{font-size:clamp(30px,9vw,43px)}.chart article,.split>*{min-width:0}.footlinks{font-size:16px}.hero .court{margin-top:0}.court svg{max-height:54svh}footer{flex-wrap:wrap}.court .row{gap:6px}.wordmark{gap:6px;font-size:17px}.nav{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="dark"><div class="wrap">
+<header><div class="wordmark"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 13 A14 14 0 0 1 30 13" stroke="#ffac52" fill="none" stroke-width="4"/><path d="M4 21 A14 14 0 0 0 30 21" stroke="#72c9ff" fill="none" stroke-width="4"/></svg>ROTATE</div>
+<nav class="nav"><a href="index.html">Help defence ↗</a><a href="film.html">Timing film room ↗</a></nav></header>
+<main class="hero" id="timing"><div>
+<div class="mono tag">01 &nbsp; / &nbsp; The freeze-frame problem</div>
+<h1>Same screen.<br> Different read?</h1><a href="film.html">Timing film room ↗</a>
+<p>Pause a second after the screen. The defender in blue is helping. Give the play another second and watch the attacker in orange. Which movement measures larger?</p>
+<div class="switch" role="group" aria-label="Pause the illustration">
+<button data-frame="100" aria-pressed="true">First look <span>1.00 s</span></button>
+<button data-frame="152" aria-pressed="false">Original study pause <span>1.52 s</span></button>
+<button data-frame="200" aria-pressed="false">Final pause <span>2.00 s</span></button>
+</div>
+<div class="readouts"><span class="blue">Help &nbsp; <b id="help"></b></span><span class="gold">Relocation &nbsp; <b id="move"></b></span></div>
+<p id="note"></p><noscript>Enable JavaScript for the replay and tables. The written findings remain available below.</noscript></div>
+<figure class="court">
+<svg viewBox="0 0 560 500" role="img" aria-labelledby="courtTitle"><title id="courtTitle">Invented ten-player example. Defender c helps toward the roller while attacker B cuts away from defender b’s starting point.</title>
+<defs><pattern id="wood" width="19" height="20" patternUnits="userSpaceOnUse"><rect width="19" height="20" fill="#102e38"/><path d="M0 0V20" stroke="#173843"/></pattern></defs>
+<g stroke="#65858d" fill="none" stroke-width="1.4">
+<path d="M62 16H498V484H62Z" fill="url(#wood)"/><path d="M62 174H243V326H62" fill="#1a4049"/><circle cx="243" cy="250" r="56"/>
+<path d="M62 45H157 A210.6 210.6 0 0 1 157 455H62 M498 194 A56 56 0 0 0 498 306M111 210 A40 40 0 0 1 111 290"/>
+<path d="M98 221V279" stroke="#f7f4ea" stroke-width="3"/><circle cx="111" cy="250" r="7" stroke="#f7f4ea" stroke-width="2.5"/></g>
+<g id="players"></g></svg>
+<div class="keys"><span><i class="symbol round" style="color:white"></i>Attack</span><span><i class="symbol"></i>Defence</span><span>A ↔ a &nbsp; Matchup</span></div>
+<div class="controls"><button id="play">▶ Play</button><input type="range" min="0" max="200" value="100" id="clock" aria-label="Time since screen in hundredths of a second"><output id="time" for="clock">1.52 s</output></div>
+<figcaption class="row"><span class="mono">Illustration · invented positions</span><span>¼ speed</span></figcaption>
+</figure></main></div></div>
+<div class="wrap">
+<section id="evidence" class="chapter split">
+<div><div class="number mono">02 &nbsp; / &nbsp; Ten Liga ACB games</div>
+<h2>How often does the lead switch?</h2>
+<p>We paused the same 906 screens at one and two seconds. We counted a switch only when one distance led by more than a foot at the first pause and the other led by more than a foot at the second.</p>
+<p><strong>21 went from help to relocation. 47 went the other way.</strong> The 95% interval for the combined share was 5.9–9.1% across whole-game resamples.</p>
+<details><summary>What counts as movement?</summary><div>At each pause, measure how much each off-ball defender closed on the current location of the handler or screener. Take the largest gain. For relocation take the largest increase in an attacker’s distance from their defender’s starting spot. Both start at the screen. These may involve different pairs. A change in the larger distance says nothing by itself about who made a mistake.</div></details>
+</div>
+<figure class="dotbox"><div class="big" id="total"></div>
+<div class="band" role="group" aria-label="Required lead at both pauses in feet">Lead over &nbsp; <button data-band="0">0 ft</button> <button data-band="1">1 ft</button> <button data-band="2">2 ft</button></div>
+<table><caption class="sub">Rows show 1 s · Columns show 2 s</caption><thead><tr><th>1 s ↓</th><th>Help</th><th>Unclear</th><th>Relocation</th></tr></thead><tbody id="matrix"></tbody></table>
+<figcaption class="sub" id="detail" aria-live="polite"></figcaption>
+<details><summary>What happened to the close calls?</summary><div id="closeCalls"></div></details></figure></section>
+<section class="chapter"><div class="number mono">03 &nbsp; / &nbsp; Who shoots next?</div>
+<h2>Same next event.<br> The estimates move.</h2>
+<p>On 297 of the 906 screens the next event was a shot by someone outside the screen. We compared the adjusted odds of that outcome per five extra feet of each movement. A value of 1 means unchanged odds.</p>
+<div class="chart"><article class="plot"><h3>Three pauses, same screens</h3>
+<svg id="slopes" viewBox="0 0 470 232" role="img" aria-label="Help odds ratios fall from 1.34 to 1.13 to 0.93. Relocation moves from 1.33 to 1.27 to 1.26."></svg>
+<p>The help estimate fell. The relocation estimate moved less. Lines connect the three point estimates.</p></article>
+<article class="plot"><h3>Did the gap grow?</h3>
+<svg id="ratio" viewBox="0 0 470 232" role="img" aria-label="Change in relative odds ratios 1.36, 95 percent interval 0.985 to 2.041, includes one."></svg>
+<p><strong>Unresolved.</strong> We divided relocation’s odds ratio by help’s at each pause, then compared two seconds with one. The paired 95% interval includes no change.</p></article></div>
+<details><summary>Why 906 screens? What happened to quick plays?</summary><div>Of 1,520 screens, 1,048, 999 and 924 entered the respective single-pause models. All three shared 924. We dropped 18 with an event exactly at two seconds. This selection omits fast finishes. In the earlier 999-screen analysis at 1.52 seconds, the relocation-to-help ratio was 1.23 (0.93–1.58). That comparison used one pause. The new analysis resamples the same ten games 2,000 times across all pauses. All games informed design, some passes preceded measurement and independent human review remains open.</div></details>
+</section></div>
+<div class="dark"><div class="wrap"><section class="chapter"><div class="number mono">04 &nbsp; / &nbsp; Film review</div><h2>Before assigning blame, rewind.</h2>
+<div class="film"><div><span class="mono">Screen</span><h3>Mark the pairs.</h3><p>Find the three matchups away from the screen. Keep their starting positions in view.</p></div>
+<div><span class="mono blue">One second</span><h3>Who helped?</h3><p>Which defender closed on the action? Where was their assignment?</p></div>
+<div><span class="mono gold">Two seconds</span><h3>What changed?</h3><p>Trace the cutter, the next defender and any pass between pauses. Leave close calls open.</p></div></div>
+<div class="footlinks"><a href="study_b/viewer_demo.html">Explore the original invented plays in 3D ↗</a></div>
+</section><footer><span>ROTATE &nbsp; / &nbsp; Heemel Saha</span><span>Data © SkillCorner · Liga ACB 2025–26 · Exploratory study</span></footer></div></div>
+<script>
+const frames=[[-130, 30, -160, 5, -250, 210, -210, -140, -370, -210, -155, 45, -185, 15, -290, 150, -240, -110, -370, -150], [-130, 30, -160, 5, -250, 210, -210, -140, -370, -210, -155, 45, -185, 15, -290, 150, -240, -110, -370, -150], [-131, 30, -161, 5, -250, 210, -210, -140, -370, -210, -155, 45, -186, 15, -290, 150, -240, -110, -370, -149], [-131, 31, -163, 5, -250, 210, -210, -140, -370, -210, -156, 45, -187, 15, -290, 150, -241, -109, -370, -148], [-132, 31, -165, 5, -250, 210, -210, -140, -370, -210, -157, 45, -188, 15, -290, 150, -242, -108, -369, -146], [-133, 31, -167, 5, -250, 210, -210, -140, -370, -210, -158, 45, -189, 15, -290, 150, -242, -108, -369, -144], [-135, 32, -170, 5, -250, 210, -210, -140, -370, -210, -159, 45, -191, 15, -290, 150, -243, -107, -369, -141], [-136, 33, -174, 5, -250, 210, -210, -140, -370, -210, -160, 45, -193, 15, -290, 150, -245, -105, -368, -139], [-138, 34, -178, 4, -250, 210, -212, -140, -370, -210, -161, 44, -195, 16, -290, 150, -246, -104, -368, -136], [-140, 34, -182, 4, -250, 210, -216, -141, -370, -210, -163, 44, -197, 16, -290, 150, -247, -103, -367, -132], [-142, 35, -186, 4, -250, 210, -222, -141, -370, -210, -165, 44, -200, 16, -290, 150, -249, -101, -366, -129], [-145, 36, -191, 4, -250, 210, -230, -142, -370, -210, -166, 44, -203, 16, -290, 150, -250, -100, -366, -125], [-147, 37, -196, 4, -250, 210, -239, -143, -370, -210, -168, 44, -206, 16, -290, 150, -252, -98, -365, -122], [-149, 38, -202, 4, -250, 210, -250, -145, -370, -210, -170, 44, -209, 16, -290, 150, -254, -96, -365, -118], [-152, 39, -207, 3, -250, 210, -262, -146, -370, -210, -172, 43, -212, 17, -290, 150, -256, -94, -364, -115], [-155, 41, -213, 3, -250, 210, -275, -148, -370, -210, -174, 43, -215, 17, -290, 150, -258, -92, -364, -111], [-157, 42, -219, 3, -250, 210, -288, -149, -370, -210, -176, 43, -218, 17, -290, 150, -260, -90, -363, -108], [-160, 43, -225, 3, -250, 210, -301, -151, -370, -210, -179, 43, -222, 17, -290, 150, -262, -88, -362, -104], [-163, 44, -231, 3, -250, 210, -314, -152, -370, -210, -181, 43, -225, 17, -290, 150, -264, -86, -362, -101], [-166, 45, -236, 2, -250, 210, -326, -154, -370, -210, -183, 42, -228, 18, -290, 150, -265, -85, -361, -99], [-168, 46, -242, 2, -250, 210, -338, -155, -370, -210, -185, 42, -232, 18, -290, 150, -267, -83, -361, -96], [-171, 48, -248, 2, -250, 210, -349, -156, -370, -210, -187, 42, -235, 18, -290, 150, -269, -81, -361, -94], [-174, 49, -254, 2, -250, 210, -359, -158, -370, -210, -190, 42, -238, 18, -290, 150, -271, -79, -360, -92], [-177, 50, -260, 2, -250, 210, -367, -159, -370, -210, -192, 42, -242, 18, -290, 150, -273, -77, -360, -91], [-179, 51, -266, 1, -250, 210, -374, -159, -370, -210, -194, 41, -245, 19, -290, 150, -275, -75, -360, -90], [-182, 52, -271, 1, -250, 210, -378, -160, -370, -210, -196, 41, -248, 19, -290, 150, -277, -73, -360, -90]];
+const $=id=>document.getElementById(id);
+const pos=(row,k)=>[498+row[k*2]*.95,250-row[k*2+1]*.95];
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]) / 9.5;
+const start=Array.from({length:10},(_,k)=>pos(frames[0],k));
+const text=(x,y,t,c='#0b2029',size=14,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${c}" font-size="${size}">${t}</text>`;
+const line=(a,b,c,w=2,dash='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+const ring=([x,y],r,c,b='none',w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${b}" stroke-width="${w}"/>`;
+const blue='#72c9ff',gold='#ffac52',paper='#f7f4ea';
+let raf=0;
+function draw(){
+ const t=Number($('clock').value), f=t/8, a=Math.floor(f),b=Math.min(a+1,25);
+ const row=frames[a].map((v,i)=>v+(f-a)*(frames[b][i]-v));
+ const p=start.map((_,k)=>pos(row,k));
+ let s='',h=-Infinity,r=-Infinity;
+ for(let k=2;k<=4;k++){
+   s+=line(p[k],p[k+5],'#93afb4',1.4,'4 5');
+   for(const target of [0,1]) h=Math.max(h,dist(start[k+5],p[target])-dist(p[k+5],p[target]));
+   r=Math.max(r,dist(start[k+5],p[k])-dist(start[k+5],start[k]));
+ }
+ const active=k=>k===3||k===9;
+ for(const k of [3,9])if(active(k)){
+  const color=k===3?gold:blue;
+  s+=ring(start[k],10,'none',color)+ring(p[k],21,'none',color);
+  for(let j=0;j<=a;j++)s+=line(pos(frames[j],k),j===a?p[k]:pos(frames[j+1],k),color,5);
+ }
+ for(const k of [5,6,7,8,9,1,0,2,3,4]){
+   const [x,y]=p[k],c=active(k)?(k===3?gold:blue):k<5?paper:'#aec3c8';
+   if((k===5||k===6)&&dist(p[k],p[k-5])<2.85){
+     s+=line(p[k],[x-24,y-25],c)+text(x-30,y-25,'HSABChsabc'[k],c);
+     s+=`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${c}"/>`;continue
+   }
+   s+=k<5?ring(p[k],14,c,'#0b2029'):`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="3" fill="${c}" stroke="#0b2029" stroke-width="2"/>`;
+   s+=text(x,y+5,'HSABChsabc'[k],'#0b2029',16)
+ }
+ if(t<40)s+=text(373,158,'HANDLER',paper,13)+line([373,170],[p[0][0],p[0][1]-19],paper,1.4);
+ $('players').innerHTML=s;
+ $('note').textContent=(h-r>1?'Help leads by more than a foot.':r-h>1?'Relocation leads by more than a foot.':'Within one foot. No clear lead.')+' Each number shows the largest gain across the three off-ball pairs.';
+ document.querySelectorAll('[data-frame]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.frame===t));
+ $('time').textContent=(t/100).toFixed(2)+' s';
+ $('help').textContent='+'+h.toFixed(1)+' ft';
+ $('move').textContent='+'+r.toFixed(1)+' ft';
+}
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent=+$('clock').value===200?'↻ Replay':'▶ Play'}
+function play(){
+ if(raf){stop();return}
+ let init=Number($('clock').value);if(init===200)init=0;
+ const now=performance.now();$('play').textContent='Ⅱ Pause';
+ function tick(ms){const t=Math.min(200,Math.round(init+Math.max(ms-now,0)/40));$('clock').value=t;draw();if(t===200)stop();else raf=requestAnimationFrame(tick)}
+ raf=requestAnimationFrame(tick)
+}
+$('play').onclick=play;
+$('clock').oninput=()=>{stop();draw()};
+document.querySelectorAll('[data-frame]').forEach(btn=>btn.onclick=()=>{$('clock').value=btn.dataset.frame;stop();draw()});
+draw();
+const bands={"0": {"flips": 203, "from_to": [[350, 0, 66], [0, 0, 0], [137, 0, 353]], "order": ["HELP", "unclear", "RELOC"], "share": 0.2240618101545254, "unclear": 0}, "1": {"flips": 68, "from_to": [[244, 26, 21], [129, 66, 55], [47, 42, 276]], "order": ["HELP", "unclear", "RELOC"], "share": 0.07505518763796909, "unclear": 318}, "2": {"flips": 26, "from_to": [[144, 22, 10], [201, 184, 75], [16, 41, 213]], "order": ["HELP", "unclear", "RELOC"], "share": 0.02869757174392936, "unclear": 523}};
+function show(b){
+ const {from_to,flips,share,unclear}=bands[b];
+ $('total').innerHTML=flips+' <em>/ 906 · '+(100*share).toFixed(1)+'%</em>';
+ $('matrix').innerHTML=from_to.map((row,i)=>'<tr><th scope="row">'+['Help','Unclear','Relocation'][i]+'</th>'+row.map((n,j)=>'<td class="'+(Math.abs(i-j)===2?'flip':'')+'">'+n+'</td>').join('')+'</tr>').join('');
+ $('detail').textContent=flips+' switches in orange. '+unclear+' unclear at either pause, included in all 906. The study used a lead over one foot.';
+ const clearLater=from_to[1][0]+from_to[1][2], clearFirst=from_to[0][1]+from_to[2][1];
+ $('closeCalls').textContent=unclear?
+   (clearLater+from_to[1][1])+' started unclear. '+clearLater+' became clear, '+from_to[1][1]+' stayed unclear. Another '+clearFirst+' went from clear to unclear. None counts as a reversal.'
+   :'No exact ties at either pause. Even a small lead counts under this setting.';
+ document.querySelectorAll('[data-band]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.band===b));
+}
+document.querySelectorAll('[data-band]').forEach(btn=>btn.onclick=()=>show(btn.dataset.band));
+show('1');
+const y=v=>153-(v-1)*260;
+let chart=line([24,153],[444,153],'#708586',1.3,'4 5')+text(35,146,'1');
+[1,1.52,2].forEach((t,i)=>chart+=text(80+i*155,217,t.toFixed(2)+' s'));
+const series=[[1.34,1.13,0.93],[1.33,1.27,1.26]];
+series.forEach((row,j)=>{
+ const c=j?'#af470f':'#116395';
+ chart+=text(80+210*j,23,j?'● Relocation':'● Help',c);
+ row.forEach((v,i)=>{
+ const x=80+155*i;
+ if(i)chart+=line([x-155,y(row[i-1])],[x,y(v)],c,3);
+ chart+=ring([x,y(v)],5,c)+text(x,y(v)+(j?i?-13:26:i?24:-13),v,c);
+ });
+});
+$('slopes').innerHTML=chart;
+const X=v=>30+(v-.8)*300;
+$('ratio').innerHTML=line([X(1),60],[X(1),169],'#506972')+text(X(1),45,'No change')+line([X(0.985),114],[X(2.041),114],'#0b2029',5)+ring([X(1.36),114],11,'#0b2029','#f7f4ea',3)+text(X(1.36),88,'1.36')+text(X(0.985),190,'0.985')+text(X(2.041),190,'2.041');
+</script></body></html>

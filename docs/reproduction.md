@@ -2,7 +2,11 @@
 
 The scripts read files you supply. They make no downloads. Use authorized SkillCorner Liga ACB inputs from the 2025–26 study release, revision 4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66, outside the repository. Keep the provider's frame numbers and centre-origin feet. Do not export private reports to a website.
 
-## One game
+## Seven games
+
+Follow the [seven-game comparison](validation/seven.md) for the primary exposure analysis. Use the folder layout below for each authorized game.
+
+## Original one-game pilot
 
 Use a folder named for the game, such as 114243. It contains files named GAME_dynamic_events.json and GAME_tracking_data.jsonl.gz, with GAME replaced by the folder name, plus player_id_aliases.csv. The alias columns are player_id and canonical_player_id. Supply fully materialized gzip tracking.
 

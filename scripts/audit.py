@@ -50,3 +50,47 @@ if __name__ == "__main__":
     verify_timing(data, json.loads((ROOT / "configs/evaluation/fz1.json").read_text()))
     assert data["bands"]["1"]["flips"] == 68 and data["successful"] == 2000
     print("Aggregate checks passed for 68 of 906 screens")
+
+
+def verify_seven(rows, report=None):
+    metrics = ("input", "screens", "full_support", "changed", "reversals", "always_reversed")
+    if len(rows) != 7 or [sum(r[k] for r in rows.values()) for k in metrics] != [
+        1036, 604, 590, 103, 46, 30
+    ]:
+        raise ValueError("Timing or eligibility counts differ")
+    settings = rows["114243"]["settings"]
+    if set(settings) != ({f"{h}/{g}/25" for h in (1,2,3) for g in (1,2,3)} | {"2/2/22", "2/2/28"}):
+        raise ValueError("Missing sensitivity settings")
+    if report is not None and (set(rows) != set(report["timing"]["games"]) or set(rows) != set(report["exposure"])):
+        raise ValueError("Wrong game set")
+    for game, r in rows.items():
+        if r["settings"].keys() != settings.keys():
+            raise ValueError("Settings differ across games")
+        if report is not None:
+            t = report["timing"]["games"][game]
+            e = report["exposure"][game]
+            keys = ("selected", "flagged", "others", "unresolved")
+            expected = {k: t[k] for k in ("screens", "full_support", "changed", "always_reversed")}
+            expected.update(input=e["input"], reversals=t["results"].get("Reversal", 0),
+                            settings={s: [h[k] for k in keys] for s, h in e["hc1"]["settings"].items()})
+            if expected != r:
+                raise ValueError(f"Reproduction differs for {game}")
+    gaps = []
+    for setting in settings:
+        values = [r["settings"][setting] for r in rows.values()]
+        if any(not (0 <= u <= f <= n and 0 <= o < 2*f) for n, f, o, u in values):
+            raise ValueError("Check flag direction or counts")
+        n, f, o, u = map(sum, zip(*values, strict=True))
+        gaps.append(round(100*(f/n-o/(2*n)), 1))
+        if setting == "2/2/25" and (n, f, o, u) != (371, 205, 197, 141):
+            raise ValueError("Primary counts differ")
+    if (min(gaps), max(gaps)) != (16.2, 32.6):
+        raise ValueError("Sensitivity range differs")
+
+
+if __name__ == "__main__":
+    import sys
+
+    verify_seven(json.loads((ROOT / "seven-games.json").read_text()),
+                 json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else None)
+    print("Seven games and 11 settings verified")

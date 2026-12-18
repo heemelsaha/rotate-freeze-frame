@@ -2,39 +2,42 @@
 
 **A defender leaves the corner to help on a ball screen. Who covers the corner now?**
 
-[Open the interactive reviewer](https://heemelsaha.github.io/rotate-freeze-frame/help.html) · [Read the findings](docs/validation/HC1.md) · [Inspect the measurements](src/rotate/screens/exposure.py)
+[Open the interactive reviewer](https://heemelsaha.github.io/rotate-freeze-frame/help.html) · [Read the findings](docs/validation/seven.md) · [Inspect the measurements](src/rotate/screens/exposure.py)
 
 Play **Late**, then **Early**. Watch the same defender make exactly the same move.
 At one second the corner attacker is 11.7 feet from the nearest defender in one
 version and 4.5 feet away in the other. The difference is a teammate's rotation.
 These four examples are invented. All game findings below use tracking data.
 
-## What happened in a game?
+## What did seven games show?
 
-I started with 135 ball screens in one SkillCorner Liga ACB development game.
-I retained 82 with two full seconds before a qualifying event. This excludes quick finishes.
-At one second I picked the off-ball defender who closed the most ground toward
-the handler or screener. On 61 screens a single defender closed at least two feet.
+Of 1,036 SkillCorner Liga ACB ball screens, 604 had usable two-second windows.
+I measured how much ground each off-ball defender closed toward the handler or
+screener by one second. On 371 screens the leading defender closed at least two feet.
+I call that player the helper for this analysis.
 
-I followed the attacker originally matched to that defender. Did the distance to
-the nearest of **all five defenders** grow by at least two feet from the screen?
+I tracked the helper’s original attacker and measured the distance to the nearest
+of **all five defenders**. I flagged a gap if it grew by at least two feet between
+the screen and the one-second pause. I used the same rule on the two other off-ball
+attackers on each play.
 
-| Matchups on the same 61 screens | Flags | Rate |
+| Matchups on the same 371 screens | Flags | Rate |
 |---|---:|---:|
-| Helper's original attacker | 36 of 61 | 59.0% |
-| Other two off-ball attackers | 36 of 122 | 29.5% |
+| Helper’s original attacker | 205/371 | 55.3% |
+| Other off-ball attackers | 197/742 | 26.5% |
 
-The flag rate was twice as high for the helper's matchup in this game. In **11 of 36**
-flagged cases the gap returned below the threshold for three straight frames
-during the next second. The other **25** clips ended without a sustained return.
-Start there in film review. Rewind and check the pass, the attacker's movement and
-the next defender before drawing a conclusion.
+The helper’s matchup had the higher rate in all seven games. In 64 of the 205 flags,
+the gap returned below the cutoff for at least three consecutive frames in the
+following second. **141 clips ended without a sustained return.** Start there
+in film review. Rewind to see where the pass went and who covered the space.
 
-The cutoff matters. One extra foot flags 47 of 61, while three feet flags 26.
-The rate difference kept its direction across [11 settings](help-results.json).
-These overlapping checks all use one game. Selecting the largest inward movement
-can itself favour a widening gap. Movement alone cannot establish intent,
-responsibility, shot quality or the causal cost of helping. Independent review is pending.
+Selecting the largest inward movement can itself favour a widening gap. The
+attacker can move too. This exploratory comparison cannot tell us whether the
+coach called a switch, who made a mistake or how many points help cost.
+
+The [one-game pilot](docs/validation/HC1.md) is included once. The other six
+games alone gave 169/310 versus 161/620. All seven games informed earlier work.
+Independent human validation remains pending.
 
 ## Coaching application
 
@@ -48,7 +51,7 @@ The game-resampled interval for the switch rate was 5.9–9.1%. The relative ass
 
 ![Illustrative screen at two pauses](artifacts/figures/matchups.gif)
 
-[Try the blind timing exercise](https://heemelsaha.github.io/rotate-freeze-frame/film.html) · [Read the API guide](https://heemelsaha.github.io/rotate-freeze-frame/guide.html) · [Open the story](https://heemelsaha.github.io/rotate-freeze-frame/)
+[Try the blind timing exercise](https://heemelsaha.github.io/rotate-freeze-frame/film.html) · [Read the API guide](https://heemelsaha.github.io/rotate-freeze-frame/guide.html) · [Open the story](https://heemelsaha.github.io/rotate-freeze-frame/index.html)
 
 ## Install and test
 
@@ -68,6 +71,10 @@ node scripts/check_exposure.cjs
 Use new output paths. Keep reports made from private coordinates local. The [input guide](docs/study_b/film.md) covers roles, clocks and measurement limits.
 
 ## Reproduce the studies
+
+Start with the [seven-game results and commands](docs/validation/seven.md).
+Run `python scripts/audit.py` for an offline check. The pilot is part of this
+comparison. The older timing analysis has a separate sample.
 
 Use only authorized local data. The [reproduction guide](docs/reproduction.md) describes the game folder and season files.
 

@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def examples():
-    raw = json.loads((ROOT / "docs/index.html").read_text().split("const frames=")[1].split(";")[0])
+    raw = json.loads(
+        (ROOT / "docs/timing.html").read_text().split("const frames=")[1].split(";")[0]
+    )
 
     def point(t):
         i, r = divmod(t, 2)
