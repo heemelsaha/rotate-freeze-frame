@@ -1,0 +1,37 @@
+name: Publish verified packages to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Verify checksums without submitting packages
+        type: boolean
+        default: true
+        required: true
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'heemelsaha/rotate-freeze-frame'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: false
+          version: "0.10.10"
+      - name: Verify the reviewed v0.3.0 assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.3.0 --repo "$GITHUB_REPOSITORY" --pattern 'rotate_freeze_frame-0.3.0*'
+          sha256sum --check --strict <<'SUMS'
+          3c5893c1b3986a9a08bb53e5c9d0ac8e4c554dca3c167b858d9c98d7e8fc3fec  rotate_freeze_frame-0.3.0-py3-none-any.whl
+          77a6d7c30640b381894aebabc84991bea4dde672c05cc363cc4e6290bdc1e70e  rotate_freeze_frame-0.3.0.tar.gz
+          SUMS
+      - name: Publish using short-lived PyPI credentials
+        if: inputs.dry_run == false
+        run: uv publish --trusted-publishing always rotate_freeze_frame-0.3.0-py3-none-any.whl rotate_freeze_frame-0.3.0.tar.gz
