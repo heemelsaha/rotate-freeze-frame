@@ -29,7 +29,11 @@ class _Shared(Loader):
         module.__spec__ = self.spec
 
     def get_code(self, name: str) -> CodeType | None:
-        """Let ``python -m second_look.x`` run the internal module."""
+        """Let ``python -m second_look.x`` run the internal module with plain errors."""
+        if hasattr(importlib.import_module(self.spec.name), "main"):
+            call = f"run({self.spec.name.removeprefix('rotate.')!r})"
+            source = f"from second_look.commands import run\nraise SystemExit({call})\n"
+            return compile(source, str(self.spec.origin), "exec")
         code: CodeType | None = self.spec.loader.get_code(self.spec.name)  # type: ignore[union-attr]
         return code
 
@@ -37,6 +41,8 @@ class _Shared(Loader):
 class _Finder(MetaPathFinder):
     def find_spec(self, name: str, path: object = None, target: object = None) -> ModuleSpec | None:
         if not name.startswith(__name__ + "."):
+            return None
+        if name == __name__ + ".commands":
             return None
         real = importlib.util.find_spec("rotate" + name[len(__name__) :])
         if real is None:

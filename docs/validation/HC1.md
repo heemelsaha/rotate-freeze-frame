@@ -78,7 +78,7 @@ before import. Quality fields are validated for shape but do not select cases.
 ```python
 import json
 from pathlib import Path
-from rotate import ExposureAudit
+from second_look import ExposureAudit
 
 plays = json.loads(Path("docs/study_b/help-demo.json").read_text())
 audit = ExposureAudit()

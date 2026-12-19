@@ -46,7 +46,7 @@ Use expiry to choose where to rewind. Check the passing angle, the next receiver
 
 ## Run locally
 
-Run from the source folder in a fresh Python environment.
+Run from the source folder in a fresh environment with Python 3.11 to 3.14.
 
 ```sh
 python -m pip install .
