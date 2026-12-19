@@ -1,6 +1,6 @@
 ## 0.12.0rc1
 
-The Pass That Never Happened.
+Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen.
 
 # Release notes
 

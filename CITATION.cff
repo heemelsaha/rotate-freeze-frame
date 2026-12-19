@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this software when using the reviewers or measures."
-title: "ROTATE — The Pass That Never Happened"
+title: "ROTATE — Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen"
 type: software
 authors:
   - family-names: Saha
