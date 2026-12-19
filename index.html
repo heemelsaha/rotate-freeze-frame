@@ -1,83 +1,113 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ROTATE · The hidden cost of help defence</title>
-<meta name="description" content="How much space opens behind a helper on a ball screen? Explore seven Liga ACB games and replay invented rotations.">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pass That Never Happened · ROTATE</title>
+<meta name="description"
+ content="Passing options after a ball screen in 7 Liga ACB games.">
 <style>
-:root{--paper:#f9f6ed;--ink:#172c31;--warm:#b33f18;--blue:#105e83;--line:#c0c4b9}
-*{box-sizing:border-box}body{margin:auto;max-width:1300px;padding:0 5%;background:var(--paper);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
-a{color:var(--blue);text-underline-offset:4px}header,nav,.pair,footer{display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:space-between}
-header,footer{padding:24px 0;font-size:16px}header,section{border-bottom:1px solid var(--line)}
-strong.logo{background:var(--warm);color:white;padding:4px 12px;letter-spacing:.07em;border-radius:5px}
-section{padding:60px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
-h1,h2{line-height:1.04;letter-spacing:-.045em;margin:.3em 0;font-size:clamp(34px,4vw,58px)}
-h1{font-size:clamp(48px,5.5vw,82px)}em{font:italic 1em Georgia}small{font:700 15px monospace;text-transform:uppercase;color:var(--warm);letter-spacing:.045em}
-.cta{display:inline-block;background:var(--ink);color:white;padding:13px 20px;text-decoration:none;border-radius:5px}
-.pair{font-weight:650;gap:4px}.pair b{font-size:30px}.bar{background:#dfdfd6;height:22px;margin:9px 0 25px}.bar i{display:block;height:100%;background:var(--warm);transition:width .3s}
-.bar .other{background:var(--blue)}.note{font-size:16px;color:#485a5c}fieldset{border:0;padding:0;margin:24px 0}legend{padding:0 0 9px}
-button{background:transparent;border:1px solid var(--ink);padding:10px 18px;font:inherit;cursor:pointer;border-radius:5px;color:inherit}
-button[aria-pressed=true]{background:var(--ink);color:white}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}td,th{padding:10px 3px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
-iframe{width:100%;height:810px;border:1px solid var(--line);border-radius:8px;margin-top:20px}
-@media(max-width:900px){.grid{display:block}section{padding:34px 0}.grid>div+div{margin-top:35px}iframe{height:75vh}nav{font-size:14px}body{font-size:17px}}
+@font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--bg:#f1ebdf;--surface:#f8f4ec;--ink:#0e0e0d;--soft:#57524a;--rule:rgba(14,14,13,.12);--band:#f1ebdf;--band-soft:rgba(241,235,223,.64);--band-rule:rgba(241,235,223,.16);--accent:#ff6b2c;--accent-text:#b23f0a;--blue:#2b5c8a;--well:#e6dfd1;--unknown:#d9d2c4;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+a{color:var(--accent-text);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.band{display:flow-root;background:var(--ink);color:var(--band)}
+.top{border-bottom:1px solid var(--band-rule)}
+.top .wrap{display:flex;align-items:stretch;gap:28px;min-height:56px}
+.mark{align-self:center;color:var(--band);font-size:20px;font-weight:700;line-height:1;letter-spacing:.03em;text-decoration:none;transform:skewX(-9deg);border-bottom:3px solid var(--accent);padding-bottom:4px}
+.menu{display:flex;gap:4px}
+.menu a{display:flex;align-items:center;padding:0 12px;color:var(--band-soft);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.menu a:hover{color:var(--band)}.menu a[aria-current]{color:var(--band);box-shadow:inset 0 -2px 0 var(--accent)}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:26px;padding-bottom:26px}
+.head>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.context{color:var(--band-soft);font:12px var(--mono)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-bottom:30px;border:1px solid var(--band-rule);border-radius:14px;background:var(--band-rule);overflow:hidden}
+.tiles div{background:var(--ink);padding:16px 18px}
+.tiles dt,.tiles dd{margin:0}.tiles dt{color:var(--band-soft);font:11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.tiles dd{margin-top:6px;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.tiles small{display:block;margin-top:4px;color:var(--band-soft);font-size:12px;font-weight:400;letter-spacing:0;white-space:normal}
+main.wrap{padding-top:36px;padding-bottom:24px}
+.chapter{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:44px}
+.chapter>header{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.chapter>header span{color:var(--accent-text);font:13px var(--mono)}
+.chapter>header a{margin-left:auto;font-size:13px;font-weight:600;text-decoration:none}
+h2{margin:0;font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.lead{max-width:66ch;margin:0 0 16px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px 22px}
+.wide{grid-column:1/-1}
+.card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.unit{display:block;color:var(--soft);font:11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.note{margin:14px 0 0;color:var(--soft);font-size:13px;line-height:1.5}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+td{font-family:var(--mono);font-size:13px;white-space:nowrap}
+th{font-weight:500}thead th{color:var(--soft);font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;vertical-align:bottom}
+th:first-child,td:first-child{padding-left:0;text-align:left}th:last-child,td:last-child{padding-right:0}
+tbody tr:last-child>*{border-bottom:0}
+.best{font-weight:700}
+.bars{display:grid;gap:14px}
+.bars p{display:flex;justify-content:space-between;gap:12px;margin:0 0 5px}.bars b{font:600 13px/1.7 var(--mono)}
+.bar{display:flex;height:14px;border-radius:3px;background:var(--well);overflow:hidden}
+.bar i{background:var(--ink)}.bar i.hot{background:var(--accent)}
+.stack{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:10px 12px;font:12px var(--mono)}
+.stack .bar{height:34px;border-radius:5px}
+.stack .bar span{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.kept{background:var(--ink);color:var(--band)}.other{background:var(--blue);color:#fff}.none{background:var(--accent);color:var(--ink)}.lost{background:var(--unknown);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:13px}
+.legend li{display:flex;align-items:center;gap:7px}.legend i{width:11px;height:11px;border-radius:2px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--ink);padding:7px 13px;font:500 12px var(--mono);cursor:pointer}
+.seg button+button{border-left:1px solid var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:var(--band)}
+button,select{min-height:38px;border:1px solid rgba(14,14,13,.28);border-radius:8px;background:var(--surface);color:var(--ink);padding:7px 14px;font:500 14px var(--sans);cursor:pointer}
+button:hover{border-color:var(--ink)}button:disabled{cursor:default;opacity:.4}
+button.main,.choices button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--band)}
+.band select{background:var(--ink);border-color:var(--band-rule);color:var(--band);font:13px var(--mono)}
+.band label{display:inline-flex;align-items:center;gap:8px;color:var(--band-soft);font:12px var(--mono)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px}
+.play{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.court{display:block;width:100%;max-height:60vh}
+input[type=range]{display:block;width:100%;margin:16px 0 14px;accent-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.row output{margin-left:auto;font:600 15px var(--mono)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:13px}
+.key span{display:flex;align-items:center;gap:7px}.key i{width:12px;height:12px}
+.key .a{border-radius:50%;background:#c9460f}.key .d{background:var(--blue)}.key .o{border:2px solid #c9460f;border-radius:50%}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+footer.wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;padding-bottom:36px;color:var(--soft);font-size:13px}
+#timeline{margin:14px 0}
+.track{display:flex;align-items:center;gap:12px;margin:8px 0;font:600 13px var(--mono)}
+.rail{position:relative;flex:1;height:22px;border-radius:4px;background:var(--well)}
+.rail button{position:absolute;top:0;height:100%;min-height:0;padding:0;border:0;border-radius:3px;background:var(--accent)}
+.rail i{position:absolute;top:-3px;width:2px;height:28px;background:var(--ink);pointer-events:none}
+tr.on>*{background:rgba(255,107,44,.12)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles div:last-child{grid-column:1/-1}.cards,.play{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.wrap{padding-left:16px;padding-right:16px}.top .wrap{gap:10px}.mark{font-size:16px}.menu{gap:0}.menu a{padding:0 8px;font-size:13px}h1{font-size:25px}.tiles dd{font-size:21px}.tiles div{padding:13px 14px}.card{padding:16px}th,td{padding:8px 5px}td{font-size:12px}thead th{letter-spacing:0}}
 </style></head><body>
-<header><strong class="logo">ROTATE</strong><nav><a href="guide.html">Python guide</a><a href="#findings">Seven games</a><a href="#review">Film room</a><a href="timing.html">Earlier timing study</a></nav></header>
-<main>
-<section class="grid"><div>
-<small>SkillCorner · Liga ACB</small>
-<h1>The hidden cost<br><em>of help defence</em></h1>
-<p>A defender leaves the corner to help on a ball screen. Who covers the corner now?</p>
-<p>Across seven games, the helper’s original attacker gained at least two feet of space about twice as often as the other off-ball attackers.</p>
-<a class="cta" href="help.html">Open the help reviewer ↗</a>
-</div><div>
-<small>371 screens · One second after the screen</small>
-<h2>Who gained space?</h2>
-<p>Compare the distance to the nearest of all five defenders at the screen and one second later.</p>
-<fieldset><legend>Minimum increase in space</legend>
-<button aria-pressed="false" data-gap="1">1 ft</button>
-<button aria-pressed="true" data-gap="2">2 ft</button>
-<button aria-pressed="false" data-gap="3">3 ft</button></fieldset>
-<div aria-live="polite">
-<div class="pair">Helper’s matchup <b id="h">55.3%</b></div>
-<div class="bar"><i id="hbar" style="width:55.3%"></i></div>
-<div class="pair">Other off-ball matchups <b id="o">26.5%</b></div>
-<div class="bar"><i id="obar" class="other" style="width:26.5%"></i></div>
-<div id="counts">205 of 371 compared with 197 of 742.</div></div>
-<p class="note">Two comparison attackers share each play. The help rule stays fixed at two feet.</p>
-</div></section>
-<section class="grid" id="findings"><div>
-<small>At the two-foot cutoff</small>
-<h2>Did the gap close?</h2>
-<p>Of 205 flags, <strong>64</strong> fell below the cutoff for three consecutive frames in the following second. <strong>141</strong> reached the end of the clip without that sustained return.</p>
-<p>Start with those 141 plays. Watch the pass, the attacker and the next rotation. A defender can give up space deliberately.</p>
-<p class="note">1,036 screens yielded 604 eligible windows. In 371, one off-ball defender closed the most ground toward the handler or screener and gained at least two feet. This selection can itself favour widening gaps. These observations cannot establish fault or points conceded.</p>
-</div><div><table><caption>Flags by original matchup</caption>
-<thead><tr><th>Game</th><th>Helper</th><th>Others</th></tr></thead>
-<tbody>
-<tr><td>114086</td><td>29/50</td><td>18/100</td></tr>
-<tr><td>114099</td><td>26/49</td><td>26/98</td></tr>
-<tr><td>114169</td><td>20/46</td><td>23/92</td></tr>
-<tr><td>179612</td><td>29/46</td><td>28/92</td></tr>
-<tr><td>191313</td><td>39/66</td><td>36/132</td></tr>
-<tr><td>188630</td><td>26/53</td><td>30/106</td></tr>
-<tr><td>114243</td><td>36/61</td><td>36/122</td></tr>
-</tbody></table><p class="note">The helper’s matchup had the higher rate in each game. All seven games informed earlier work.</p></div></section>
-<section id="review"><small>Four invented plays</small><h2>Same help, different rotation</h2>
-<p>Play <strong>Late</strong> and then <strong>Early</strong>. Watch the blue line shorten when another defender arrives. <a href="help.html">Open full screen ↗</a></p>
-<iframe loading="lazy" src="help.html" title="Interactive exposure reviewer with four invented half-court plays"></iframe>
-</section></main>
-<footer>Heemel Saha · ROTATE <a href="timing.html">How the earlier timing analysis differs ↗</a></footer>
+<div class="band"><div class="top"><div class="wrap"><a class="mark" href="index.html">ROTATE</a><nav class="menu" id="menu" aria-label="Pages"><a href="index.html" aria-current=page>Overview</a><a href="decision.html">Pass or hold</a><a href="unthrown.html">Replay</a></nav></div></div>
+<div class="wrap"><div class="head"><div><h1>The Pass That Never Happened</h1>
+<span class="context">7 games · Liga ACB 2025–26</span></div></div>
+<dl class="tiles"><div><dt>Plays with an opening</dt><dd>664<small>of 692 eligible plays</small></dd></div><div><dt>First opening closed</dt><dd>152<small>within 0.60 seconds</small></dd></div><div><dt>No other option</dt><dd>101 of 152<small>when the first one closed</small></dd></div><div><dt>Caught it anyway</dt><dd>46 of 206<small>by the first player to close</small></dd></div><div><dt>Forecast</dt><dd>40 of 70<small>picks where every option closed</small></dd></div></dl></div></div>
+<main class="wrap">
+<section class="chapter" id="passing-windows"><header><span>01</span><h2>Passing windows</h2><a href="unthrown.html">Replay →</a></header><p class="lead">A player is open with six feet of space, a clear lane past moving defenders, and time to catch and shoot before pressure arrives.</p><div class="cards"><article class="card wide"><div class="card-head"><div><span class="unit">664 plays, time since the opening</span><h3>The first opening over time</h3></div></div><div class="stack"><span>0.40 s</span><div class="bar"><span class="kept" style="width:76.05%" title="Still open">505</span><span class="other" style="width:4.97%" title="Closed, another option open">33</span><span class="none" style="width:11.14%" title="Closed, no option open">74</span><span class="lost" style="width:7.83%" title="Not known">52</span></div><span>0.60 s</span><div class="bar"><span class="kept" style="width:62.50%" title="Still open">415</span><span class="other" style="width:7.68%" title="Closed, another option open">51</span><span class="none" style="width:15.21%" title="Closed, no option open">101</span><span class="lost" style="width:14.61%" title="Not known">97</span></div><span>0.80 s</span><div class="bar"><span class="kept" style="width:51.20%" title="Still open">340</span><span class="other" style="width:10.54%" title="Closed, another option open">70</span><span class="none" style="width:17.17%" title="Closed, no option open">114</span><span class="lost" style="width:21.08%" title="Not known">140</span></div></div><ul class="legend"><li><i class="kept"></i>Still open</li><li><i class="other"></i>Closed, another option open</li><li><i class="none"></i>Closed, no option open</li><li><i class="lost"></i>Not known</li></ul><p class="note">Not known means a pass or the end of tracking came first.</p></article><article class="card"><div class="card-head"><div><span class="unit">206 plays with a known completion</span><h3>Next catch after an opening closed</h3></div></div><div class="bars"><div><p><span>Another player</span><b>160</b></p><div class="bar"><i style="width:77.67%"></i></div></div><div><p><span>Same player, still closed</span><b>33</b></p><div class="bar"><i class=hot style="width:16.02%"></i></div></div><div><p><span>Same player, open again</span><b>13</b></p><div class="bar"><i class=hot style="width:6.31%"></i></div></div></div><p class="note">Another 230 plays had no known completion.</p></article><article class="card"><div class="card-head"><div><span class="unit">551 plays tracked the full time</span><h3>Passing options through 0.60 seconds</h3></div></div><div class="bars"><div><p><span>Always one open</span><b>453</b></p><div class="bar"><i style="width:82.21%"></i></div></div><div><p><span>None open at the end</span><b>73</b></p><div class="bar"><i class=hot style="width:13.25%"></i></div></div><div><p><span>Lost, then back</span><b>25</b></p><div class="bar"><i class=hot style="width:4.54%"></i></div></div></div></article></div></section>
+<section class="chapter" id="forecast"><header><span>02</span><h2>Forecast</h2></header><div class="cards"><article class="card"><div class="card-head"><div><span class="unit">Clips picked per game</span><h3>Plays where every option closed</h3></div><div class="seg" role="group" aria-label="Clips per game"><button type="button" data-clips="5" aria-pressed="false">5</button><button type="button" data-clips="10" aria-pressed="true">10</button><button type="button" data-clips="20" aria-pressed="false">20</button></div></div><div class="bars" id="clips" aria-live="polite"><div><p><span>New forecast</span><b>40 of 70</b></p><div class="bar"><i class=hot style="width:57.14%"></i></div></div><div><p><span>Earlier model</span><b>33 of 70</b></p><div class="bar"><i style="width:47.14%"></i></div></div><div><p><span>Random picks</span><b>10.6 of 70</b></p><div class="bar"><i style="width:15.14%"></i></div></div></div><p class="note">The forecast picks clips at the moment of the first opening.</p></article><article class="card"><div class="card-head"><div><span class="unit">Log loss, lower is better</span><h3>Forecast error by game</h3></div></div><div class="scroll"><table><thead><tr><th scope="col">Game</th><th scope="col">Plays</th><th scope="col">Earlier</th><th scope="col">New</th></tr></thead><tbody><tr><th scope="row">114086</th><td>88</td><td>1.148</td><td><span class="best">1.115</span></td></tr><tr><th scope="row">114099</th><td>96</td><td>0.942</td><td><span class="best">0.887</span></td></tr><tr><th scope="row">114169</th><td>111</td><td>1.089</td><td><span class="best">1.055</span></td></tr><tr><th scope="row">114243</th><td>90</td><td>1.114</td><td><span class="best">1.077</span></td></tr><tr><th scope="row">179612</th><td>88</td><td>0.942</td><td><span class="best">0.912</span></td></tr><tr><th scope="row">188630</th><td>91</td><td>0.728</td><td><span class="best">0.666</span></td></tr><tr><th scope="row">191313</th><td>100</td><td>0.824</td><td><span class="best">0.822</span></td></tr></tbody></table></div></article></div></section>
+<section class="chapter" id="interruptions"><header><span>03</span><h2>Interruptions</h2></header><p class="lead">Every option closed within the next 0.40 seconds on 74 of 609 plays.</p><div class="cards"><article class="card"><div class="card-head"><div><span class="unit">Brier error, lower is better</span><h3>Forecast of the next interruption</h3></div></div><div class="scroll"><table><thead><tr><th scope="col">Uses</th><th scope="col">Error</th><th scope="col">Found in 70 clips</th></tr></thead><tbody><tr><th scope="row">Average of other games</th><td>0.1076</td><td>4</td></tr><tr><th scope="row">Current spacing</th><td>0.0792</td><td>39</td></tr><tr><th scope="row">Spacing and recent history</th><td><span class="best">0.0671</span></td><td>37</td></tr></tbody></table></div></article><article class="card"><div class="card-head"><div><span class="unit">Brier error, lower is better</span><h3>Interruption error by game</h3></div></div><div class="scroll"><table><thead><tr><th scope="col">Game</th><th scope="col">Interrupted</th><th scope="col">Spacing</th><th scope="col">History</th></tr></thead><tbody><tr><th scope="row">114086</th><td>11 of 81</td><td>0.091</td><td><span class="best">0.078</span></td></tr><tr><th scope="row">114099</th><td>4 of 87</td><td>0.048</td><td><span class="best">0.045</span></td></tr><tr><th scope="row">114169</th><td>18 of 99</td><td>0.106</td><td><span class="best">0.084</span></td></tr><tr><th scope="row">114243</th><td>15 of 80</td><td>0.093</td><td><span class="best">0.073</span></td></tr><tr><th scope="row">179612</th><td>11 of 83</td><td>0.091</td><td><span class="best">0.083</span></td></tr><tr><th scope="row">188630</th><td>6 of 86</td><td>0.052</td><td><span class="best">0.046</span></td></tr><tr><th scope="row">191313</th><td>9 of 93</td><td>0.072</td><td><span class="best">0.060</span></td></tr></tbody></table></div></article></div></section>
+<section class="chapter" id="scoring"><header><span>04</span><h2>Scoring</h2><a href="decision.html">Pass or hold →</a></header><div class="cards"><article class="card"><div class="card-head"><div><span class="unit">Lower is better</span><h3>Scoring forecast error</h3></div></div><div class="scroll"><table><thead><tr><th scope="col">Outcome</th><th scope="col">Plays</th><th scope="col">Average</th><th scope="col">Spacing</th><th scope="col">History</th></tr></thead><tbody><tr><th scope="row">Points</th><td>551</td><td><span class="best">1.400</span></td><td>1.416</td><td>1.430</td></tr><tr><th scope="row">Shot quality</th><td>418</td><td><span class="best">235.1</span></td><td>246.4</td><td>242.4</td></tr><tr><th scope="row">Shot attempt</th><td>551</td><td><span class="best">0.1784</span></td><td>0.1814</td><td>0.1854</td></tr><tr><th scope="row">Turnover</th><td>551</td><td><span class="best">0.1037</span></td><td>0.1043</td><td>0.1055</td></tr><tr><th scope="row">Free throws</th><td>551</td><td><span class="best">0.0941</span></td><td>0.0969</td><td>0.0976</td></tr></tbody></table></div><p class="note">The average of the other games was the best forecast for every outcome.</p></article><article class="card"><div class="card-head"><div><span class="unit">Plays tracked for 0.60 seconds</span><h3>Points after the first opening closed</h3></div></div><div class="scroll"><table><thead><tr><th scope="col">At closing</th><th scope="col">Plays</th><th scope="col">Points</th><th scope="col">Per play</th></tr></thead><tbody><tr><th scope="row">No other option</th><td>92</td><td>66</td><td>0.72</td></tr><tr><th scope="row">Another option open</th><td>44</td><td>43</td><td>0.98</td></tr></tbody></table></div><p class="note">These are averages, not proof that a closed opening costs points.</p></article></div></section>
+<p class="lead">I used all seven games while building these measures, so results on new games
+are not known.</p>
+</main>
+<footer class="wrap"><span>Heemel Saha</span><span>Data from SkillCorner</span>
+<a href="https://github.com/heemelsaha/rotate-freeze-frame">Code on GitHub</a></footer>
 <script>
-const totals={"1":[267,304],"2":[205,197],"3":[143,120]};
-const buttons=document.querySelectorAll('[data-gap]');
-for(const button of buttons)button.onclick=()=>{
- for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
- const [h,o]=totals[button.dataset.gap];
- for(const [id,n,total] of [['h',h,371],['o',o,742]]){
-  const pct=(100*n/total).toFixed(1)+'%';
-  document.getElementById(id).textContent=pct;
-  document.getElementById(id+'bar').style.width=pct;
- }
- document.getElementById('counts').textContent=h+' of 371 compared with '+o+' of 742.';
-};
+const clips={"5":"<div><p><span>New forecast<\/span><b>25 of 35<\/b><\/p><div class=\"bar\"><i class=hot style=\"width:71.43%\"><\/i><\/div><\/div><div><p><span>Earlier model<\/span><b>18 of 35<\/b><\/p><div class=\"bar\"><i style=\"width:51.43%\"><\/i><\/div><\/div><div><p><span>Random picks<\/span><b>5.3 of 35<\/b><\/p><div class=\"bar\"><i style=\"width:15.14%\"><\/i><\/div><\/div>","10":"<div><p><span>New forecast<\/span><b>40 of 70<\/b><\/p><div class=\"bar\"><i class=hot style=\"width:57.14%\"><\/i><\/div><\/div><div><p><span>Earlier model<\/span><b>33 of 70<\/b><\/p><div class=\"bar\"><i style=\"width:47.14%\"><\/i><\/div><\/div><div><p><span>Random picks<\/span><b>10.6 of 70<\/b><\/p><div class=\"bar\"><i style=\"width:15.14%\"><\/i><\/div><\/div>","20":"<div><p><span>New forecast<\/span><b>58 of 140<\/b><\/p><div class=\"bar\"><i class=hot style=\"width:41.43%\"><\/i><\/div><\/div><div><p><span>Earlier model<\/span><b>48 of 140<\/b><\/p><div class=\"bar\"><i style=\"width:34.29%\"><\/i><\/div><\/div><div><p><span>Random picks<\/span><b>21.1 of 140<\/b><\/p><div class=\"bar\"><i style=\"width:15.07%\"><\/i><\/div><\/div>"};
+const buttons=document.querySelectorAll('[data-clips]');
+buttons.forEach(b=>b.onclick=()=>{
+ document.getElementById('clips').innerHTML=clips[b.dataset.clips];
+ buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+});
 </script></body></html>
