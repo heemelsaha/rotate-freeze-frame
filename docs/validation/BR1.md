@@ -76,7 +76,7 @@ Across the held-out plays, expected versus observed counts for active, expired, 
 * Doubling quadrature resolution changed the reported curve and conditional probability means by less than 0.00001. Sample means differed from analytic means by less than 0.003. Tests also check a known beta posterior, simulated rate recovery, tied events and prefix-only forecasting.
 * At 0.60 seconds the all-play active estimate was 62.5%. Changing the exit prior to Beta(1,24) gave 61.8%. Fixing κ at 50 or 1250 gave 59.3% or 62.9%. The timing gain estimate among fresh replacements changed from 32.8% to 31.9% under Beta(0.5,0.5) branch priors.
 * For each time band simulate 4,000 prior and posterior panels at the observed exposure counts. All six observed exit totals and across-game standard deviations of per-frame exit rates fell inside the posterior 95% ranges. These checks condition on exposure. They do not simulate the full selection process or establish external calibration.
-* The model treats PT1 geometric flags as observed. The separate tracking perturbations in PT1 do not propagate into these posterior intervals. Human judgements and independent unseen games are still pending.
+* The model treats PT1 geometric flags as observed. The separate tracking perturbations in PT1 do not propagate into these posterior intervals. Independent unseen games are still pending.
 
 ## Running it
 
