@@ -1,0 +1,37 @@
+{
+  "114086": {
+    "114086_dynamic_events.json": "d2867d13bd877d315e2b98097328f8832e26272a4114e058280ae88c05175da4",
+    "114086_tracking_data.jsonl.gz": "df4043c143a6f7e3996089d4e20f19b25608a90b40f9a449d927dce89b0da846",
+    "player_id_aliases.csv": "973626f7cfaedaee331d394dab7fe40ce31611b44fd38faec0939fd6f1eba9a4"
+  },
+  "114099": {
+    "114099_dynamic_events.json": "6432dd25fae6f34a4f47d1e21fe605a8e05935f9e2cc9a11e70912a4b56d2f0d",
+    "114099_tracking_data.jsonl.gz": "1e4af3c2ea8f56f80a2b4adb56ffcf5abc479145c7dec55ebd7ebda652a2cc38",
+    "player_id_aliases.csv": "973626f7cfaedaee331d394dab7fe40ce31611b44fd38faec0939fd6f1eba9a4"
+  },
+  "114169": {
+    "114169_dynamic_events.json": "6378bf1c909fe6a0576400adf15e57c9fd52576972c1afe3f920d7f1241d78d6",
+    "114169_tracking_data.jsonl.gz": "0b9f028febc7f7d46e7bd3d2bffa10c50ad85abbf0dd2a7937d5f32895e685f0",
+    "player_id_aliases.csv": "973626f7cfaedaee331d394dab7fe40ce31611b44fd38faec0939fd6f1eba9a4"
+  },
+  "179612": {
+    "179612_dynamic_events.json": "615c177ad7db45beb66690dbf4329c2e189d6c1f4178f4c77cac8231a69877ae",
+    "179612_tracking_data.jsonl.gz": "9681027e1306a2e5d6a6b80459ea2fc0816f455e5b65508c8ba9f32cc85024b8",
+    "player_id_aliases.csv": "973626f7cfaedaee331d394dab7fe40ce31611b44fd38faec0939fd6f1eba9a4"
+  },
+  "191313": {
+    "191313_dynamic_events.json": "77f05d28ddbd52f516df8d3c08afe7c3d8ec8d3b2f5a9e28993d4b3b2d049c2e",
+    "191313_tracking_data.jsonl.gz": "a1c7cc6b5070686a8c5254a4a89627d289680c9f103bbe469b850f24a0742883",
+    "player_id_aliases.csv": "973626f7cfaedaee331d394dab7fe40ce31611b44fd38faec0939fd6f1eba9a4"
+  },
+  "188630": {
+    "188630_dynamic_events.json": "93caf5a6a205e2ed9806f5569b415a62890ed4bb195c4a3a86d08d5776e39cac",
+    "188630_tracking_data.jsonl.gz": "1a289ff627f8985f3f54021fc6e3ad5b97c11e7b5e85bbd1d1a0842b9d1a17c6",
+    "player_id_aliases.csv": "973626f7cfaedaee331d394dab7fe40ce31611b44fd38faec0939fd6f1eba9a4"
+  },
+  "114243": {
+    "114243_dynamic_events.json": "05189826c14f9d15b1a5ec5e21831ed1ad4c177785c108a4ea6fb3c2522ea60b",
+    "114243_tracking_data.jsonl.gz": "a150110f57c365940ae1da32243cf924628c443ea16a85336c8cc4a674e05c0e",
+    "player_id_aliases.csv": "973626f7cfaedaee331d394dab7fe40ce31611b44fd38faec0939fd6f1eba9a4"
+  }
+}

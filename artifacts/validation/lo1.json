@@ -1,0 +1,710 @@
+{
+  "adjusted": {
+    "n": 136,
+    "omit": {
+      "114086": -0.25120338,
+      "114099": -0.33092315,
+      "114169": -0.05844335,
+      "114243": -0.12398407,
+      "179612": -0.12191644,
+      "188630": -0.11072668,
+      "191313": -0.26417168
+    },
+    "sensitivity": {
+      "1": -0.21334537,
+      "10": -0.19008776,
+      "100": -0.20243928
+    }
+  },
+  "assumptions": {
+    "changed": 55,
+    "consistent": 46,
+    "lane": 60,
+    "time": 43
+  },
+  "backups": {
+    "0": {
+      "active": 309,
+      "covered": 27,
+      "covered_full": {
+        "empty": 2,
+        "n": 23,
+        "points": 21,
+        "quality": 683.003784,
+        "shots": 16
+      },
+      "lost": 96,
+      "lost_full": {
+        "empty": 65,
+        "n": 87,
+        "points": 57,
+        "quality": 2370.881755,
+        "shots": 63
+      },
+      "stopped": 80
+    },
+    "1": {
+      "active": 106,
+      "covered": 24,
+      "covered_full": {
+        "empty": 2,
+        "n": 21,
+        "points": 22,
+        "quality": 711.960096,
+        "shots": 19
+      },
+      "lost": 5,
+      "lost_full": {
+        "empty": 4,
+        "n": 5,
+        "points": 9,
+        "quality": 262.773853,
+        "shots": 5
+      },
+      "stopped": 17
+    }
+  },
+  "coverage": {
+    "blitz": {
+      "active": 3,
+      "covered": 0,
+      "covered_full": {
+        "empty": 0,
+        "n": 0,
+        "points": 0,
+        "quality": 0,
+        "shots": 0
+      },
+      "lost": 1,
+      "lost_full": {
+        "empty": 1,
+        "n": 1,
+        "points": 2,
+        "quality": 43.285625,
+        "shots": 1
+      },
+      "stopped": 0
+    },
+    "ice": {
+      "active": 5,
+      "covered": 0,
+      "covered_full": {
+        "empty": 0,
+        "n": 0,
+        "points": 0,
+        "quality": 0,
+        "shots": 0
+      },
+      "lost": 1,
+      "lost_full": {
+        "empty": 0,
+        "n": 1,
+        "points": 2,
+        "quality": 47.167496,
+        "shots": 1
+      },
+      "stopped": 0
+    },
+    "none": {
+      "active": 1,
+      "covered": 0,
+      "covered_full": {
+        "empty": 0,
+        "n": 0,
+        "points": 0,
+        "quality": 0,
+        "shots": 0
+      },
+      "lost": 2,
+      "lost_full": {
+        "empty": 2,
+        "n": 2,
+        "points": 5,
+        "quality": 86.097183,
+        "shots": 2
+      },
+      "stopped": 0
+    },
+    "show": {
+      "active": 182,
+      "covered": 19,
+      "covered_full": {
+        "empty": 1,
+        "n": 17,
+        "points": 13,
+        "quality": 476.253611,
+        "shots": 12
+      },
+      "lost": 42,
+      "lost_full": {
+        "empty": 23,
+        "n": 36,
+        "points": 23,
+        "quality": 1050.3332,
+        "shots": 27
+      },
+      "stopped": 42
+    },
+    "soft": {
+      "active": 172,
+      "covered": 21,
+      "covered_full": {
+        "empty": 2,
+        "n": 19,
+        "points": 20,
+        "quality": 687.959991,
+        "shots": 17
+      },
+      "lost": 35,
+      "lost_full": {
+        "empty": 27,
+        "n": 33,
+        "points": 20,
+        "quality": 947.574477,
+        "shots": 26
+      },
+      "stopped": 45
+    },
+    "switch": {
+      "active": 52,
+      "covered": 11,
+      "covered_full": {
+        "empty": 1,
+        "n": 8,
+        "points": 10,
+        "quality": 230.750278,
+        "shots": 6
+      },
+      "lost": 20,
+      "lost_full": {
+        "empty": 16,
+        "n": 19,
+        "points": 14,
+        "quality": 459.197626,
+        "shots": 11
+      },
+      "stopped": 10
+    }
+  },
+  "folds": {
+    "114086": {
+      "count": {
+        "actual": 12,
+        "brier": 0.63584992,
+        "expected": 13.76864786,
+        "hits": 4,
+        "log": 1.14835058,
+        "n": 88
+      },
+      "gap": {
+        "actual": 12,
+        "brier": 0.65472961,
+        "expected": 13.71453783,
+        "hits": 3,
+        "log": 1.21670052,
+        "n": 88
+      },
+      "geometry": {
+        "actual": 12,
+        "brier": 0.64430714,
+        "expected": 13.79272989,
+        "hits": 3,
+        "log": 1.16919719,
+        "n": 88
+      },
+      "mse": {
+        "average": 1.50541439,
+        "geometry": 1.49646358,
+        "reserve": 1.50217958
+      },
+      "reserve": {
+        "actual": 12,
+        "brier": 0.63452758,
+        "expected": 13.54883398,
+        "hits": 4,
+        "log": 1.14612965,
+        "n": 88
+      }
+    },
+    "114099": {
+      "count": {
+        "actual": 10,
+        "brier": 0.49796557,
+        "expected": 12.22547522,
+        "hits": 4,
+        "log": 0.94175856,
+        "n": 96
+      },
+      "gap": {
+        "actual": 10,
+        "brier": 0.53977043,
+        "expected": 16.0819282,
+        "hits": 0,
+        "log": 1.04229758,
+        "n": 96
+      },
+      "geometry": {
+        "actual": 10,
+        "brier": 0.50869601,
+        "expected": 13.22596232,
+        "hits": 3,
+        "log": 0.98600214,
+        "n": 96
+      },
+      "mse": {
+        "average": 1.32514837,
+        "geometry": 1.32164532,
+        "reserve": 1.32424065
+      },
+      "reserve": {
+        "actual": 10,
+        "brier": 0.49538063,
+        "expected": 12.16709236,
+        "hits": 4,
+        "log": 0.92853943,
+        "n": 96
+      }
+    },
+    "114169": {
+      "count": {
+        "actual": 23,
+        "brier": 0.59676463,
+        "expected": 21.61433852,
+        "hits": 5,
+        "log": 1.08860371,
+        "n": 111
+      },
+      "gap": {
+        "actual": 23,
+        "brier": 0.6290616,
+        "expected": 15.16320324,
+        "hits": 1,
+        "log": 1.16000895,
+        "n": 111
+      },
+      "geometry": {
+        "actual": 23,
+        "brier": 0.60163411,
+        "expected": 20.86395822,
+        "hits": 5,
+        "log": 1.11702774,
+        "n": 111
+      },
+      "mse": {
+        "average": 1.25195256,
+        "geometry": 1.26050216,
+        "reserve": 1.27015176
+      },
+      "reserve": {
+        "actual": 23,
+        "brier": 0.59198467,
+        "expected": 21.74191261,
+        "hits": 5,
+        "log": 1.07393886,
+        "n": 111
+      }
+    },
+    "114243": {
+      "count": {
+        "actual": 19,
+        "brier": 0.63119709,
+        "expected": 14.24293563,
+        "hits": 4,
+        "log": 1.11386197,
+        "n": 90
+      },
+      "gap": {
+        "actual": 19,
+        "brier": 0.7010549,
+        "expected": 12.80019622,
+        "hits": 1,
+        "log": 1.27803398,
+        "n": 90
+      },
+      "geometry": {
+        "actual": 19,
+        "brier": 0.64344739,
+        "expected": 13.73808415,
+        "hits": 4,
+        "log": 1.14852577,
+        "n": 90
+      },
+      "mse": {
+        "average": 1.37744864,
+        "geometry": 1.43301269,
+        "reserve": 1.43721758
+      },
+      "reserve": {
+        "actual": 19,
+        "brier": 0.62950905,
+        "expected": 14.35642979,
+        "hits": 4,
+        "log": 1.10963248,
+        "n": 90
+      }
+    },
+    "179612": {
+      "count": {
+        "actual": 14,
+        "brier": 0.49218749,
+        "expected": 13.96802714,
+        "hits": 3,
+        "log": 0.9416976,
+        "n": 88
+      },
+      "gap": {
+        "actual": 14,
+        "brier": 0.50940039,
+        "expected": 13.42130576,
+        "hits": 2,
+        "log": 0.99349931,
+        "n": 88
+      },
+      "geometry": {
+        "actual": 14,
+        "brier": 0.49563719,
+        "expected": 13.74564493,
+        "hits": 3,
+        "log": 0.95644606,
+        "n": 88
+      },
+      "mse": {
+        "average": 1.30271766,
+        "geometry": 1.27557813,
+        "reserve": 1.28921757
+      },
+      "reserve": {
+        "actual": 14,
+        "brier": 0.48810051,
+        "expected": 13.90631615,
+        "hits": 3,
+        "log": 0.93008085,
+        "n": 88
+      }
+    },
+    "188630": {
+      "count": {
+        "actual": 9,
+        "brier": 0.38449286,
+        "expected": 11.56892119,
+        "hits": 6,
+        "log": 0.72828334,
+        "n": 91
+      },
+      "gap": {
+        "actual": 9,
+        "brier": 0.43934198,
+        "expected": 14.51195522,
+        "hits": 1,
+        "log": 0.87178345,
+        "n": 91
+      },
+      "geometry": {
+        "actual": 9,
+        "brier": 0.38864612,
+        "expected": 11.86870184,
+        "hits": 5,
+        "log": 0.75280637,
+        "n": 91
+      },
+      "mse": {
+        "average": 1.37979209,
+        "geometry": 1.379682,
+        "reserve": 1.3862175
+      },
+      "reserve": {
+        "actual": 9,
+        "brier": 0.38368198,
+        "expected": 11.67401975,
+        "hits": 6,
+        "log": 0.7159645,
+        "n": 91
+      }
+    },
+    "191313": {
+      "count": {
+        "actual": 14,
+        "brier": 0.41867319,
+        "expected": 14.4923392,
+        "hits": 7,
+        "log": 0.82386261,
+        "n": 100
+      },
+      "gap": {
+        "actual": 14,
+        "brier": 0.49108336,
+        "expected": 15.36523818,
+        "hits": 2,
+        "log": 0.95895615,
+        "n": 100
+      },
+      "geometry": {
+        "actual": 14,
+        "brier": 0.42275873,
+        "expected": 15.0384228,
+        "hits": 7,
+        "log": 0.82657823,
+        "n": 100
+      },
+      "mse": {
+        "average": 1.48681844,
+        "geometry": 1.4874602,
+        "reserve": 1.48934795
+      },
+      "reserve": {
+        "actual": 14,
+        "brier": 0.41916082,
+        "expected": 14.41812447,
+        "hits": 7,
+        "log": 0.83410768,
+        "n": 100
+      }
+    }
+  },
+  "games": {
+    "114086": {
+      "active": 47,
+      "covered": 8,
+      "covered_full": {
+        "empty": 2,
+        "n": 8,
+        "points": 9,
+        "quality": 253.638914,
+        "shots": 7
+      },
+      "lost": 12,
+      "lost_full": {
+        "empty": 9,
+        "n": 12,
+        "points": 13,
+        "quality": 379.773212,
+        "shots": 9
+      },
+      "stopped": 21
+    },
+    "114099": {
+      "active": 63,
+      "covered": 10,
+      "covered_full": {
+        "empty": 0,
+        "n": 9,
+        "points": 8,
+        "quality": 221.876617,
+        "shots": 6
+      },
+      "lost": 10,
+      "lost_full": {
+        "empty": 5,
+        "n": 10,
+        "points": 7,
+        "quality": 276.553459,
+        "shots": 6
+      },
+      "stopped": 13
+    },
+    "114169": {
+      "active": 62,
+      "covered": 8,
+      "covered_full": {
+        "empty": 0,
+        "n": 6,
+        "points": 7,
+        "quality": 222.049423,
+        "shots": 5
+      },
+      "lost": 23,
+      "lost_full": {
+        "empty": 19,
+        "n": 21,
+        "points": 14,
+        "quality": 619.029778,
+        "shots": 16
+      },
+      "stopped": 18
+    },
+    "114243": {
+      "active": 44,
+      "covered": 4,
+      "covered_full": {
+        "empty": 1,
+        "n": 3,
+        "points": 3,
+        "quality": 73.9132,
+        "shots": 2
+      },
+      "lost": 19,
+      "lost_full": {
+        "empty": 11,
+        "n": 15,
+        "points": 11,
+        "quality": 475.895782,
+        "shots": 14
+      },
+      "stopped": 23
+    },
+    "179612": {
+      "active": 60,
+      "covered": 8,
+      "covered_full": {
+        "empty": 0,
+        "n": 7,
+        "points": 7,
+        "quality": 242.957947,
+        "shots": 5
+      },
+      "lost": 14,
+      "lost_full": {
+        "empty": 9,
+        "n": 12,
+        "points": 10,
+        "quality": 385.992491,
+        "shots": 10
+      },
+      "stopped": 6
+    },
+    "188630": {
+      "active": 69,
+      "covered": 5,
+      "covered_full": {
+        "empty": 0,
+        "n": 4,
+        "points": 3,
+        "quality": 132.972393,
+        "shots": 4
+      },
+      "lost": 9,
+      "lost_full": {
+        "empty": 6,
+        "n": 9,
+        "points": 5,
+        "quality": 178.985008,
+        "shots": 5
+      },
+      "stopped": 8
+    },
+    "191313": {
+      "active": 70,
+      "covered": 8,
+      "covered_full": {
+        "empty": 1,
+        "n": 7,
+        "points": 6,
+        "quality": 247.555386,
+        "shots": 6
+      },
+      "lost": 14,
+      "lost_full": {
+        "empty": 10,
+        "n": 13,
+        "points": 6,
+        "quality": 317.425879,
+        "shots": 8
+      },
+      "stopped": 8
+    }
+  },
+  "horizons": {
+    "10": {
+      "active": 505,
+      "covered": 33,
+      "covered_full": {
+        "empty": 3,
+        "n": 31,
+        "points": 33,
+        "quality": 1023.16188,
+        "shots": 25
+      },
+      "lost": 74,
+      "lost_full": {
+        "empty": 61,
+        "n": 70,
+        "points": 50,
+        "quality": 1794.883475,
+        "shots": 50
+      },
+      "stopped": 52
+    },
+    "15": {
+      "active": 415,
+      "covered": 51,
+      "covered_full": {
+        "empty": 4,
+        "n": 44,
+        "points": 43,
+        "quality": 1394.963881,
+        "shots": 35
+      },
+      "lost": 101,
+      "lost_full": {
+        "empty": 69,
+        "n": 92,
+        "points": 66,
+        "quality": 2633.655608,
+        "shots": 68
+      },
+      "stopped": 97
+    },
+    "20": {
+      "active": 340,
+      "covered": 70,
+      "covered_full": {
+        "empty": 8,
+        "n": 56,
+        "points": 55,
+        "quality": 1733.338133,
+        "shots": 44
+      },
+      "lost": 114,
+      "lost_full": {
+        "empty": 61,
+        "n": 96,
+        "points": 85,
+        "quality": 2795.804599,
+        "shots": 70
+      },
+      "stopped": 140
+    }
+  },
+  "mc": {
+    "eligible": 513,
+    "negative": 438,
+    "negative_flag": 651,
+    "negative_ineligible": 901,
+    "positive": 69,
+    "positive_flag": 1937,
+    "positive_ineligible": 671,
+    "unsupported": 6
+  },
+  "omission": [
+    -0.03761991,
+    -0.02678789
+  ],
+  "points": {
+    "average": 1.37561316,
+    "geometry": 1.37919201,
+    "reserve": 1.38551037
+  },
+  "scores": {
+    "count": {
+      "brier": 0.52244725,
+      "hits": 33,
+      "log": 0.96948834
+    },
+    "gap": {
+      "brier": 0.5663489,
+      "hits": 10,
+      "log": 1.07446856
+    },
+    "geometry": {
+      "brier": 0.52930381,
+      "hits": 30,
+      "log": 0.99379764
+    },
+    "reserve": {
+      "brier": 0.52033504,
+      "hits": 33,
+      "log": 0.96262764
+    }
+  },
+  "wins": 6
+}

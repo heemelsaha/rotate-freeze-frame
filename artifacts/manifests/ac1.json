@@ -1,0 +1,21 @@
+{
+  "study": "AC1 exploratory",
+  "base": "5a903ae479fa1f85722f2a10f8a5e17417776b1d plus local changes pinned below",
+  "revision": "4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66",
+  "split": "v1a non-final plus development pilot",
+  "environment": [
+    "3.12.13",
+    "Darwin",
+    "arm64"
+  ],
+  "command": "python scripts/chain_study.py --data DATA",
+  "simulation": "timing reference only",
+  "seeds": "integer game ID, 2000 circular shifts per game per setting",
+  "sha256": {
+    "scripts/chain_study.py": "bd2db7b4ba9cdb1b8031e3f77c060515bc21c966266cc8e1c0e1e26e2fecb3fd",
+    "src/rotate/screens/chains.py": "b97f113be19b15ff8677bf4b2ab47da28f3b137fd51512f3aac633b406ac6958",
+    "docs/experiment_contracts/AC1.md": "702ad5b0d6606130f0ab7d3e1197427c38824bfcb550067390ab78cce45a8110",
+    "artifacts/validation/ac1.json": "dfea0868365ea90891f11da2fe9be0026b16b304ce16e4e8dd032fd21fcb4cd2",
+    "artifacts/manifests/aw2.json": "b3a30b3b057b5117c73bf4fbcc1cd54a3a5cf20b1b194afb8bfcacdfc2e8be8b"
+  }
+}

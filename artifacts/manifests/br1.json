@@ -1,0 +1,22 @@
+{
+  "study": "BR1 \u00b7 First opening, next event",
+  "base": "22875065dd69ced3a2f1eb86c69e80d0ef4e44d4 plus pinned local changes",
+  "revision": "4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66",
+  "split": "v1a non-final plus development pilot",
+  "environment": [
+    "3.12.13",
+    "Darwin",
+    "arm64"
+  ],
+  "command": "python scripts/race_study.py --data DATA",
+  "simulation": "Posterior rates and predictive checks only. No policy, assets, simulation engine or checkpoint.",
+  "seeds": "NumPy default_rng 20261219. 12000 rate draws, 4000 predictive replicates.",
+  "sha256": {
+    "scripts/race_model.py": "a8b59ffcb52d6bcf126b132f15d0c4d471f3a782d9d110d3696b48148c5b5251",
+    "scripts/race_study.py": "aa68a9e5eecdf3146495994dcb0e77e2202b04d600928933ece84fc0e87414f6",
+    "docs/experiment_contracts/BR1.md": "fc43350a982bb2ee543d4f2fb4b3f914d0770c94fdd3e630e048f265c4e8099d",
+    "artifacts/manifests/wt1.json": "457e6afdba471efabb379afb93aac1faa83191e6d751139c4c9ec0845570a8cc",
+    "artifacts/validation/br1.json": "b000340c780f833084452920bdeac010f1ae61e6e1b51fb2a0914d3903247550"
+  },
+  "numpy": "2.5.4"
+}

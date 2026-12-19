@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROTATE · Advantage Window reviewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:2%;background:#faf7ef;color:#193337;font:17px/1.45 system-ui,sans-serif}
+header,.row,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding-bottom:14px;border-bottom:1px solid #a7aea4}strong,small,label{font:700 14px monospace;letter-spacing:.04em}
+strong{color:#a83b16}h1{font:700 clamp(25px,3vw,44px)/1.1 Georgia;margin:16px 0}
+main{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+button,select{font:inherit;background:transparent;color:inherit;border:1px solid;border-radius:5px;padding:8px 12px;cursor:pointer}button[aria-pressed=true],#play{background:#193337;color:white}
+.legend{margin:14px 0 6px;font-weight:700;color:#a43612}.blue{color:#135b80}
+svg{display:block;width:100%;max-height:53vh;background:#ede8d8;border-radius:8px}
+input{width:100%;accent-color:#af4016}p{margin:10px 0}.muted{font-size:15px;color:#465e5e}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 2px;border-bottom:1px solid #c6c5b7}
+th:first-child{text-align:left}tr.active{background:#efe9d9}.metric{font:bold 41px Georgia;color:#a63d17}
+.track{display:flex;height:15px;background:#e0ddd1;margin:5px 0 12px}.pass{background:#b6451d}.prep{background:#d49745}.pressure{background:#145d80}
+@media(max-width:740px){main{display:block}svg{max-height:40vh}body{padding:12px;font-size:16px}}
+</style></head><body>
+<header><strong>ROTATE / ADVANTAGE WINDOW</strong><small id="source"></small><label>PLAY <select id="pick"></select></label></header>
+<main><section>
+<div class="legend"><span>● Orange attackers</span><span class="blue">■ Blue defenders</span></div>
+<svg id="court" viewBox="0 0 500 520" role="img" aria-label="Half court with ten players. Dashed line shows a hypothetical pass from H to the selected attacker."></svg>
+<input id="clock" aria-label="Frame after screen" type="range" min="0" value="25">
+<div class="row"><button id="play">Play</button><button id="reset">Decision</button><small id="stamp"></small></div>
+<p class="muted">H holds the ball at the pause. The dashed line shows a possible pass. The circle marks the chosen pressure radius.</p>
+</section><section>
+<h1>Who has time to shoot?</h1>
+<p id="instruction"></p>
+<div class="row" id="buttons"><button>A</button><button>B</button><button>C</button></div>
+<table><thead><tr><th>At +1 s</th><th>Gap</th><th>Pass + shot</th><th>Time left</th></tr></thead><tbody id="choices"></tbody></table>
+<div aria-live="polite"><div class="metric" id="metric"></div>
+<div id="need"></div><div class="track"><i id="flight" class="pass"></i><i id="prep" class="prep"></i></div>
+<div class="blue" id="close"></div><div class="track"><i id="pressure" class="pressure"></i></div>
+<p id="truth"></p></div>
+<p class="muted" id="note"></p>
+</section></main>
+<script>
+const data=__WINDOWS__;
+const $=id=>document.getElementById(id),plays=data.plays,pick=$('pick'),clock=$('clock'),s=data.settings;
+let active=0,timer=null;
+$('source').textContent=data.illustrative?'INVENTED PLAYS · 25 HZ':'USER CLIPS · 25 HZ';
+$('note').textContent='Bars span two seconds. ≥ marks a lower bound. The projection uses the previous 0.20 s and assumes '+s.speed+' ft/s passes. It cannot see blocked lanes or predict a change of direction.';
+$('instruction').textContent='Choose an attacker. Compare the required time with projected pressure at '+s.radius+' feet. The estimates stay fixed as you scrub.';
+plays.forEach((p,i)=>pick.add(new Option(p.id,i)));
+const secs=x=>x.toFixed(2)+' s',bound=e=>e.bounded?'≥ ':'',margin=e=>e.open?bound(e)+(e.margin>0?'+':'')+secs(e.margin):'Covered';
+function draw(){
+ const p=plays[+pick.value],i=+clock.value,f=p.frames[i],e=p.options[active],xy=k=>[480+10*f[k][0],260-10*f[k][1]], [x,y]=xy(e.player),[u,v]=xy('H');
+ let html='<g fill="none" stroke="#a7a897" stroke-width="2"><path d="M20 13H480V507H20Z M20 180H211V340H20 M20 40H113A222 222 0 0 1 113 480H20 M56 230V290"/><circle cx="211" cy="260" r="60"/><circle cx="73" cy="260" r="9" stroke="#b6451d" stroke-width="4"/></g>';
+ html+='<circle cx="'+x+'" cy="'+y+'" r="'+s.radius*10+'" fill="#b6451d12" stroke="#ae401a" stroke-dasharray="5 4"/><path d="M'+u+' '+v+'L'+x+' '+y+'" stroke="#a53b16" stroke-width="3" stroke-dasharray="8 5"/>';
+ for(const k of 'HSABChsabc'){
+ const [a,b]=xy(k),attack=k===k.toUpperCase();
+ html+='<g transform="translate('+a+' '+b+')" stroke="#fff" stroke-width="2">'+(attack?'<circle r="16" fill="#b74319"/>':'<rect x="-14" y="-14" width="28" height="28" rx="3" fill="#105a80"/>')+'<text y="6" font-family="system-ui" text-anchor="middle" font-weight="bold" font-size="18" stroke="none" fill="white">'+k+'</text></g>';
+ }
+ $('court').innerHTML=html;
+ $('stamp').textContent=secs(i/25)+' after screen';
+ $('choices').innerHTML=p.options.map((o,j)=>'<tr class="'+(j===active?'active':'')+'"><th>'+o.player+'</th><td>'+o.gap.toFixed(1)+' ft</td><td>'+secs(o.need)+'</td><td>'+margin(o)+'</td></tr>').join('');
+ $('metric').textContent=margin(e);
+ $('need').textContent='Pass '+secs(e.flight)+' + release '+secs(s.preparation);
+ $('close').textContent='Projected pressure '+bound(e)+secs(e.pressure);
+ for(const [key,vv] of [['flight',e.flight],['prep',s.preparation],['pressure',e.pressure]])$(key).style.width=50*vv+'%';
+ $('truth').textContent=({covered:'Already inside the pressure radius.',unknown:'Replay ends too early to tell.',lasted:'Replay: the gap lasted through the required frame.',closed:'Replay: pressure arrived after '+secs(e.crossing||0)+'.'})[e.result];
+ [...$('buttons').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)));
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function reset(){stop();clock.max=plays[+pick.value].frames.length-1;clock.value=25;draw()}
+$('reset').onclick=pick.onchange=reset;clock.oninput=()=>{stop();draw()};
+[...$('buttons').children].forEach((b,j)=>b.onclick=()=>{active=j;draw()});
+$('play').onclick=()=>{if(timer)return stop();if(+clock.value>=+clock.max)clock.value=0;$('play').textContent='Pause';timer=setInterval(()=>{clock.value=+clock.value+1;draw();if(+clock.value>=+clock.max)stop()},80)};
+reset();
+</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "sha256": {
+    "docs/experiment_contracts/LO1.md": "405b205aa561e5edf9a74807168c740e4c28a064f952c864143571e9acab6135",
+    "scripts/outlet_study.py": "963fb802da95ea3aacd675490bc3e44e194cf1b9650ce67b0f1c679da7c87329",
+    "src/rotate/screens/outlet.py": "d5baf731c287e2da537627d14251fa9de0b0404ab703051580d8c7dc9e7b888f",
+    "scripts/race_model.py": "a8b59ffcb52d6bcf126b132f15d0c4d471f3a782d9d110d3696b48148c5b5251",
+    "scripts/wait_study.py": "eccf34ffe9a9426cb91813a3d5738f31fe1e6c798e5f7a1f83ffa8657ad5cf44",
+    "scripts/pass_study.py": "907e89df708499480318eb57c6cdac35a9e3706fba599b5a07140970220ec536",
+    "scripts/chain_study.py": "bd2db7b4ba9cdb1b8031e3f77c060515bc21c966266cc8e1c0e1e26e2fecb3fd",
+    "src/rotate/screens/unthrown.py": "856121dfdf88dae4879e4ca2cc26c0ccc03ab7c5d738535a46479c43535c3223",
+    "src/rotate/screens/chains.py": "b97f113be19b15ff8677bf4b2ab47da28f3b137fd51512f3aac633b406ac6958",
+    "artifacts/manifests/aw1-inputs.json": "660a0fff420304890e3637e97212fa94da74e97fba8827fa8241b6e19baf2f09",
+    "artifacts/validation/lo1.json": "47ba25f82ebb309394d3e7b78b227d386132f64cac416ba4b3f3435b4244b62e",
+    "artifacts/manifests/br1.json": "62cb6455eeb41692bb12d4049181d44460fbf3803919acb7a64b507e8bfc4840"
+  }
+}

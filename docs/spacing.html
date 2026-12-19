@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROTATE · The hidden cost of help defence</title>
+<meta name="description" content="How much space opens behind a helper on a ball screen? Explore seven Liga ACB games and replay invented rotations.">
+<style>
+:root{--paper:#f9f6ed;--ink:#172c31;--warm:#b33f18;--blue:#105e83;--line:#c0c4b9}
+*{box-sizing:border-box}body{margin:auto;max-width:1300px;padding:0 5%;background:var(--paper);color:var(--ink);font:18px/1.55 system-ui,sans-serif}
+a{color:var(--blue);text-underline-offset:4px}header,nav,.pair,footer{display:flex;gap:1em;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header,footer{padding:24px 0;font-size:16px}header,section{border-bottom:1px solid var(--line)}
+strong.logo{background:var(--warm);color:white;padding:4px 12px;letter-spacing:.07em;border-radius:5px}
+section{padding:60px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+h1,h2{line-height:1.04;letter-spacing:-.045em;margin:.3em 0;font-size:clamp(34px,4vw,58px)}
+h1{font-size:clamp(48px,5.5vw,82px)}em{font:italic 1em Georgia}small{font:700 15px monospace;text-transform:uppercase;color:var(--warm);letter-spacing:.045em}
+.cta{display:inline-block;background:var(--ink);color:white;padding:13px 20px;text-decoration:none;border-radius:5px}
+.pair{font-weight:650;gap:4px}.pair b{font-size:30px}.bar{background:#dfdfd6;height:22px;margin:9px 0 25px}.bar i{display:block;height:100%;background:var(--warm);transition:width .3s}
+.bar .other{background:var(--blue)}.note{font-size:16px;color:#485a5c}fieldset{border:0;padding:0;margin:24px 0}legend{padding:0 0 9px}
+button{background:transparent;border:1px solid var(--ink);padding:10px 18px;font:inherit;cursor:pointer;border-radius:5px;color:inherit}
+button[aria-pressed=true]{background:var(--ink);color:white}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}td,th{padding:10px 3px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+iframe{width:100%;height:810px;border:1px solid var(--line);border-radius:8px;margin-top:20px}
+@media(max-width:900px){.grid{display:block}section{padding:34px 0}.grid>div+div{margin-top:35px}iframe{height:75vh}nav{font-size:14px}body{font-size:17px}}
+</style></head><body>
+<header><strong class="logo">ROTATE</strong><nav><a href="guide.html">Python guide</a><a href="#findings">Seven games</a><a href="#review">Film room</a><a href="timing.html">Earlier timing study</a></nav></header>
+<main>
+<section class="grid"><div>
+<small>SkillCorner · Liga ACB</small>
+<h1>The hidden cost<br><em>of help defence</em></h1>
+<p>A defender leaves the corner to help on a ball screen. Who covers the corner now?</p>
+<p>Across seven games, the helper’s original attacker gained at least two feet of space about twice as often as the other off-ball attackers.</p>
+<a class="cta" href="help.html">Open the help reviewer ↗</a>
+</div><div>
+<small>371 screens · One second after the screen</small>
+<h2>Who gained space?</h2>
+<p>Compare the distance to the nearest of all five defenders at the screen and one second later.</p>
+<fieldset><legend>Minimum increase in space</legend>
+<button aria-pressed="false" data-gap="1">1 ft</button>
+<button aria-pressed="true" data-gap="2">2 ft</button>
+<button aria-pressed="false" data-gap="3">3 ft</button></fieldset>
+<div aria-live="polite">
+<div class="pair">Helper’s matchup <b id="h">55.3%</b></div>
+<div class="bar"><i id="hbar" style="width:55.3%"></i></div>
+<div class="pair">Other off-ball matchups <b id="o">26.5%</b></div>
+<div class="bar"><i id="obar" class="other" style="width:26.5%"></i></div>
+<div id="counts">205 of 371 compared with 197 of 742.</div></div>
+<p class="note">Two comparison attackers share each play. The help rule stays fixed at two feet.</p>
+</div></section>
+<section class="grid" id="findings"><div>
+<small>At the two-foot cutoff</small>
+<h2>Did the gap close?</h2>
+<p>Of 205 flags, <strong>64</strong> fell below the cutoff for three consecutive frames in the following second. <strong>141</strong> reached the end of the clip without that sustained return.</p>
+<p>Start with those 141 plays. Watch the pass, the attacker and the next rotation. A defender can give up space deliberately.</p>
+<p class="note">1,036 screens yielded 604 eligible windows. In 371, one off-ball defender closed the most ground toward the handler or screener and gained at least two feet. This selection can itself favour widening gaps. These observations cannot establish fault or points conceded.</p>
+</div><div><table><caption>Flags by original matchup</caption>
+<thead><tr><th>Game</th><th>Helper</th><th>Others</th></tr></thead>
+<tbody>
+<tr><td>114086</td><td>29/50</td><td>18/100</td></tr>
+<tr><td>114099</td><td>26/49</td><td>26/98</td></tr>
+<tr><td>114169</td><td>20/46</td><td>23/92</td></tr>
+<tr><td>179612</td><td>29/46</td><td>28/92</td></tr>
+<tr><td>191313</td><td>39/66</td><td>36/132</td></tr>
+<tr><td>188630</td><td>26/53</td><td>30/106</td></tr>
+<tr><td>114243</td><td>36/61</td><td>36/122</td></tr>
+</tbody></table><p class="note">The helper’s matchup had the higher rate in each game. All seven games informed earlier work.</p></div></section>
+<section id="review"><small>Four invented plays</small><h2>Same help, different rotation</h2>
+<p>Play <strong>Late</strong> and then <strong>Early</strong>. Watch the blue line shorten when another defender arrives. <a href="help.html">Open full screen ↗</a></p>
+<iframe loading="lazy" src="help.html" title="Interactive exposure reviewer with four invented half-court plays"></iframe>
+</section></main>
+<footer>Heemel Saha · ROTATE <a href="timing.html">How the earlier timing analysis differs ↗</a></footer>
+<script>
+const totals={"1":[267,304],"2":[205,197],"3":[143,120]};
+const buttons=document.querySelectorAll('[data-gap]');
+for(const button of buttons)button.onclick=()=>{
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+ const [h,o]=totals[button.dataset.gap];
+ for(const [id,n,total] of [['h',h,371],['o',o,742]]){
+  const pct=(100*n/total).toFixed(1)+'%';
+  document.getElementById(id).textContent=pct;
+  document.getElementById(id+'bar').style.width=pct;
+ }
+ document.getElementById('counts').textContent=h+' of 371 compared with '+o+' of 742.';
+};
+</script></body></html>

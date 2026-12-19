@@ -1,0 +1,212 @@
+{
+  "games": {
+    "114086": {
+      "10": {
+        "count": 4,
+        "count_then_pressure": 3,
+        "geometry": 3,
+        "pressure": 3,
+        "random_expectation": 1.36363636,
+        "reserve": 4
+      },
+      "20": {
+        "count": 8,
+        "count_then_pressure": 4,
+        "geometry": 6,
+        "pressure": 3,
+        "random_expectation": 2.72727273,
+        "reserve": 8
+      },
+      "5": {
+        "count": 2,
+        "count_then_pressure": 2,
+        "geometry": 1,
+        "pressure": 2,
+        "random_expectation": 0.68181818,
+        "reserve": 2
+      }
+    },
+    "114099": {
+      "10": {
+        "count": 4,
+        "count_then_pressure": 3,
+        "geometry": 3,
+        "pressure": 3,
+        "random_expectation": 1.04166667,
+        "reserve": 4
+      },
+      "20": {
+        "count": 7,
+        "count_then_pressure": 5,
+        "geometry": 6,
+        "pressure": 4,
+        "random_expectation": 2.08333333,
+        "reserve": 7
+      },
+      "5": {
+        "count": 2,
+        "count_then_pressure": 2,
+        "geometry": 1,
+        "pressure": 2,
+        "random_expectation": 0.52083333,
+        "reserve": 2
+      }
+    },
+    "114169": {
+      "10": {
+        "count": 5,
+        "count_then_pressure": 5,
+        "geometry": 5,
+        "pressure": 5,
+        "random_expectation": 2.07207207,
+        "reserve": 5
+      },
+      "20": {
+        "count": 7,
+        "count_then_pressure": 8,
+        "geometry": 7,
+        "pressure": 8,
+        "random_expectation": 4.14414414,
+        "reserve": 7
+      },
+      "5": {
+        "count": 3,
+        "count_then_pressure": 1,
+        "geometry": 3,
+        "pressure": 1,
+        "random_expectation": 1.03603604,
+        "reserve": 3
+      }
+    },
+    "114243": {
+      "10": {
+        "count": 4,
+        "count_then_pressure": 4,
+        "geometry": 4,
+        "pressure": 4,
+        "random_expectation": 2.11111111,
+        "reserve": 4
+      },
+      "20": {
+        "count": 8,
+        "count_then_pressure": 5,
+        "geometry": 8,
+        "pressure": 5,
+        "random_expectation": 4.22222222,
+        "reserve": 8
+      },
+      "5": {
+        "count": 2,
+        "count_then_pressure": 1,
+        "geometry": 2,
+        "pressure": 1,
+        "random_expectation": 1.05555556,
+        "reserve": 2
+      }
+    },
+    "179612": {
+      "10": {
+        "count": 3,
+        "count_then_pressure": 3,
+        "geometry": 3,
+        "pressure": 3,
+        "random_expectation": 1.59090909,
+        "reserve": 3
+      },
+      "20": {
+        "count": 3,
+        "count_then_pressure": 4,
+        "geometry": 3,
+        "pressure": 3,
+        "random_expectation": 3.18181818,
+        "reserve": 3
+      },
+      "5": {
+        "count": 1,
+        "count_then_pressure": 2,
+        "geometry": 1,
+        "pressure": 2,
+        "random_expectation": 0.79545455,
+        "reserve": 1
+      }
+    },
+    "188630": {
+      "10": {
+        "count": 6,
+        "count_then_pressure": 2,
+        "geometry": 5,
+        "pressure": 2,
+        "random_expectation": 0.98901099,
+        "reserve": 6
+      },
+      "20": {
+        "count": 7,
+        "count_then_pressure": 3,
+        "geometry": 6,
+        "pressure": 3,
+        "random_expectation": 1.97802198,
+        "reserve": 7
+      },
+      "5": {
+        "count": 3,
+        "count_then_pressure": 2,
+        "geometry": 3,
+        "pressure": 2,
+        "random_expectation": 0.49450549,
+        "reserve": 3
+      }
+    },
+    "191313": {
+      "10": {
+        "count": 7,
+        "count_then_pressure": 3,
+        "geometry": 7,
+        "pressure": 3,
+        "random_expectation": 1.4,
+        "reserve": 7
+      },
+      "20": {
+        "count": 8,
+        "count_then_pressure": 5,
+        "geometry": 8,
+        "pressure": 4,
+        "random_expectation": 2.8,
+        "reserve": 8
+      },
+      "5": {
+        "count": 5,
+        "count_then_pressure": 3,
+        "geometry": 5,
+        "pressure": 3,
+        "random_expectation": 0.7,
+        "reserve": 4
+      }
+    }
+  },
+  "totals": {
+    "10": {
+      "count": 33,
+      "count_then_pressure": 23,
+      "geometry": 30,
+      "pressure": 23,
+      "random_expectation": 10.5684063,
+      "reserve": 33
+    },
+    "20": {
+      "count": 48,
+      "count_then_pressure": 34,
+      "geometry": 44,
+      "pressure": 30,
+      "random_expectation": 21.1368126,
+      "reserve": 48
+    },
+    "5": {
+      "count": 18,
+      "count_then_pressure": 13,
+      "geometry": 16,
+      "pressure": 13,
+      "random_expectation": 5.2842031,
+      "reserve": 17
+    }
+  }
+}
