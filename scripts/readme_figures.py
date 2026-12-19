@@ -1,18 +1,24 @@
-"""Draw the two README figures from the invented replay and the saved results."""
+"""Draw the two README figures from the SkillCorner games.
 
+The chart uses the saved results. Pass --data to draw the play from the tracking files.
+"""
+
+import argparse
 import base64
 import json
+import math
 from pathlib import Path
 
-from rotate.screens.film import Screen
-from rotate.screens.unthrown import review
+from rotate.screens.film import ROLES
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / "docs/figures"
 INK, SOFT, RULE, PAPER, CARD = "#0e0e0d", "#57524a", "#cfc8ba", "#f1ebdf", "#f8f4ec"
 ORANGE, TEXT, BLUE, GREY, WELL = "#ff6b2c", "#b23f0a", "#2b5c8a", "#d9d2c4", "#e6dfd1"
-PLAYER = "#c9460f"
-HOLD = 25  # frames to rest on the last picture before the play repeats
+PLAYER, COURT, YELLOW = "#c9460f", "#b5ad9e", "#ffc040"
+GAME, PLAY = "114243", "fc797c91"
+WINDOWS = [("C", 7, 10), ("A", 16, None), ("B", 28, None)]  # frames after the screen, 25 a second
+PASS = 45  # the handler passes to A, who makes a three
 
 
 def text(x, y, words, size=15, fill=INK, kind="s", anchor="start", weight=400):
@@ -49,134 +55,137 @@ def header(number, title, width):
     )
 
 
-def replay():
-    clips = json.loads((ROOT / "docs/study_b/pass-demo.json").read_text())
-    clip = review(Screen.model_validate(next(c for c in clips if c["id"] == "Relay")))
-    frames, windows = clip["frames"], clip["windows"]
+def replay(data):
+    """Draw one play from the tracking data and return its pictures."""
+    from PIL import Image, ImageColor, ImageDraw, ImageFont
+    from wait_study import extract
+
+    found = [r for r in extract(data, GAME) if r["key"].startswith(PLAY)]
+    if len(found) != 1:
+        raise ValueError("Play not found")
+    play = found[0]
+    windows = [(w["role"], w["start"], w["end"]) for w in play["ws"]]
+    if windows != WINDOWS or play["target"] != "A" or len(play["x"]) != PASS:
+        raise ValueError("Play does not match the README")
+    frames = play["x"] if play["x"][..., 0].max() <= 0 else -play["x"]
+    scale = 3  # draw large, then halve for smooth edges
     n = len(frames)
-    total = n - 1 + HOLD
-    length = f"{total * 0.08:.2f}s"  # 25 frames a second at half speed
 
-    def moving(name, values, tag="animate", extra="", mode="linear"):
-        """Hold each value until the next change, and the last one until the repeat."""
-        if len(set(values)) == 1:
-            return ""
-        keep = [
-            i
-            for i in range(n)
-            if i in (0, n - 1) or not values[i - 1] == values[i] == values[i + 1]
-        ]
-        times = ";".join(f"{i / total:.5f}" for i in keep) + ";1"
-        points = ";".join(values[i] for i in keep) + ";" + values[-1]
-        return (
-            f'<{tag} attributeName="{name}" {extra}values="{points}" keyTimes="{times}" '
-            f'calcMode="{mode}" dur="{length}" repeatCount="indefinite"/>'
-        )
+    def font(size, kind="instrument-sans", weight=400):
+        face = ImageFont.truetype(ROOT / f"docs/fonts/{kind}-latin.woff2", size * scale)
+        face.set_variation_by_axes([weight])
+        return face
 
-    def spot(frame, k):
-        x, y = frame[k]
-        return 260 + y * 8.9, 112 - x * 8.9
+    mono, small, body = font(13, "jetbrains-mono"), font(14), font(16)
+    title, name, badge = font(22, weight=600), font(18, weight=600), font(16, weight=700)
 
-    def shown(role):
-        return [
-            "1"
-            if any(
-                w["role"] == role and w["start"] <= t and (w["end"] is None or t < w["end"])
-                for w in windows
+    def picture(t):
+        image = Image.new("RGB", (1000 * scale, 568 * scale), PAPER)
+        draw = ImageDraw.Draw(image)
+
+        def box(x0, y0, x1, y1, fill=None, radius=0, outline=None, width=0):
+            draw.rounded_rectangle(
+                [v * scale for v in (x0, y0, x1, y1)],
+                radius * scale,
+                fill,
+                outline,
+                round(width * scale),
             )
-            else "0"
-            for t in range(n)
-        ]
 
-    still = 10  # the picture where animation is not supported
-    out = [header(1, "One play and its passing windows", 1000)]
-    out.append(f'<rect x="32" y="104" width="456" height="440" rx="10" fill="{CARD}"/>')
-    out.append(
-        '<g transform="translate(260 112) scale(8.9)" fill="none" stroke="#b5ad9e" '
-        'stroke-width=".17"><path d="M-24.7 1H24.7V46H-24.7Z M-8 46V27H8V46 '
-        'M-22 46V32A23.2 23.2 0 0 1 22 32V46M-3 42H3"/><circle cy="27" r="6"/>'
-        f'<circle cy="40.7" r=".8" stroke="{PLAYER}"/></g>'
-    )
-    for k in "SABC":
-        on = shown(k)
-        a, b = [spot(f, "H") for f in frames], [spot(f, k) for f in frames]
-        parts = ""
-        for name, path, axis in (("x1", a, 0), ("y1", a, 1), ("x2", b, 0), ("y2", b, 1)):
-            parts += moving(name, [f"{p[axis]:.1f}" for p in path])
-        (x1, y1), (x2, y2) = a[still], b[still]
-        ring = moving("cx", [f"{p[0]:.1f}" for p in b]) + moving("cy", [f"{p[1]:.1f}" for p in b])
-        out.append(
-            f'<g opacity="{on[still]}">{moving("opacity", on, mode="discrete")}'
-            f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{PLAYER}" '
-            f'stroke-width="2.4" stroke-dasharray="6 5">{parts}</line>'
-            f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="22" fill="none" stroke="{PLAYER}" '
-            f'stroke-width="2.6">{ring}</circle></g>'
-        )
-    for k in "hsabcHSABC":
-        path = [spot(f, k) for f in frames]
-        x, y = path[still]
-        shape = (
-            f'<circle r="14.5" fill="{PLAYER}"/>'
-            if k.isupper()
-            else f'<rect x="-13" y="-13" width="26" height="26" fill="{BLUE}"/>'
-        )
-        if k == "H":
-            shape += f'<circle cx="12.5" cy="-11" r="5" fill="#ffc040" stroke="{INK}"/>'
-        slide = moving(
-            "transform",
-            [f"{a:.1f} {b:.1f}" for a, b in path],
-            "animateTransform",
-            'type="translate" ',
-        )
-        out.append(
-            f'<g transform="translate({x:.1f} {y:.1f})">{slide}{shape}'
-            f"{text(0, 5.5, k, 16, '#fff', 's', 'middle', 700)}</g>"
-        )
-    left, wide = 556, 412
-    out.append(text(528, 130, "PASSING WINDOWS, SECONDS AFTER THE SCREEN", 12, SOFT, "m"))
-    for i, k in enumerate("SABC"):
-        y = 150 + i * 52
-        out.append(text(528, y + 25, k, 18, weight=600))
-        out.append(f'<rect x="{left}" y="{y}" width="{wide}" height="36" rx="4" fill="{WELL}"/>')
-        for w in windows:
-            if w["role"] == k:
-                end = n - 1 if w["end"] is None else w["end"]
-                x = left + wide * w["start"] / (n - 1)
-                span = wide * (end - w["start"]) / (n - 1)
-                out.append(
-                    f'<rect x="{x:.1f}" y="{y}" width="{span:.1f}" height="36" rx="4" '
-                    f'fill="{ORANGE}"/>'
-                )
-    for second in range(4):
-        x = left + wide * second * 25 / (n - 1)
-        out.append(text(f"{x:.1f}", 378, f"{second}.0", 12, SOFT, "m", "middle"))
-    marks = [f"{wide * t / (n - 1):.1f} 0" for t in range(n)]
-    slide = moving("transform", marks, "animateTransform", 'type="translate" ')
-    out.append(
-        f'<g transform="translate({marks[still]})">'
-        f"{slide}"
-        f'<path d="M{left} 144V358" stroke="{INK}" stroke-width="2.5"/></g>'
-    )
-    key = (
-        (f'<circle cx="537" cy="424" r="9" fill="{PLAYER}"/>', 430, "Attackers. H has the ball"),
-        (f'<rect x="528" y="447" width="18" height="18" fill="{BLUE}"/>', 462, "Defenders"),
-        (
-            f'<circle cx="537" cy="488" r="8.5" fill="none" stroke="{PLAYER}" stroke-width="2.6"/>',
-            494,
-            "Open for a pass",
-        ),
-    )
-    for mark, y, words in key:
-        out.append(mark + text(558, y, words, 16, SOFT))
-    out.append(text(528, 540, "Invented play, shown at half speed", 14, SOFT))
-    spans = ", ".join(
-        f"{w['role']} from {w['start'] / 25:.2f}"
-        + (f" to {w['end'] / 25:.2f}" if w["end"] else " to the end")
-        for w in windows
-    )
-    return page(
-        1000, 568, "One play and its passing windows", f"Windows in seconds: {spans}.", "".join(out)
-    )
+        def ring(x, y, r, fill=None, outline=None, width=0):
+            draw.ellipse(
+                [v * scale for v in (x - r, y - r, x + r, y + r)],
+                fill,
+                outline,
+                round(width * scale),
+            )
+
+        def line(points, fill, width):
+            draw.line([(x * scale, y * scale) for x, y in points], fill, round(width * scale))
+
+        def put(x, y, words, face, fill=INK, anchor="ls"):
+            draw.text((x * scale, y * scale), words, fill, face, anchor)
+
+        def spot(x, y):
+            return 260 + y * 8.9, 112 - x * 8.9
+
+        line([(32, 30), (968, 30)], INK, 2)
+        put(32, 56, "FIGURE 1", mono, TEXT)
+        put(32, 84, "Passing windows on a real play", title)
+        box(32, 104, 488, 544, CARD, 10)
+        for points in (
+            [(-1, -24.7), (-1, 24.7), (-46, 24.7), (-46, -24.7), (-1, -24.7)],
+            [(-46, -8), (-27, -8), (-27, 8), (-46, 8)],
+            [(-46, -22), (-32, -22)],
+            [(-46, 22), (-32, 22)],
+            [(-42, -3), (-42, 3)],
+        ):
+            line([spot(*q) for q in points], COURT, 1.5)
+        turn = [
+            math.atan2(8.7, 22) + i / 60 * (math.pi - 2 * math.atan2(8.7, 22)) for i in range(61)
+        ]
+        arc = math.hypot(22, 8.7)
+        line([spot(-40.7 + arc * math.sin(a), -arc * math.cos(a)) for a in turn], COURT, 1.5)
+        ring(*spot(-27, 0), 53.4, outline=COURT, width=1.5)
+        ring(*spot(-40.7, 0), 7.1, outline=PLAYER, width=1.5)
+
+        where = {k: spot(*frames[t][i]) for i, k in enumerate(ROLES)}
+        for k, start, end in windows:
+            if start <= t and (end is None or t < end):
+                (x0, y0), (x1, y1) = where["H"], where[k]
+                steps = int(math.dist((x0, y0), (x1, y1)) // 11)
+                for i in range(steps):
+                    u, v = i / steps, (i + 0.55) / steps
+                    line([(x0 + (x1 - x0) * w, y0 + (y1 - y0) * w) for w in (u, v)], PLAYER, 2.4)
+                ring(x1, y1, 22, CARD, PLAYER, 2.6)
+        for k in "hsabcSABCH":
+            x, y = where[k]
+            if k.isupper():
+                ring(x, y, 14.5, PLAYER)
+            else:
+                box(x - 13, y - 13, x + 13, y + 13, BLUE)
+            if k == "H":
+                ring(x + 12.5, y - 11, 5, YELLOW, INK, 1)
+            put(x, y, k, badge, "#ffffff", "mm")
+
+        left, wide = 556, 412
+        put(528, 130, "PASSING WINDOWS, SECONDS AFTER THE SCREEN", font(12, "jetbrains-mono"), SOFT)
+        for i, k in enumerate("SABC"):
+            y = 150 + i * 52
+            put(528, y + 25, k, name)
+            box(left, y, left + wide, y + 36, WELL, 4)
+            for role, start, end in windows:
+                if role == k:
+                    stop = n if end is None else end
+                    box(left + wide * start / n, y, left + wide * stop / n, y + 36, ORANGE, 4)
+        for tick in (0, 0.5, 1, 1.5):
+            put(left + wide * tick * 25 / n, 378, f"{tick:.1f}", mono, SOFT, "ms")
+        x = left + wide * t / (n - 1)
+        line([(x, 144), (x, 358)], INK, 2.5)
+        ring(537, 414, 9, PLAYER)
+        put(558, 420, "Attackers. H has the ball", body, SOFT)
+        box(528, 433, 546, 451, BLUE)
+        put(558, 448, "Defenders", body, SOFT)
+        ring(537, 470, 9.5, outline=PLAYER, width=2.6)
+        put(558, 476, "Open for a pass", body, SOFT)
+        put(528, 520, "Liga ACB 2025-26, game 114243, first quarter", small, SOFT)
+        put(528, 540, "Half speed. Tracking data: SkillCorner", small, SOFT)
+        return image.resize((1500, 852), Image.Resampling.LANCZOS)
+
+    pictures = [picture(t) for t in range(n)]
+    # Exact page colours, with the blends that smooth edges need
+    pairs = [(a, b) for a in (PAPER, CARD, WELL) for b in (INK, SOFT, PLAYER, BLUE, ORANGE, COURT)]
+    pairs += [("#ffffff", PLAYER), ("#ffffff", BLUE), (PLAYER, BLUE), (YELLOW, INK), (INK, ORANGE)]
+    shades = []
+    for a, b in pairs:
+        start, stop = ImageColor.getrgb(a), ImageColor.getrgb(b)
+        for i in range(9):
+            shade = tuple(round(u + (v - u) * i / 8) for u, v in zip(start, stop, strict=True))
+            if shade not in shades:
+                shades.append(shade)
+    palette = Image.new("P", (1, 1))
+    palette.putpalette([v for shade in shades[:256] for v in shade])
+    return [q.quantize(palette=palette, dither=Image.Dither.NONE) for q in pictures]
 
 
 def openings():
@@ -219,11 +228,19 @@ def openings():
     )
 
 
-def figures():
-    return {"replay.svg": replay(), "openings.svg": openings()}
-
-
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, help="folder with the SkillCorner games")
+    args = parser.parse_args()
     FIGURES.mkdir(exist_ok=True)
-    for name, body in figures().items():
-        (FIGURES / name).write_text(body, encoding="utf-8")
+    (FIGURES / "openings.svg").write_text(openings(), encoding="utf-8")
+    if args.data:
+        first, *rest = replay(args.data)
+        first.save(
+            FIGURES / "play.gif",
+            save_all=True,
+            append_images=rest,
+            duration=[80] * len(rest) + [2400],
+            loop=0,
+            optimize=False,
+        )
