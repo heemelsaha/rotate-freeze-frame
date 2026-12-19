@@ -1,0 +1,21 @@
+{
+  "study": "AW2 exploratory film review",
+  "base": "5a903ae479fa1f85722f2a10f8a5e17417776b1d plus local changes pinned below",
+  "revision": "4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66",
+  "split": "v1a non-final plus development pilot",
+  "environment": [
+    "3.12.13",
+    "Darwin",
+    "arm64"
+  ],
+  "command": "python scripts/window_benchmark.py --data DATA",
+  "simulation": "none",
+  "seeds": "deterministic",
+  "sha256": {
+    "src/rotate/screens/priority.py": "3d612429b210600bc8e035d3945cab9ac0f0d7c4fb96170efbb4ef40becda5ab",
+    "scripts/window_benchmark.py": "7cc3f4cea1742206474c6a3765be7a64e15c260d07a144f1ba86e31eb49e6716",
+    "docs/experiment_contracts/AW2.md": "be11f1992d3207cc5d710b1247577620681fa4fc532ed8bf6422eb4dd7d04cca",
+    "artifacts/validation/aw2.json": "d79d6e834cbcf78b4f7cbdc4ac8060e356a4c096bbf540e4e44b407fa81aa777",
+    "artifacts/manifests/aw1.json": "e266bcffc1233dd2cc6ba6149c0382d37a1b7b95f3b86593a43b3658ec743950"
+  }
+}

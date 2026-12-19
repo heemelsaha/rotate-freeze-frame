@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const script=fs.readFileSync('docs/chains.html','utf8').split('<script>')[1].split('</script>')[0];
+let tick;
+const e={},document={getElementById:id=>e[id]??={selectedIndex:0,add(){}}};
+vm.runInNewContext(script,{document,Option:function(){},setInterval:f=>{tick=f;return 1},clearInterval(){}});
+assert.equal(e.path.textContent,'A → B → C');
+assert.match(e.state.textContent,/open · A/);
+e.next.onclick();assert.equal(e.clock.value,15);
+e.next.onclick();assert.equal(e.clock.value,18);
+assert.match(e.state.textContent,/open · B/);
+e.timeline.onclick({target:{dataset:{frame:'43'}}});assert.match(e.state.textContent,/open · C/);
+e.pick.selectedIndex=1;e.pick.onchange();assert.equal(e.path.textContent,'B → C');
+e.pick.selectedIndex=2;e.pick.onchange();assert.equal(e.path.textContent,'No chain');
+e.reset.onclick();assert.equal(e.clock.value,0);e.play.onclick();for(let i=0;i<75;i++)tick();
+assert.equal(e.play.textContent,'Play');
+console.log('Chain timeline, scrubbing and playback passed');

@@ -31,6 +31,27 @@ jobs:
           uv pip install dist/*.whl pytest
           python -m pytest -q -o pythonpath=
           python scripts/audit.py
+          python scripts/advantage_study.py
+          python scripts/window_benchmark.py
+          python scripts/chain_study.py
+          python scripts/pass_study.py
+          python scripts/wait_study.py
+          python scripts/resilience_study.py
+          python scripts/selective_study.py
+          node scripts/check_selective.cjs
+          node scripts/check_resilience.cjs
+          python scripts/reliability_study.py
+          python scripts/reliability_queue.py
+          node scripts/check_reliability.cjs
+          python scripts/outlet_study.py
+          python scripts/outlet_budget.py
+          node scripts/check_outlet.cjs
+          python scripts/race_study.py
+          node scripts/check_site.cjs
+          node scripts/check_decision.cjs
+          node scripts/check_unthrown.cjs
+          node scripts/check_chains.cjs
+          node scripts/check_advantage.cjs
           python scripts/example_timing.py
           rotate-film docs/study_b/film-demo.json "$RUNNER_TEMP/film"
           rotate-batch docs/study_b/help-demo.json

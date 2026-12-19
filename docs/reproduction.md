@@ -1,3 +1,21 @@
+# [Selective review](validation/OR2.md)
+
+# [Offensive resilience](validation/OR1.md)
+
+[Reliability and forecasting](validation/RS1.md)
+
+[The last outlet](validation/LO1.md)
+
+[Bayesian estimates](validation/BR1.md)
+
+[Pass or hold?](validation/WT1.md)
+
+[The Pass That Never Happened](validation/PT1.md)
+
+[Advantage Chains](validation/AC1.md)
+
+[AW1 reproduction](validation/AW1.md) and [AW2 film review](validation/AW2.md) use seven games.
+
 # Reproduce the two studies
 
 The scripts read files you supply. They make no downloads. Use authorized SkillCorner Liga ACB inputs from the 2025–26 study release, revision 4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66, outside the repository. Keep the provider's frame numbers and centre-origin feet. Do not export private reports to a website.

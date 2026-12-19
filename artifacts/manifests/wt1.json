@@ -1,0 +1,26 @@
+{
+  "study": "WT1 \u00b7 Pass or hold?",
+  "base": "22875065dd69ced3a2f1eb86c69e80d0ef4e44d4 plus pinned local changes",
+  "revision": "4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66",
+  "split": "v1a non-final plus development pilot",
+  "environment": [
+    "3.12.13",
+    "Darwin",
+    "arm64"
+  ],
+  "command": "python scripts/wait_study.py --data DATA",
+  "simulation": "Geometric substitutions and offset stress only. No policy, environment rollout, assets, or checkpoint.",
+  "seeds": "first 16 hex digits of SHA256(WT1/game/chance); reviewer 20261218",
+  "sha256": {
+    "docs/experiment_contracts/WT1.md": "bef745fc09bd1dde7f89c5fe610dd73e74d1d9254bea37f3a5faad779d6e79ea",
+    "scripts/wait_study.py": "eccf34ffe9a9426cb91813a3d5738f31fe1e6c798e5f7a1f83ffa8657ad5cf44",
+    "scripts/review_wait.py": "f88c607578602088de0f5b03ee032c18597cef9c4de7d7258ef85113351703d6",
+    "src/rotate/screens/decision.py": "ee83928edb1fea30b8eceb9a7d4939ac6f9b02befc87f9b360d86c8f616731ea",
+    "src/rotate/screens/decision.html": "fc8eb886717d842c771990e339c3486d99c4aa1bf5a933f3e0c11dac04412fab",
+    "artifacts/manifests/pt1.json": "2d7cc55c6a2c27289bdc0322bc248cfe3501f53698d7cd0a8776211e4cce70c0",
+    "artifacts/validation/wt1.json": "3a8256d635bcc45c03f68bc2198578522c6d047b038a86bb0e0749e8ff9f9db0",
+    "docs/decision.html": "10413c101a618069d8c02c14e222002a79b9cfc9746507f9c4c0299e0b2a956a",
+    "docs/study_b/pass-demo.json": "a3f746e78f4ea5bc31ecf93933270b1984adf3b4a124a1bfcc90d96cc2f938c7"
+  },
+  "numpy": "2.5.4"
+}

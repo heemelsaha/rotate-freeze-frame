@@ -1,0 +1,3 @@
+# Preserving original flags · exploratory follow-up
+
+After seeing 54 original flags in the RS1 support queue versus 58 in the hard queue, test a separate policy for film retrieval only. Order flags before unflagged clips, then use support to break ties in both strata. Preserve original yields at all three budgets by construction. Compare the same independent repeat sets against tie-averaged original selection for both error families. Report all budgets. Use ten per game as the primary comparison. Require positive aggregate gains in both families to recommend this ordering to analysts who need the original flags. Never replace the original measurement, restrict the cohort, or infer basketball correctness.

@@ -1,0 +1,2994 @@
+{
+  "games": {
+    "114086": {
+      "flow": {
+        "eligible": 71,
+        "ended": 5,
+        "later_pick": 41,
+        "no_unique_handler": 26,
+        "tracking_or_halfcourt": 2
+      },
+      "sensitivity": {
+        "sustained": {
+          "margin": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 5,
+              "lasted": 3,
+              "unknown": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 5,
+              "closed": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "lasted": 7,
+              "closed": 2
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 3,
+              "closed": 5,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 5,
+              "lasted": 3,
+              "unknown": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 5,
+              "lasted": 3,
+              "unknown": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "lasted": 3,
+              "closed": 5,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 5,
+              "lasted": 3,
+              "unknown": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          }
+        },
+        "release": {
+          "margin": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 2,
+              "unknown": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 5,
+              "closed": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "lasted": 7,
+              "closed": 2
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 2,
+              "unknown": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 2,
+              "unknown": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 2,
+              "unknown": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          }
+        }
+      },
+      "all_plays": {
+        "lasted": 50,
+        "unknown": 5,
+        "closed": 16
+      },
+      "endpoints": {
+        "second": {
+          "counts": {
+            "lasted": 143,
+            "unknown": 13,
+            "closed": 16
+          },
+          "auc": {
+            "margin": 0.82823427,
+            "gap": 0.74213287,
+            "pressure": 0.87237762,
+            "nearest": 0.74213287,
+            "vector": 0.71940559
+          }
+        },
+        "release": {
+          "counts": {
+            "unknown": 20,
+            "lasted": 130,
+            "closed": 22
+          },
+          "auc": {
+            "margin": 0.8034965,
+            "gap": 0.67972028,
+            "pressure": 0.83846154,
+            "nearest": 0.7041958,
+            "vector": 0.67517483
+          }
+        }
+      },
+      "budgets": {
+        "5": {
+          "margin": {
+            "plays": {
+              "lasted": 2,
+              "closed": 3
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 2
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "lasted": 3,
+              "closed": 1
+            },
+            "overlap": 5,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 2,
+              "closed": 3
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 2
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 2,
+              "closed": 3
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 2
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "lasted": 2,
+              "closed": 3
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 2
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        },
+        "10": {
+          "margin": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 5,
+              "lasted": 3,
+              "unknown": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 5,
+              "closed": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "lasted": 7,
+              "closed": 2
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 2,
+              "unknown": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 5,
+              "lasted": 3,
+              "unknown": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 2,
+              "unknown": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          }
+        },
+        "20": {
+          "margin": {
+            "plays": {
+              "closed": 10,
+              "lasted": 8,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 9,
+              "unknown": 2
+            },
+            "overlap": 11,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 11,
+              "closed": 7,
+              "unknown": 2
+            },
+            "receiver": {
+              "unknown": 2,
+              "lasted": 14,
+              "closed": 4
+            },
+            "overlap": 20,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 9,
+              "lasted": 8,
+              "unknown": 3
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 8,
+              "unknown": 3
+            },
+            "overlap": 11,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 10,
+              "lasted": 8,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 9,
+              "unknown": 2
+            },
+            "overlap": 11,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "lasted": 9,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 10,
+              "unknown": 2
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          }
+        }
+      },
+      "errors": {
+        "flight": {
+          "n": 312,
+          "absolute": 32.40881512,
+          "signed": -14.27970252,
+          "within_200ms": 289
+        },
+        "constant": {
+          "n": 312,
+          "absolute": 51.16,
+          "signed": -16.04,
+          "within_200ms": 260
+        },
+        "release": {
+          "n": 59,
+          "absolute": 14.56,
+          "signed": -4.24,
+          "within_200ms": 37
+        }
+      }
+    },
+    "114099": {
+      "flow": {
+        "eligible": 85,
+        "later_pick": 37,
+        "no_unique_handler": 12,
+        "ended": 5
+      },
+      "sensitivity": {
+        "sustained": {
+          "margin": {
+            "plays": {
+              "lasted": 4,
+              "closed": 6
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "closed": 3,
+              "lasted": 7
+            },
+            "receiver": {
+              "lasted": 7,
+              "closed": 3
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 4,
+              "closed": 6
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 4,
+              "closed": 6
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "lasted": 4,
+              "closed": 6
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          }
+        },
+        "release": {
+          "margin": {
+            "plays": {
+              "lasted": 1,
+              "closed": 9
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "closed": 3,
+              "lasted": 6,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 6,
+              "closed": 3,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 2,
+              "closed": 8
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 1,
+              "closed": 9
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "lasted": 1,
+              "closed": 9
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        }
+      },
+      "all_plays": {
+        "lasted": 63,
+        "closed": 16,
+        "unknown": 6
+      },
+      "endpoints": {
+        "second": {
+          "counts": {
+            "lasted": 190,
+            "closed": 19,
+            "unknown": 18
+          },
+          "auc": {
+            "margin": 0.85484765,
+            "gap": 0.78698061,
+            "pressure": 0.90914127,
+            "nearest": 0.8099723,
+            "vector": 0.70027701
+          }
+        },
+        "release": {
+          "counts": {
+            "lasted": 160,
+            "unknown": 34,
+            "closed": 33
+          },
+          "auc": {
+            "margin": 0.80378788,
+            "gap": 0.70871212,
+            "pressure": 0.83674242,
+            "nearest": 0.68087121,
+            "vector": 0.69204545
+          }
+        }
+      },
+      "budgets": {
+        "5": {
+          "margin": {
+            "plays": {
+              "closed": 3,
+              "lasted": 2
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 2
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "closed": 1,
+              "lasted": 4
+            },
+            "receiver": {
+              "lasted": 4,
+              "closed": 1
+            },
+            "overlap": 5,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 5
+            },
+            "receiver": {
+              "closed": 5
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 3,
+              "lasted": 2
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 2
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          }
+        },
+        "10": {
+          "margin": {
+            "plays": {
+              "lasted": 4,
+              "closed": 6
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "closed": 3,
+              "lasted": 7
+            },
+            "receiver": {
+              "lasted": 7,
+              "closed": 3
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 4,
+              "closed": 6
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 4,
+              "closed": 6
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "lasted": 4,
+              "closed": 6
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          }
+        },
+        "20": {
+          "margin": {
+            "plays": {
+              "lasted": 8,
+              "closed": 12
+            },
+            "receiver": {
+              "closed": 12,
+              "lasted": 8
+            },
+            "overlap": 9,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 12,
+              "closed": 7,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 12,
+              "closed": 7,
+              "unknown": 1
+            },
+            "overlap": 20,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 8,
+              "closed": 12
+            },
+            "receiver": {
+              "closed": 12,
+              "lasted": 8
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 6,
+              "closed": 13,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 13,
+              "lasted": 6,
+              "unknown": 1
+            },
+            "overlap": 9,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "lasted": 10,
+              "closed": 9,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 10,
+              "unknown": 1
+            },
+            "overlap": 7,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          }
+        }
+      },
+      "errors": {
+        "flight": {
+          "n": 285,
+          "absolute": 25.44687749,
+          "signed": -11.00029607,
+          "within_200ms": 261
+        },
+        "constant": {
+          "n": 285,
+          "absolute": 41.32,
+          "signed": -16.68,
+          "within_200ms": 238
+        },
+        "release": {
+          "n": 75,
+          "absolute": 15.28,
+          "signed": -3.44,
+          "within_200ms": 55
+        }
+      }
+    },
+    "114169": {
+      "flow": {
+        "eligible": 106,
+        "later_pick": 53,
+        "ended": 6,
+        "no_unique_handler": 9,
+        "tracking_or_halfcourt": 1
+      },
+      "sensitivity": {
+        "sustained": {
+          "margin": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 3,
+              "closed": 6,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 3,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 2,
+              "closed": 8
+            },
+            "receiver": {
+              "lasted": 2,
+              "closed": 8
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        },
+        "release": {
+          "margin": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "gap": {
+            "plays": {
+              "closed": 7,
+              "unknown": 2,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 2,
+              "closed": 8
+            },
+            "receiver": {
+              "lasted": 2,
+              "closed": 8
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "nearest": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          }
+        }
+      },
+      "all_plays": {
+        "lasted": 67,
+        "closed": 26,
+        "unknown": 13
+      },
+      "endpoints": {
+        "second": {
+          "counts": {
+            "lasted": 177,
+            "closed": 29,
+            "unknown": 30
+          },
+          "auc": {
+            "margin": 0.86947204,
+            "gap": 0.83576856,
+            "pressure": 0.8918761,
+            "nearest": 0.7652445,
+            "vector": 0.81959868
+          }
+        },
+        "release": {
+          "counts": {
+            "lasted": 144,
+            "closed": 38,
+            "unknown": 54
+          },
+          "auc": {
+            "margin": 0.7808845,
+            "gap": 0.71472953,
+            "pressure": 0.81798246,
+            "nearest": 0.69608918,
+            "vector": 0.76260965
+          }
+        }
+      },
+      "budgets": {
+        "5": {
+          "margin": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "unknown": 1,
+              "closed": 3,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "overlap": 5,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "lasted": 1,
+              "closed": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        },
+        "10": {
+          "margin": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "lasted": 2,
+              "closed": 8
+            },
+            "receiver": {
+              "lasted": 2,
+              "closed": 8
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        },
+        "20": {
+          "margin": {
+            "plays": {
+              "closed": 13,
+              "lasted": 7
+            },
+            "receiver": {
+              "closed": 13,
+              "lasted": 7
+            },
+            "overlap": 11,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 4
+          },
+          "gap": {
+            "plays": {
+              "closed": 12,
+              "lasted": 4,
+              "unknown": 4
+            },
+            "receiver": {
+              "closed": 12,
+              "lasted": 4,
+              "unknown": 4
+            },
+            "overlap": 20,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 13,
+              "lasted": 7
+            },
+            "receiver": {
+              "lasted": 7,
+              "closed": 13
+            },
+            "overlap": 11,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 4
+          },
+          "nearest": {
+            "plays": {
+              "lasted": 8,
+              "closed": 12
+            },
+            "receiver": {
+              "closed": 12,
+              "lasted": 8
+            },
+            "overlap": 11,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 4
+          },
+          "vector": {
+            "plays": {
+              "lasted": 7,
+              "closed": 13
+            },
+            "receiver": {
+              "closed": 13,
+              "lasted": 7
+            },
+            "overlap": 11,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 4
+          }
+        }
+      },
+      "errors": {
+        "flight": {
+          "n": 270,
+          "absolute": 25.19953201,
+          "signed": -7.35851685,
+          "within_200ms": 254
+        },
+        "constant": {
+          "n": 270,
+          "absolute": 41.08,
+          "signed": -12.68,
+          "within_200ms": 221
+        },
+        "release": {
+          "n": 56,
+          "absolute": 9.64,
+          "signed": -3.56,
+          "within_200ms": 41
+        }
+      }
+    },
+    "179612": {
+      "flow": {
+        "eligible": 88,
+        "no_unique_handler": 18,
+        "later_pick": 39,
+        "ended": 5,
+        "tracking_or_halfcourt": 3
+      },
+      "sensitivity": {
+        "sustained": {
+          "margin": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 6,
+              "closed": 4
+            },
+            "receiver": {
+              "lasted": 6,
+              "closed": 4
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          }
+        },
+        "release": {
+          "margin": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 5,
+              "closed": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 5,
+              "closed": 4,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        }
+      },
+      "all_plays": {
+        "unknown": 8,
+        "closed": 15,
+        "lasted": 65
+      },
+      "endpoints": {
+        "second": {
+          "counts": {
+            "unknown": 26,
+            "closed": 15,
+            "lasted": 194
+          },
+          "auc": {
+            "margin": 0.98694158,
+            "gap": 0.84364261,
+            "pressure": 0.98865979,
+            "nearest": 0.9161512,
+            "vector": 0.93264605
+          }
+        },
+        "release": {
+          "counts": {
+            "unknown": 38,
+            "closed": 22,
+            "lasted": 175
+          },
+          "auc": {
+            "margin": 0.85662338,
+            "gap": 0.78493506,
+            "pressure": 0.86285714,
+            "nearest": 0.79922078,
+            "vector": 0.81272727
+          }
+        }
+      },
+      "budgets": {
+        "5": {
+          "margin": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 0,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 4,
+              "closed": 1
+            },
+            "receiver": {
+              "lasted": 4,
+              "closed": 1
+            },
+            "overlap": 5,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 0,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 0,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          }
+        },
+        "10": {
+          "margin": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 6,
+              "closed": 4
+            },
+            "receiver": {
+              "lasted": 6,
+              "closed": 4
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 1
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          }
+        },
+        "20": {
+          "margin": {
+            "plays": {
+              "closed": 14,
+              "unknown": 1,
+              "lasted": 5
+            },
+            "receiver": {
+              "closed": 12,
+              "lasted": 7,
+              "unknown": 1
+            },
+            "overlap": 9,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 12,
+              "closed": 7,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 12,
+              "closed": 7,
+              "unknown": 1
+            },
+            "overlap": 20,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 14,
+              "unknown": 1,
+              "lasted": 5
+            },
+            "receiver": {
+              "closed": 13,
+              "lasted": 6,
+              "unknown": 1
+            },
+            "overlap": 9,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 13,
+              "unknown": 1,
+              "lasted": 6
+            },
+            "receiver": {
+              "closed": 11,
+              "lasted": 8,
+              "unknown": 1
+            },
+            "overlap": 8,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 14,
+              "lasted": 6
+            },
+            "receiver": {
+              "closed": 12,
+              "lasted": 8
+            },
+            "overlap": 9,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        }
+      },
+      "errors": {
+        "flight": {
+          "n": 331,
+          "absolute": 35.73152184,
+          "signed": -13.98654635,
+          "within_200ms": 307
+        },
+        "constant": {
+          "n": 331,
+          "absolute": 55.28,
+          "signed": -22.08,
+          "within_200ms": 265
+        },
+        "release": {
+          "n": 64,
+          "absolute": 12.64,
+          "signed": -3.44,
+          "within_200ms": 49
+        }
+      }
+    },
+    "191313": {
+      "flow": {
+        "eligible": 91,
+        "later_pick": 35,
+        "no_unique_handler": 15,
+        "ended": 4,
+        "tracking_or_halfcourt": 3
+      },
+      "sensitivity": {
+        "sustained": {
+          "margin": {
+            "plays": {
+              "closed": 4,
+              "lasted": 5,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 5,
+              "unknown": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 5,
+              "closed": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 5,
+              "unknown": 1,
+              "closed": 4
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 5,
+              "lasted": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 5,
+              "lasted": 4,
+              "unknown": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 8,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "closed": 8,
+              "lasted": 1
+            },
+            "overlap": 4,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          }
+        },
+        "release": {
+          "margin": {
+            "plays": {
+              "closed": 6,
+              "lasted": 3,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 3,
+              "unknown": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 2
+          },
+          "gap": {
+            "plays": {
+              "lasted": 3,
+              "closed": 5,
+              "unknown": 2
+            },
+            "receiver": {
+              "unknown": 2,
+              "lasted": 3,
+              "closed": 5
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 8,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 2
+          },
+          "nearest": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 2
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "unknown": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "closed": 9
+            },
+            "overlap": 4,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 2
+          }
+        }
+      },
+      "all_plays": {
+        "lasted": 65,
+        "closed": 19,
+        "unknown": 7
+      },
+      "endpoints": {
+        "second": {
+          "counts": {
+            "lasted": 188,
+            "closed": 22,
+            "unknown": 18
+          },
+          "auc": {
+            "margin": 0.9044971,
+            "gap": 0.90352998,
+            "pressure": 0.93060928,
+            "nearest": 0.7606383,
+            "vector": 0.89434236
+          }
+        },
+        "release": {
+          "counts": {
+            "lasted": 166,
+            "closed": 27,
+            "unknown": 35
+          },
+          "auc": {
+            "margin": 0.8616689,
+            "gap": 0.82842481,
+            "pressure": 0.87248996,
+            "nearest": 0.73627845,
+            "vector": 0.84136546
+          }
+        }
+      },
+      "budgets": {
+        "5": {
+          "margin": {
+            "plays": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "overlap": 1,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 2,
+              "unknown": 1,
+              "closed": 2
+            },
+            "receiver": {
+              "lasted": 2,
+              "unknown": 1,
+              "closed": 2
+            },
+            "overlap": 5,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 1,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "overlap": 1,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "closed": 4
+            },
+            "overlap": 1,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          }
+        },
+        "10": {
+          "margin": {
+            "plays": {
+              "closed": 5,
+              "lasted": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 5,
+              "lasted": 4,
+              "unknown": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 4,
+              "closed": 5,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 4,
+              "unknown": 1,
+              "closed": 5
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 8,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 6,
+              "lasted": 3,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 3,
+              "unknown": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "unknown": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "closed": 9
+            },
+            "overlap": 4,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          }
+        },
+        "20": {
+          "margin": {
+            "plays": {
+              "closed": 14,
+              "lasted": 5,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 14,
+              "lasted": 5,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "closed": 11,
+              "lasted": 8,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 9,
+              "unknown": 1,
+              "closed": 10
+            },
+            "overlap": 20,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 14,
+              "lasted": 5,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 14,
+              "lasted": 5,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 12,
+              "lasted": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 12,
+              "lasted": 6,
+              "unknown": 2
+            },
+            "overlap": 10,
+            "unique_unknown": 2,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 15,
+              "lasted": 4,
+              "unknown": 1
+            },
+            "receiver": {
+              "unknown": 1,
+              "closed": 15,
+              "lasted": 4
+            },
+            "overlap": 10,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          }
+        }
+      },
+      "errors": {
+        "flight": {
+          "n": 259,
+          "absolute": 19.80102657,
+          "signed": -4.17322852,
+          "within_200ms": 241
+        },
+        "constant": {
+          "n": 259,
+          "absolute": 38.08,
+          "signed": -14.8,
+          "within_200ms": 208
+        },
+        "release": {
+          "n": 71,
+          "absolute": 11.36,
+          "signed": -2.24,
+          "within_200ms": 53
+        }
+      }
+    },
+    "188630": {
+      "flow": {
+        "eligible": 86,
+        "no_unique_handler": 11,
+        "later_pick": 39,
+        "tracking_or_halfcourt": 2,
+        "ended": 3
+      },
+      "sensitivity": {
+        "sustained": {
+          "margin": {
+            "plays": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 6,
+              "closed": 3,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 6,
+              "closed": 3,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        },
+        "release": {
+          "margin": {
+            "plays": {
+              "closed": 8,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "gap": {
+            "plays": {
+              "lasted": 3,
+              "unknown": 3,
+              "closed": 4
+            },
+            "receiver": {
+              "lasted": 6,
+              "closed": 3,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 8,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "nearest": {
+            "plays": {
+              "closed": 8,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "vector": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          }
+        }
+      },
+      "all_plays": {
+        "closed": 18,
+        "lasted": 63,
+        "unknown": 5
+      },
+      "endpoints": {
+        "second": {
+          "counts": {
+            "lasted": 194,
+            "closed": 20,
+            "unknown": 16
+          },
+          "auc": {
+            "margin": 0.78737113,
+            "gap": 0.84304124,
+            "pressure": 0.8117268,
+            "nearest": 0.73505155,
+            "vector": 0.71443299
+          }
+        },
+        "release": {
+          "counts": {
+            "lasted": 164,
+            "unknown": 41,
+            "closed": 25
+          },
+          "auc": {
+            "margin": 0.72634146,
+            "gap": 0.7602439,
+            "pressure": 0.71463415,
+            "nearest": 0.7004878,
+            "vector": 0.68121951
+          }
+        }
+      },
+      "budgets": {
+        "5": {
+          "margin": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 3,
+              "closed": 2
+            },
+            "receiver": {
+              "lasted": 3,
+              "closed": 2
+            },
+            "overlap": 5,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 4,
+              "lasted": 1
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          }
+        },
+        "10": {
+          "margin": {
+            "plays": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "lasted": 6,
+              "closed": 3,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 6,
+              "closed": 3,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 8,
+              "lasted": 2
+            },
+            "receiver": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "overlap": 4,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 7,
+              "lasted": 3
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 4
+            },
+            "overlap": 3,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        },
+        "20": {
+          "margin": {
+            "plays": {
+              "closed": 10,
+              "lasted": 9,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "lasted": 10,
+              "unknown": 1
+            },
+            "overlap": 7,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "gap": {
+            "plays": {
+              "closed": 8,
+              "lasted": 11,
+              "unknown": 1
+            },
+            "receiver": {
+              "lasted": 11,
+              "closed": 8,
+              "unknown": 1
+            },
+            "overlap": 20,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 11,
+              "lasted": 9
+            },
+            "receiver": {
+              "closed": 10,
+              "lasted": 10
+            },
+            "overlap": 7,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          },
+          "nearest": {
+            "plays": {
+              "closed": 9,
+              "lasted": 10,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 11,
+              "unknown": 1
+            },
+            "overlap": 7,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 1
+          },
+          "vector": {
+            "plays": {
+              "closed": 9,
+              "lasted": 11
+            },
+            "receiver": {
+              "closed": 8,
+              "lasted": 12
+            },
+            "overlap": 6,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 1
+          }
+        }
+      },
+      "errors": {
+        "flight": {
+          "n": 296,
+          "absolute": 37.06963109,
+          "signed": -21.3822922,
+          "within_200ms": 259
+        },
+        "constant": {
+          "n": 296,
+          "absolute": 53.64,
+          "signed": -25.24,
+          "within_200ms": 236
+        },
+        "release": {
+          "n": 44,
+          "absolute": 10.2,
+          "signed": -3.16,
+          "within_200ms": 30
+        }
+      }
+    },
+    "114243": {
+      "flow": {
+        "eligible": 72,
+        "ended": 7,
+        "no_unique_handler": 24,
+        "later_pick": 32
+      },
+      "sensitivity": {
+        "sustained": {
+          "margin": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 6,
+              "closed": 4
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 7
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 6,
+              "unknown": 2,
+              "lasted": 2
+            },
+            "receiver": {
+              "closed": 6,
+              "unknown": 2,
+              "lasted": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 2,
+            "gap_unique_unknown": 0
+          }
+        },
+        "release": {
+          "margin": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 2
+          },
+          "gap": {
+            "plays": {
+              "lasted": 2,
+              "closed": 6,
+              "unknown": 2
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 6,
+              "unknown": 1
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 2
+          },
+          "nearest": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 2
+          },
+          "vector": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 2
+          }
+        }
+      },
+      "all_plays": {
+        "closed": 17,
+        "lasted": 48,
+        "unknown": 7
+      },
+      "endpoints": {
+        "second": {
+          "counts": {
+            "lasted": 138,
+            "closed": 19,
+            "unknown": 21
+          },
+          "auc": {
+            "margin": 0.77459954,
+            "gap": 0.81693364,
+            "pressure": 0.7856598,
+            "nearest": 0.71662853,
+            "vector": 0.67276888
+          }
+        },
+        "release": {
+          "counts": {
+            "lasted": 119,
+            "closed": 28,
+            "unknown": 31
+          },
+          "auc": {
+            "margin": 0.71578631,
+            "gap": 0.67196879,
+            "pressure": 0.70978391,
+            "nearest": 0.65486194,
+            "vector": 0.61854742
+          }
+        }
+      },
+      "budgets": {
+        "5": {
+          "margin": {
+            "plays": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "overlap": 1,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 3,
+              "closed": 2
+            },
+            "receiver": {
+              "closed": 2,
+              "lasted": 3
+            },
+            "overlap": 5,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 3,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "receiver": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "overlap": 1,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 3,
+              "lasted": 1,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 3,
+              "unknown": 1,
+              "lasted": 1
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          }
+        },
+        "10": {
+          "margin": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "gap": {
+            "plays": {
+              "lasted": 6,
+              "closed": 4
+            },
+            "receiver": {
+              "closed": 3,
+              "lasted": 7
+            },
+            "overlap": 10,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "nearest": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 3,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          },
+          "vector": {
+            "plays": {
+              "closed": 7,
+              "lasted": 2,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 2
+            },
+            "overlap": 2,
+            "unique_unknown": 1,
+            "gap_unique_unknown": 0
+          }
+        },
+        "20": {
+          "margin": {
+            "plays": {
+              "closed": 12,
+              "lasted": 7,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "unknown": 1,
+              "lasted": 10
+            },
+            "overlap": 12,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "gap": {
+            "plays": {
+              "closed": 7,
+              "unknown": 3,
+              "lasted": 10
+            },
+            "receiver": {
+              "closed": 6,
+              "lasted": 11,
+              "unknown": 3
+            },
+            "overlap": 20,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 0
+          },
+          "pressure": {
+            "plays": {
+              "closed": 12,
+              "lasted": 7,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 11,
+              "unknown": 1,
+              "lasted": 8
+            },
+            "overlap": 11,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "nearest": {
+            "plays": {
+              "closed": 12,
+              "lasted": 7,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 9,
+              "unknown": 1,
+              "lasted": 10
+            },
+            "overlap": 12,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          },
+          "vector": {
+            "plays": {
+              "closed": 10,
+              "lasted": 9,
+              "unknown": 1
+            },
+            "receiver": {
+              "closed": 7,
+              "unknown": 1,
+              "lasted": 12
+            },
+            "overlap": 12,
+            "unique_unknown": 0,
+            "gap_unique_unknown": 2
+          }
+        }
+      },
+      "errors": {
+        "flight": {
+          "n": 340,
+          "absolute": 31.28954286,
+          "signed": -5.55591476,
+          "within_200ms": 315
+        },
+        "constant": {
+          "n": 340,
+          "absolute": 48.8,
+          "signed": -9.44,
+          "within_200ms": 285
+        },
+        "release": {
+          "n": 57,
+          "absolute": 8.92,
+          "signed": -4.6,
+          "within_200ms": 45
+        }
+      }
+    }
+  },
+  "constant": 0.32
+}

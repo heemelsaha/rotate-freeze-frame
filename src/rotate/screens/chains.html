@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advantage Chains · ROTATE</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1170px;background:#faf7ee;color:#172c31;padding:18px;font:17px/1.5 system-ui}
+header,.row,.keys{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #c3c2b6;padding-bottom:14px}strong{font:700 15px monospace;color:#a93411;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:1.06fr 1fr;gap:5%;align-items:center}svg{width:100%;display:block;margin:18px auto}
+button,select{border:1px solid;border-radius:5px;background:transparent;color:inherit;font:inherit;padding:7px 13px;cursor:pointer}
+button:hover,#play{background:#172c31;color:white}h1{font-size:clamp(29px,3vw,46px);line-height:1.08;letter-spacing:-.04em;margin:15px 0}
+input{width:100%;accent-color:#b73d13;margin:15px 0}small{color:#435553;font-size:15px}.keys{font-weight:650;font-size:15px}
+.track{display:flex;align-items:center;gap:10px;margin:9px 0;font:bold 16px monospace}.rail{position:relative;background:#e6e3d7;height:21px;flex:1}
+.rail button{position:absolute;padding:0;background:#bd441e;top:0;height:100%;border:none;border-radius:0}.rail i{position:absolute;width:2px;top:-3px;height:27px;background:#102c30;pointer-events:none}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #d0cec1;padding:6px 2px}td:first-child,th:first-child{text-align:left}tr.on{background:#f8dfca}#path{font:700 27px Georgia;margin:10px 0}#stamp{font:700 18px monospace}
+@media(max-width:780px){.grid{display:block}svg{max-width:410px}article{padding-top:22px}body{padding:12px}}
+</style>
+<header><strong>ROTATE / ADVANTAGE CHAINS</strong><label>Play <select id="pick"></select></label></header>
+<div class="grid"><div>
+<svg viewBox="-27 -2 54 50" role="img" aria-label="Half court with orange attackers and blue defenders">
+<g fill="none" stroke="#aaa99c" stroke-width=".17"><path d="M-24.7 0H24.7V46H-24.7Z M-8 46V27H8V46 M-22 46V32 A23.2 23.2 0 0 1 22 32V46 M-3 42H3"/><circle cy="27" r="6"/><circle cy="40.7" r=".8" stroke="#b73d13"/></g><g id="players"></g></svg>
+<div class="keys"><span style="color:#ab3511">● Attackers</span><span style="color:#135f85">■ Defenders</span><span>◎ Window</span></div>
+<input id="clock" type="range" min="0" value="7" aria-label="Frame after screen">
+<div class="row"><button id="play">Play</button><button id="reset">Reset</button><button id="next">Next change</button><output id="stamp"></output></div>
+</div><article>
+<strong id="tag"></strong><h1>Who opens next?</h1>
+<div id="path"></div><small>Full clip · longest chain. A new window must begin within 0.40 s of another teammate’s window ending.</small>
+<div id="timeline"></div>
+<small>Select an orange segment to jump to its start. Bars show confirmed windows. H holds the ball. S sets the screen.</small>
+<p id="state" aria-live="polite"></p>
+<table><thead><tr><th>Player</th><th>Gap</th><th>Lane</th><th>Time left</th></tr></thead><tbody id="metrics"></tbody></table>
+<p><small>Each change needs three samples. Look for a gap over 6 ft, a lane wider than 2 ft from the pass line to any defender, and positive time after a pass and release. A highlighted option can linger for two samples.</small></p>
+</article></div>
+<script>
+const data=__CLIPS__;
+const el=id=>document.getElementById(id),clock=el('clock'),pick=el('pick');
+let clip,timer;
+data.clips.forEach(c=>pick.add(new Option(c.id)));
+el('tag').textContent=data.illustrative?'INVENTED PLAY · 25 HZ':'SUPPLIED CLIP · 25 HZ';
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function go(t){stop();clock.value=t;draw()}
+function draw(){
+ const t=Number(clock.value),f=clip.frames[t],m=clip.signals[t-5],n=clip.frames.length;
+ const open=clip.windows.filter(w=>w.start<=t&&(w.end===null||w.end>t)).map(w=>w.role);
+ const pt=k=>[f[k][1],-f[k][0]], [hx,hy]=pt('H');
+ el('stamp').textContent=(t/25).toFixed(2)+' s';
+ el('state').textContent=t<7?'Building movement history…':open.length?'Confirmed open · '+open.join(' + '):'No confirmed opening';
+ el('players').innerHTML=open.map(k=>{const [x,y]=pt(k);return `<path d="M${hx} ${hy}L${x} ${y}" stroke="#bb4015" stroke-dasharray=".6 .5" stroke-width=".25"/><circle cx="${x}" cy="${y}" r="2.5" stroke="#bb4015" stroke-width=".27" fill="none"/>`}).join('')+
+ [...'hsabcHSABC'].map(k=>{const [x,y]=pt(k);return `<g transform="translate(${x} ${y})">${k===k.toUpperCase()?'<circle r="1.62" fill="#b53d17"/>':'<rect x="-1.48" y="-1.48" width="2.96" height="2.96" fill="#115e85"/>'}<text fill="white" font-weight="bold" font-size="1.88" text-anchor="middle" y=".64">${k}</text></g>`}).join('')+`<circle cx="${hx+1.4}" cy="${hy-1.25}" r=".56" fill="#ffc040" stroke="#172c31" stroke-width=".12"/>`;
+ el('metrics').innerHTML=[...'SABC'].map(k=>`<tr class="${open.includes(k)?'on':''}"><th>${k}</th>${m?`<td>${m[k].gap.toFixed(1)} ft</td><td>${m[k].lane.toFixed(1)} ft</td><td>${m[k].margin.toFixed(2)} s</td>`:'<td colspan="3">Collecting history</td>'}</tr>`).join('');
+ el('timeline').innerHTML=[...'SABC'].map(k=>`<div class="track">${k}<div class="rail">${clip.windows.filter(w=>w.role===k).map(w=>`<button aria-label="${k} at ${w.start/25} seconds" data-frame="${w.start}" style="left:${100*w.start/n}%;width:${100*((w.end??n)-w.start)/n}%"></button>`).join('')}<i style="left:${100*t/n}%"></i></div></div>`).join('');
+}
+function choose(){
+ clip=data.clips[pick.selectedIndex];clock.max=clip.frames.length-1;
+ const path=clip.chains.reduce((best,p)=>p.length>best.length?p:best,[]);
+ el('path').textContent=path.length>1?path.map(i=>clip.windows[i].role).join(' → '):'No chain';
+ go(7);
+}
+el('timeline').onclick=e=>{if(e.target.dataset.frame)go(Number(e.target.dataset.frame))};
+el('next').onclick=()=>go(Math.min(...clip.windows.flatMap(w=>[w.start,w.end]).filter(x=>x>Number(clock.value)),Number(clock.max)));
+el('play').onclick=()=>{if(timer){stop();return}if(Number(clock.value)>=Number(clock.max))clock.value=0;
+ el('play').textContent='Pause';timer=setInterval(()=>{clock.value=Number(clock.value)+1;draw();if(Number(clock.value)>=Number(clock.max))stop()},80)};
+el('play').textContent='Play';el('play').title='Half speed';
+el('reset').onclick=()=>go(0);clock.oninput=()=>go(Number(clock.value));pick.onchange=choose;choose();
+</script></html>

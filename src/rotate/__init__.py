@@ -1,10 +1,16 @@
 """ROTATE competition toolkit."""
 
 
-__version__ = "0.3.1rc1"
+__version__ = "0.12.0rc1"
 
 
 def __getattr__(name: str) -> object:
+    if name == "analyze":
+        from .screens.analysis import analyze
+        return analyze
+    if name == "AdvantageWindow":
+        from .screens.advantage import AdvantageWindow
+        return AdvantageWindow
     if name == "ExposureAudit":
         from .screens.exposure import ExposureAudit
 

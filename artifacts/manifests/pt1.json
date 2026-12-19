@@ -1,0 +1,23 @@
+{
+  "study": "PT1 exploratory / The Pass That Never Happened",
+  "base": "22875065dd69ced3a2f1eb86c69e80d0ef4e44d4 plus pinned local changes",
+  "revision": "4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66",
+  "split": "v1a non-final plus development pilot",
+  "environment": [
+    "3.12.13",
+    "Darwin",
+    "arm64"
+  ],
+  "command": "python scripts/pass_study.py --data DATA",
+  "simulation": "measurement perturbations and geometric substitutions only",
+  "seeds": "integer game ID + 20261218 + number of draws",
+  "sha256": {
+    "scripts/pass_study.py": "907e89df708499480318eb57c6cdac35a9e3706fba599b5a07140970220ec536",
+    "src/rotate/screens/unthrown.py": "856121dfdf88dae4879e4ca2cc26c0ccc03ab7c5d738535a46479c43535c3223",
+    "docs/experiment_contracts/PT1.md": "c67e38b576bab8da32ec2ad31682023c441f76a320b1e6fd74a69a72672a6354",
+    "artifacts/validation/pt1.json": "ba7533ce34841381cfef0fb5575ecbb7eda346ad22eb3b78c5951a62ec4018ba",
+    "artifacts/manifests/ac1.json": "1e5d83746a711d477a6287c914c7cc00ff6002fc5e452399156042cb433c6610",
+    "scripts/new_games.py": "dba660db0c389315fdc9aabb7c19be14d61ef09189a0a6e07c98b416a8ec297c"
+  },
+  "numpy": "2.5.4"
+}

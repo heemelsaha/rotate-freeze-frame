@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const script=fs.readFileSync('docs/window.html','utf8').split('<script>')[1].split('</script>')[0];
+const elements={},buttons=Array.from({length:3},()=>({setAttribute(k,v){this[k]=v}}));
+let advance;
+const document={getElementById:id=>elements[id]??={value:0,style:{},children:buttons,add(){}}};
+vm.runInNewContext(script,{document,Option:function(){},setInterval:f=>{advance=f;return 1},clearInterval(){}});
+assert.match(elements.metric.textContent,/^-/);
+buttons[1].onclick();assert.match(elements.metric.textContent,/^\+/);
+buttons[2].onclick();assert.equal(elements.metric.textContent,'Covered');
+buttons[0].onclick();elements.pick.value=2;elements.pick.onchange();
+assert.match(elements.truth.textContent,/lasted/);
+elements.play.onclick();for(let i=0;i<50;i++)advance();
+assert.equal(elements.clock.value,75);assert.equal(elements.play.textContent,'Play');
+elements.reset.onclick();assert.equal(elements.clock.value,25);
+console.log('Advantage Window controls passed');
