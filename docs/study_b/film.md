@@ -20,7 +20,7 @@ From the repository root, with Python 3.12, choose a new output directory.
 
 ```sh
 python -m pip install .
-python -m rotate.screens.film docs/study_b/film-demo.json artifacts/local/first-review
+python -m second_look.screens.film docs/study_b/film-demo.json artifacts/local/first-review
 ```
 
 The command needs only the core install. Open `review.html` locally. The page makes no
@@ -31,7 +31,7 @@ coordinate. The browser CSV uses the active sliders, filter and lead margin. The
 ```python
 import json
 from pathlib import Path
-from rotate import TimingAudit
+from second_look import TimingAudit
 
 plays = json.loads(Path("docs/study_b/film-demo.json").read_text())
 audit = TimingAudit(timestamps=(1, 1.52, 2), margin_ft=1, fps=25)

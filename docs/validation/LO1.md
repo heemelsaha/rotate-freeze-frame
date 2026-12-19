@@ -55,7 +55,7 @@ From an extracted installation run the following commands.
 
 ```sh
 python -m pip install .
-python -m rotate.screens.outlet docs/study_b/pass-demo.json --frames 15
+python -m second_look.screens.outlet docs/study_b/pass-demo.json --frames 15
 python scripts/outlet_study.py
 node scripts/check_outlet.cjs
 ```
