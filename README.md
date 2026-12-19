@@ -1,61 +1,62 @@
 # Second Look · Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen
 
-A ball screen gets a teammate open. The ball handler can throw the pass now or hold the ball and see what else comes. Holding only pays off if something better turns up, so I wanted to know how often it does.
+**[Watch the video](https://youtu.be/bK1Tc5x0Kwc)** · [Try the pass-or-hold exercise](https://heemelsaha.github.io/second-look/decision.html) · [Explore the results](docs/validation/OR1.md)
 
-**[Watch the video](https://youtu.be/bK1Tc5x0Kwc)**
+Pause the video at frame 18 of the opening play. B is open on the wing. Easy pass, right?
 
-I used SkillCorner's tracking data from seven Liga ACB games and followed every teammate after 692 ball screens. I timed how long each passing window stayed open, then asked four questions:
+Now rewind three frames. For 0.12 seconds, **nobody was open**. Watch only the first opening and the final freeze frame and you’d miss the gap.
 
-1. How long does the first window last?
-2. When it closes, is anyone else open?
-3. How often does a better option replace it?
-4. Can a model say what will happen first in a game it has not seen?
+That’s game 188630 in Spain’s Liga ACB. **How often does a freeze frame show an open pass after every option briefly disappeared?**
 
-![A real play at half speed. C is open from 0.28 to 0.40 seconds, A from 0.64 and B from 1.12.](docs/figures/play.gif)
+## What counts as open?
 
-*C is open in the corner from 0.28 to 0.40 seconds. Nobody is open again until A at 0.64, then B at 1.12. The handler passes to A at 1.80 and A makes the three. I chose this play because a new window opens, which is not the usual result.*
+I used SkillCorner tracking from seven Liga ACB games. I followed all four teammates after 692 ball screens. Every 0.04 seconds, I asked three questions about each receiver.
 
-You can [make the call yourself](https://heemelsaha.github.io/second-look/decision.html) on four demo plays, or [step through them](https://heemelsaha.github.io/second-look/unthrown.html) frame by frame.
+- Is the nearest defender more than six feet away?
+- Can a direct pass beat all five defenders, given how they’re moving?
+- Is there time to catch and shoot before pressure arrives? I allow 0.8 seconds for the release.
 
-## What counts as open
+Three consecutive checks have to agree before I open or close a window. The ball handler can switch targets without a gap as long as someone stays open.
 
-Every 0.04 seconds I check each teammate against all five defenders. A passing window is open when three things are true:
+![A second possession showing the gap between C losing the opening and A becoming available.](docs/figures/play.gif)
 
-- The nearest defender is more than six feet away.
-- A direct pass gets there before any defender, given how each one is moving, can reach it.
-- There is still time to catch and shoot before pressure arrives. I allow 0.8 seconds for the release.
+*Another real possession, from game 114243, at half speed. C is open in the corner from 0.28 to 0.40 seconds. Nobody qualifies again until A at 0.64, then B at 1.12. The handler passes to A at 1.80 and A makes the three.*
 
-A window opens or closes only after three checks in a row agree, so one noisy frame does not count.
+## How often did the freeze frame miss a gap?
 
-The second test changes the answer. In the demo play called Cutoff, the corner shooter has more than eleven feet of space the whole time, but a defender is stepping into the passing lane. Switch the lane rule in the replay and his window lasts 0.40 seconds longer.
+Of the 692 plays, 664 had an opening. I could follow 551 for the full 0.60 seconds after that first opening. At the pause, 73 had no option left and 478 had someone open.
 
-## What happened to the first window
+**On 25 of those 478 plays (5.2%), every option had disappeared before a teammate got open again.** All seven games had at least one such play. On the other 453, someone was open at every frame.
 
-![Bars for 664 first openings. At 0.60 seconds, 415 were still open, 51 had closed with someone else open, 101 had closed with nobody open and 97 were not known.](docs/figures/openings.svg)
+## Could I see it coming?
 
-*Each bar is the same 664 plays. "Not known" means a pass or another event ended the wait first.*
+I paused earlier, 0.20 seconds after the first opening. On 609 plays someone was still open. Would I see every option disappear in the next 0.40 seconds? I trained on six games and tested on the seventh, giving each game a turn.
 
-Of the 692 plays, 664 had an opening. Most were still there 0.60 seconds later. On 152 the window closed first, and on 101 of those nobody else was open when it did.
+- **Forecasting a gap.** Adding the last few frames to current spacing and passing lanes cut average Brier error by 15.3%, from 0.07924 to 0.06709. It helped in every game.
+- **Picking ten clips per game.** Current geometry alone found 39 interruptions in 70 clips. Adding history found 37. Two clips is a small edge.
+- **Predicting points.** I couldn’t beat the other games’ average.
 
-A pass came first on 79 plays. Once the ball leaves the handler's hands, I cannot see how long the window would have lasted. Dropping those plays would bias the answer, and so would calling them closed. A competing-risks model treats a pass as its own way for the wait to end.
+The [forecast](docs/validation/OR2.md) counts gaps observed before play stopped. On 81 plays observation ended early without a recorded gap. I used all seven games during development, so these exploratory results still need testing on new games.
 
-I could follow 136 of the 152 closures for the full 0.60 seconds. By then 73 had no option left and 20 had a new one. Only six of the new ones gave the shooter at least 0.10 seconds more without a worse passing lane.
+## Could tracking noise create a gap?
 
-## What the models add
+I simulated small shifts in player positions. On plays that looked continuously open, simulated drift changed the call about **one time in five**. Among plays that passed my stability check, that fell to **one in fifty**.
 
-**How often a new option appears.** A Bayesian competing-risks model puts it at 16.1% of closures, with a 95% range of 4.8% to 34.5% for a similar game. Seven games leave a lot of uncertainty.
+The trade-off was coverage. Of 425 plays with enough tracking information, 200 needed another look. Only 26 of 66 interrupted plays passed. These simulations measure sensitivity to assumed errors. An analyst still needs to check the film.
 
-**What happens first.** I held out one game at a time and predicted it from the other six. A regression with five inputs beat the Bayesian model in all seven (log loss 0.913 against 0.969, lower is better). I use the regression to forecast and the Bayesian model for the range.
+## What happened to the first receiver?
 
-**Which clips to watch.** With ten clips from each game, ranking by time to pressure found 46 closing windows in 70 clips. Ranking by advantage chains, where one teammate's window leads to another's, found 16.
+![First opening outcomes for 664 plays by 0.60 seconds.](docs/figures/openings.svg)
 
-**What did not work.** None of my models predicted points better than the average of the other games. I cannot say what a missed pass was worth.
+The chart follows the first window on 664 plays. On 152 the window closed first, and on 101 of those nobody else was open at that instant. A pass came first on 79 plays. The competing-risks model treats passing as a separate event because we can’t see how long the window would have lasted.
 
-## Using it
+I could follow 136 of the 152 closures to the pause. I looked for a replacement window to a different teammate. Just 20 had a new one. Only six of the new ones offered at least 0.10 seconds more time without a worse lane. The Bayesian estimate was 16.1% of closures for a fresh option, with a 95% range of 4.8% to 34.5% for a similar game.
 
-An analyst can sort a game's ball screens by time to pressure, pause each clip at the opening and ask the player what they saw. The replay then shows who was open and for how long.
+For predicting the first event, regression beat the Bayesian model in all seven games (log loss 0.913 against 0.969). For finding first-window closures, time to pressure found 46 closing windows in 70 clips. Ranking by chains, where one teammate's opening leads to another's, found 16. In a [separate offset simulation](docs/validation/RS1.md), early loss flags repeated 56.5% of the time.
 
-A closed window does not mean the handler was wrong. The model knows where players are and how they are moving. It does not know who can shoot, what the play call was or what a different pass would have led to. I also studied all seven games while building it, so it still needs a test on new ones. It is sensitive to tracking error too. On the 69 plays I flagged early for losing every option, adding simulated error brought the flag back only 56.5% of the time.
+## How I’d use it
+
+Pick ten clips using current geometry. Pause when the first teammate opens. Ask the player who they’d pass to, then [replay frame by frame](https://heemelsaha.github.io/second-look/unthrown.html) to see when the lane disappears. A gap tells me where to rewind. It can’t tell me whether the player made the right read.
 
 ## Run it
 
@@ -75,6 +76,8 @@ Open `review.html` for the replay and `pause.html` for the pass-or-hold exercise
 These check the published results without the tracking data:
 
 ```sh
+uv run python scripts/resilience_study.py
+uv run python scripts/selective_study.py
 uv run python scripts/wait_study.py
 uv run python scripts/outlet_study.py
 uv run python scripts/race_study.py
@@ -86,6 +89,6 @@ Add `--data DATA` to rebuild them from the SkillCorner files. `uv run python scr
 
 For your own tracking, `second-look-import` turns a CSV in feet or metres into a clip that every command can read. The [format](docs/validation/RS1.md#use-with-local-clips) and the [Python functions](docs/validation/OR1.md) are short.
 
-The full methods are in [windows](docs/validation/PT1.md), [waiting](docs/validation/WT1.md), [other options](docs/validation/LO1.md), [models](docs/validation/BR1.md) and [tracking error](docs/validation/RS1.md).
+See [forecasts and drift](docs/validation/OR2.md), [windows](docs/validation/PT1.md), [waiting](docs/validation/WT1.md), [other options](docs/validation/LO1.md), [models](docs/validation/BR1.md) and [tracking error](docs/validation/RS1.md).
 
 Tracking data © SkillCorner, not included here. Code under the [MIT licence](LICENSE.md).
