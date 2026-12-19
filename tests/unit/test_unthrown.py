@@ -27,11 +27,25 @@ def demo():
     ]
 
 
+def same(a, b):
+    """Match structure and labels exactly, and decimals beyond processor rounding."""
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(map(same, a, b))
+    if isinstance(a, float):
+        return a == pytest.approx(b, rel=0, abs=1e-9)
+    return a == b
+
+
 def test_interactive(demo):
     data = json.loads(
         (ROOT / "docs/unthrown.html").read_text().split("const data=")[1].split(";")[0]
     )
-    assert data["illustrative"] and data["clips"] == list(map(review, demo))
+    fresh = list(map(review, demo))
+    assert data["illustrative"] and same(data["clips"], fresh)
+    fresh[0]["signals"][15]["A"]["score"] += 1e-6
+    assert not same(data["clips"], fresh)
     c = data["clips"][-1]
     assert c["windows"][0]["end"] == 15 and c["fixed"][0]["end"] == 25
     assert c["signals"][15]["A"]["gap"] > 11
