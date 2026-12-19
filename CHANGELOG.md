@@ -1,3 +1,7 @@
+## Unreleased
+
+The README links the video, and its first figure is now a real play from the SkillCorner data.
+
 ## 0.12.0rc5
 
 New README with two figures drawn from the demo play and the saved results. The licence names Second Look.

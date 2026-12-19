@@ -13,11 +13,19 @@ def saved(name):
 
 
 def test_figures_match_the_saved_results():
-    figures = runpy.run_path(str(ROOT / "scripts/readme_figures.py"))["figures"]()
-    for name, body in figures.items():
-        assert (ROOT / "docs/figures" / name).read_text(encoding="utf-8") == body
+    script = runpy.run_path(str(ROOT / "scripts/readme_figures.py"))
+    assert (ROOT / "docs/figures/openings.svg").read_text(encoding="utf-8") == script["openings"]()
+    for name in ("play.gif", "openings.svg"):
+        assert (ROOT / "docs/figures" / name).is_file()
         assert f"](docs/figures/{name})" in README
     assert README.count("![") == 2 and len(README.split()) <= 1000
+    (_, start, end), (_, second, _), (_, third, _) = script["WINDOWS"]
+    for words in (
+        f"C is open in the corner from {start / 25:.2f} to {end / 25:.2f} seconds",
+        f"until A at {second / 25:.2f}, then B at {third / 25:.2f}",
+        f"passes to A at {script['PASS'] / 25:.2f}",
+    ):
+        assert words in README, words
 
 
 def test_numbers_match_the_saved_results():

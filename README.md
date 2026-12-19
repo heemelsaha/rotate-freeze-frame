@@ -2,6 +2,8 @@
 
 A ball screen gets a teammate open. The ball handler can throw the pass now or hold the ball and see what else comes. Holding only pays off if something better turns up, so I wanted to know how often it does.
 
+**[Watch the video](https://youtu.be/iuQ_VWE-7aU)**
+
 I used SkillCorner's tracking data from seven Liga ACB games and followed every teammate after 692 ball screens. I timed how long each passing window stayed open, then asked four questions:
 
 1. How long does the first window last?
@@ -9,11 +11,11 @@ I used SkillCorner's tracking data from seven Liga ACB games and followed every 
 3. How often does a better option replace it?
 4. Can a model say what will happen first in a game it has not seen?
 
-![One invented play at half speed. A is open from 0.28 to 0.60 seconds, B from 0.72 to 1.56 and C from 1.72 to the end.](docs/figures/replay.svg)
+![A real play at half speed. C is open from 0.28 to 0.40 seconds, A from 0.64 and B from 1.12.](docs/figures/play.gif)
 
-*A is open in the corner until 0.60 seconds. For the next 0.12 seconds nobody is. Then B comes open, and later C. The play is invented, since the tracking data cannot be shared.*
+*C is open in the corner from 0.28 to 0.40 seconds. Nobody is open again until A at 0.64, then B at 1.12. The handler passes to A at 1.80 and A makes the three. I chose this play because a new window opens, which is not the usual result.*
 
-You can [make the call yourself](https://heemelsaha.github.io/second-look/decision.html) on four plays, or [step through them](https://heemelsaha.github.io/second-look/unthrown.html) frame by frame.
+You can [make the call yourself](https://heemelsaha.github.io/second-look/decision.html) on four demo plays, or [step through them](https://heemelsaha.github.io/second-look/unthrown.html) frame by frame.
 
 ## What counts as open
 
@@ -25,7 +27,7 @@ Every 0.04 seconds I check each teammate against all five defenders. A passing w
 
 A window opens or closes only after three checks in a row agree, so one noisy frame does not count.
 
-The second test changes the answer. In the play called Cutoff, the corner shooter has more than eleven feet of space the whole time, but a defender is stepping into the passing lane. Switch the lane rule in the replay and his window lasts 0.40 seconds longer.
+The second test changes the answer. In the demo play called Cutoff, the corner shooter has more than eleven feet of space the whole time, but a defender is stepping into the passing lane. Switch the lane rule in the replay and his window lasts 0.40 seconds longer.
 
 ## What happened to the first window
 
@@ -82,10 +84,10 @@ python scripts/pass_study.py
 python scripts/reliability_study.py
 ```
 
-Add `--data DATA` to rebuild them from the SkillCorner files. The [folder layout](https://github.com/heemelsaha/second-look/blob/main/docs/reproduction.md) is documented.
+Add `--data DATA` to rebuild them from the SkillCorner files. `python scripts/readme_figures.py --data DATA` redraws both figures. The [folder layout](https://github.com/heemelsaha/second-look/blob/main/docs/reproduction.md) is documented.
 
-For your own tracking, `second-look-import` turns a CSV in feet or metres into a clip that every command can read. The [format](docs/validation/RS1.md#use-with-local-clips) and the [Python functions](docs/validation/OR1.md) are short. Pages you make contain your player positions, so keep them private.
+For your own tracking, `second-look-import` turns a CSV in feet or metres into a clip that every command can read. The [format](docs/validation/RS1.md#use-with-local-clips) and the [Python functions](docs/validation/OR1.md) are short.
 
-The full methods are in [windows](docs/validation/PT1.md), [waiting](docs/validation/WT1.md), [other options](docs/validation/LO1.md), [models](docs/validation/BR1.md) and [tracking error](docs/validation/RS1.md). An [earlier study](docs/validation/seven.md) covers help defence.
+The full methods are in [windows](docs/validation/PT1.md), [waiting](docs/validation/WT1.md), [other options](docs/validation/LO1.md), [models](docs/validation/BR1.md) and [tracking error](docs/validation/RS1.md).
 
 Tracking data © SkillCorner, not included here. Code under the [MIT licence](LICENSE.md).
