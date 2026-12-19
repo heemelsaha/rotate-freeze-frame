@@ -141,8 +141,8 @@ After installing the package from the repository root, run the following.
 
 ```sh
 python scripts/window_benchmark.py
-python -m rotate.screens.priority docs/study_b/window-demo.json --method pressure --budget 2
-python -m rotate.screens.advantage docs/study_b/window-demo.json review.html --illustrative
+python -m second_look.screens.priority docs/study_b/window-demo.json --method pressure --budget 2
+python -m second_look.screens.advantage docs/study_b/window-demo.json review.html --illustrative
 ```
 
 The first command verifies file digests, reconciles counts with AW1 and

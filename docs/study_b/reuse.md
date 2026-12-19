@@ -15,7 +15,7 @@ The first pause is unclear under the three-foot rule. The paper uses one foot.
 ## Use the Python interface
 
 ```python
-from rotate.screens.timing import compare_pauses
+from second_look.screens.timing import compare_pauses
 
 start = dict(H=(0, 0), S=(0, 1), a=(10, 0), A=(11, 0), b=(13, 1), B=(14, 1), c=(7, 8), C=(8, 8))
 first = start | {"a": (7, 0)}

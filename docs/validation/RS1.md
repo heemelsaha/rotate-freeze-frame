@@ -71,9 +71,9 @@ From the extracted ROTATE folder in a fresh environment run the following comman
 
 ```sh
 python -m pip install .
-rotate-review docs/study_b/pass-demo.json --forecast expanded
-rotate-review docs/study_b/pass-demo.json --forecast count
-rotate-review docs/study_b/pass-demo.json --radii 1 1 1 1 1 1 1 1 1 1
+second-look-review docs/study_b/pass-demo.json --forecast expanded
+second-look-review docs/study_b/pass-demo.json --forecast count
+second-look-review docs/study_b/pass-demo.json --radii 1 1 1 1 1 1 1 1 1 1
 python scripts/reliability_study.py
 python scripts/reliability_queue.py
 node scripts/check_reliability.cjs
@@ -84,8 +84,8 @@ The four clips and one-foot radii are illustrative. The CLI applies one radius v
 For your own long-format CSV use the header `frame,period,role,player,x,y`, one row per player per 25 Hz frame, from screen start. Coordinates are centred on midcourt. Trim at the eligible clip boundary, ending before any new screen, loss of control, shot or other action stop. For an included pass frame, supply the absolute index. The importer checks continuity, unique identities, period and court bounds, rotates right-going attacks, and converts metres to feet. It cannot infer tracking quality, sample frequency or event eligibility. Review those before importing. Keep the output private.
 
 ```sh
-rotate-import play.csv --period 2 --id example --unit m --attack right --pass-frame 120 > play.json
-rotate-review play.json --forecast expanded
+second-look-import play.csv --period 2 --id example --unit m --attack right --pass-frame 120 > play.json
+second-look-review play.json --forecast expanded
 ```
 
 Run either study script with `--data DATA` to rebuild its evidence from the seven authorized pinned games. Other commands require no provider files. Full-development coefficients live in the installed package and are checked against the saved report. For genuine external evaluation keep the coefficients frozen, exclude games used in development and report every game and missing case using the same target. No new files were acquired for this study.
@@ -106,4 +106,4 @@ The [follow-up plan](../experiment_contracts/RS1-followup.md) addresses the loss
 | 10 | 58 | 37.81 | 36.67 | 67 |
 | 20 | 69 | 48.98 | 54.28 | 132 |
 
-For one game, save the retrospective output from rotate-review as review.json. Use separate credible radii for each clip where needed, concatenate the records into one JSON list and run `python scripts/reliability_queue.py --rank review.json`. The response includes a ranked queue and unsupported records separately. Do not mix forecasts and retrospective results. The library cannot establish that the supplied radii are accurate.
+For one game, save the retrospective output from second-look-review as review.json. Use separate credible radii for each clip where needed, concatenate the records into one JSON list and run `python scripts/reliability_queue.py --rank review.json`. The response includes a ranked queue and unsupported records separately. Do not mix forecasts and retrospective results. The library cannot establish that the supplied radii are accurate.

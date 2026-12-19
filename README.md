@@ -2,7 +2,7 @@
 
 **When the first passing window closes, is anyone else still open?**
 
-[Track every option](https://heemelsaha.github.io/second-look/#passing-windows). At 0.60 seconds, 25 of 478 plays with a confirmed option had already lost all options and recovered. Opening history failed to improve points prediction. [Reproduce the analysis and try rotate.analyze()](docs/validation/OR1.md).
+[Track every option](https://heemelsaha.github.io/second-look/#passing-windows). At 0.60 seconds, 25 of 478 plays with a confirmed option had already lost all options and recovered. Opening history failed to improve points prediction. [Reproduce the analysis and try second_look.analyze()](docs/validation/OR1.md).
 
 [Forecast the next interruption](https://heemelsaha.github.io/second-look/#interruptions) and [check tracking stability](docs/validation/OR2.md). History improved short-term interruption forecasts in all seven development games. Points prediction tied the training mean.
 
@@ -46,17 +46,17 @@ Use expiry to choose where to rewind. Check the passing angle, the next receiver
 
 ## Run locally
 
-Run from the source folder in a fresh Python environment. Package name: `rotate`.
+Run from the source folder in a fresh Python environment.
 
 ```sh
 python -m pip install .
 python scripts/reliability_study.py
-rotate-review docs/study_b/pass-demo.json --forecast expanded
-python -m rotate.screens.outlet docs/study_b/pass-demo.json
-python -m rotate.screens.decision docs/study_b/pass-demo.json pause.html --illustrative --pause 12
+second-look-review docs/study_b/pass-demo.json --forecast expanded
+python -m second_look.screens.outlet docs/study_b/pass-demo.json
+python -m second_look.screens.decision docs/study_b/pass-demo.json pause.html --illustrative --pause 12
 python scripts/wait_study.py
 python scripts/race_study.py --clips docs/study_b/pass-demo.json
-python -m rotate.screens.unthrown docs/study_b/pass-demo.json review.html --illustrative
+python -m second_look.screens.unthrown docs/study_b/pass-demo.json review.html --illustrative
 python scripts/pass_study.py
 ```
 

@@ -53,8 +53,8 @@ jobs:
           node scripts/check_chains.cjs
           node scripts/check_advantage.cjs
           python scripts/example_timing.py
-          rotate-film docs/study_b/film-demo.json "$RUNNER_TEMP/film"
-          rotate-batch docs/study_b/help-demo.json
-          python -m rotate.screens.exposure docs/study_b/help-demo.json "$RUNNER_TEMP/help.html" --illustrative
+          second-look-film docs/study_b/film-demo.json "$RUNNER_TEMP/film"
+          second-look-batch docs/study_b/help-demo.json
+          python -m second_look.screens.exposure docs/study_b/help-demo.json "$RUNNER_TEMP/help.html" --illustrative
           node scripts/check_film.cjs
           node scripts/check_exposure.cjs

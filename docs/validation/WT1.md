@@ -97,11 +97,11 @@ Run the following commands in a clean source folder. DATA is the authorized seve
 ```sh
 python -m pip install .
 python scripts/wait_study.py
-python -m rotate.screens.decision docs/study_b/pass-demo.json pause.html --illustrative --pause 12
+python -m second_look.screens.decision docs/study_b/pass-demo.json pause.html --illustrative --pause 12
 python scripts/wait_study.py --data DATA --private PRIVATE
 ```
 
-The default study command checks the saved report and pinned files. The data command verifies inputs and recomputes all fields. Remove the private flag to skip packet generation. To select your own fastest-pressure pauses, run `python -m rotate.screens.decision clips.json queue.html --budget 10`. Use the example schema with ten roles, 25 Hz consecutive left-half coordinates in feet, at least 26 pre-pass samples per clip, and optional target S, A, B or C for a known terminating completion. Use `--method close` for nearest-gap closing speed. The teaching mode reveals the same observed continuation regardless of choice. Its 50-draw display tests three-sample eligibility at the pause with 0.5 ft standard deviation per axis, separate from the study's player-specific errors.
+The default study command checks the saved report and pinned files. The data command verifies inputs and recomputes all fields. Remove the private flag to skip packet generation. To select your own fastest-pressure pauses, run `python -m second_look.screens.decision clips.json queue.html --budget 10`. Use the example schema with ten roles, 25 Hz consecutive left-half coordinates in feet, at least 26 pre-pass samples per clip, and optional target S, A, B or C for a known terminating completion. Use `--method close` for nearest-gap closing speed. The teaching mode reveals the same observed continuation regardless of choice. Its 50-draw display tests three-sample eligibility at the pause with 0.5 ft standard deviation per axis, separate from the study's player-specific errors.
 
 ### Independent review protocol
 
