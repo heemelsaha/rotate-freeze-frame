@@ -169,7 +169,7 @@ weighting repeated game combinations by multiplicity and pooling points and
 chances within each arm. This secondary analysis is exploratory. The groups
 differ in play length, possible tactics and personnel. Neither estimate
 measures the benefit of deliberately creating a chain. All games were
-previously examined. Independent human and external validation remain open.
+previously examined. Validation on new games remains open.
 
 ## Use your own clips
 

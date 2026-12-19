@@ -88,4 +88,4 @@ For your own tracking, `second-look-import` turns a CSV in feet or metres into a
 
 The full methods are in [windows](docs/validation/PT1.md), [waiting](docs/validation/WT1.md), [other options](docs/validation/LO1.md), [models](docs/validation/BR1.md) and [tracking error](docs/validation/RS1.md). An [earlier study](docs/validation/seven.md) covers help defence.
 
-Tracking data © SkillCorner, not included here. Code under the [MIT licence](LICENSE.md). AI assisted with implementation, testing and drafting.
+Tracking data © SkillCorner, not included here. Code under the [MIT licence](LICENSE.md).
