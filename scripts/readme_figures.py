@@ -151,9 +151,10 @@ def replay():
         x = left + wide * second * 25 / (n - 1)
         out.append(text(f"{x:.1f}", 378, f"{second}.0", 12, SOFT, "m", "middle"))
     marks = [f"{wide * t / (n - 1):.1f} 0" for t in range(n)]
+    slide = moving("transform", marks, "animateTransform", 'type="translate" ')
     out.append(
         f'<g transform="translate({marks[still]})">'
-        f"{moving('transform', marks, 'animateTransform', extra='type="translate" ')}"
+        f"{slide}"
         f'<path d="M{left} 144V358" stroke="{INK}" stroke-width="2.5"/></g>'
     )
     key = (
