@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite this software when using the reviewers or measures."
-title: "ROTATE — Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen"
+title: "Second Look: Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen"
 type: software
 authors:
   - family-names: Saha
     given-names: Heemel
-version: 0.12.0rc1
+version: 0.12.0rc2
 license: MIT
-repository-code: "https://github.com/heemelsaha/rotate-freeze-frame"
-url: "https://heemelsaha.github.io/rotate-freeze-frame/"
+repository-code: "https://github.com/heemelsaha/second-look"
+url: "https://heemelsaha.github.io/second-look/"

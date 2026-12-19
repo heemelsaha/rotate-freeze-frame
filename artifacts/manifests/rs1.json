@@ -1,6 +1,6 @@
 {
   "sha256": {
-    "artifacts/manifests/lo1.json": "8ff680c7fbdaf56d67d6e0463d5b89c881bc8660e46ccb50cd68b96819b1f632",
+    "artifacts/manifests/lo1.json": "fd819e06cac4f9efff64109795e5aa32e4f01450619788254afc357b4304b700",
     "artifacts/validation/rs1.json": "adbee845a7f7cd49d56f361bdaae79be3c8b056fba27e8a8898756c91ca0c16c",
     "docs/experiment_contracts/RS1.md": "39d4d28d1227ab02bbf18f9d40b07d776bff45668057a14d2b2ad14e45a1b048",
     "scripts/reliability_study.py": "e1b7a358f9daef37d00fbffe03fbd89b9e901f87d4572db222d28654a9176fbd",

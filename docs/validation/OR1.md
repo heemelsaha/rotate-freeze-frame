@@ -1,4 +1,4 @@
-# ROTATE · Open again or open all along?
+# Second Look · Open again or open all along?
 
 At 0.60 seconds after the first opening, **25 of 478 plays with a confirmed option had already lost every option and recovered**. Pause at the end and those plays look connected. For film review, rewind to the first blank sample and watch which teammate reopens the play. A blank means no direct pass met the rule. It says nothing definitive about a player's intent or best decision.
 

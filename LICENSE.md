@@ -20,4 +20,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers ROTATE code and original documentation. It does not grant rights to the SkillCorner datasets or third-party materials. See THIRD_PARTY_NOTICES.md.
+This license covers Second Look code and original documentation. It does not grant rights to the SkillCorner datasets or third-party materials. See THIRD_PARTY_NOTICES.md.

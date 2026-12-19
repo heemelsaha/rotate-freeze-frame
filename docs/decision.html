@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pass or hold · ROTATE</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pass or hold · Second Look</title>
 <style>
 @font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
@@ -12,7 +12,7 @@ a{color:var(--accent-text);text-underline-offset:3px}
 .band{display:flow-root;background:var(--ink);color:var(--band)}
 .top{border-bottom:1px solid var(--band-rule)}
 .top .wrap{display:flex;align-items:stretch;gap:28px;min-height:56px}
-.mark{align-self:center;color:var(--band);font-size:20px;font-weight:700;line-height:1;letter-spacing:.03em;text-decoration:none;transform:skewX(-9deg);border-bottom:3px solid var(--accent);padding-bottom:4px}
+.mark{align-self:center;color:var(--band);font-size:20px;font-weight:700;line-height:1;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transform:skewX(-9deg);border-bottom:3px solid var(--accent);padding-bottom:4px}
 .menu{display:flex;gap:4px}
 .menu a{display:flex;align-items:center;padding:0 12px;color:var(--band-soft);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
 .menu a:hover{color:var(--band)}.menu a[aria-current]{color:var(--band);box-shadow:inset 0 -2px 0 var(--accent)}
@@ -84,7 +84,7 @@ tr.on>*{background:rgba(255,107,44,.12)}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles div:last-child{grid-column:1/-1}.cards,.play{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.wrap{padding-left:16px;padding-right:16px}.top .wrap{gap:10px}.mark{font-size:16px}.menu{gap:0}.menu a{padding:0 8px;font-size:13px}h1{font-size:25px}.tiles dd{font-size:21px}.tiles div{padding:13px 14px}.card{padding:16px}th,td{padding:8px 5px}td{font-size:12px}thead th{letter-spacing:0}}
 </style></head><body>
-<div class="band"><div class="top"><div class="wrap"><a class="mark" href="index.html">ROTATE</a><nav class="menu" id="menu" aria-label="Pages"><a href="index.html">Overview</a><a href="decision.html" aria-current=page>Pass or hold</a><a href="unthrown.html">Replay</a></nav></div></div>
+<div class="band"><div class="top"><div class="wrap"><a class="mark" href="index.html">Second Look</a><nav class="menu" id="menu" aria-label="Pages"><a href="index.html">Overview</a><a href="decision.html" aria-current=page>Pass or hold</a><a href="unthrown.html">Replay</a></nav></div></div>
 <div class="wrap head"><div><h1>Pass or hold</h1><span class="context" id="mode"></span></div><label>Play <select id="pick" aria-label="Choose pause"></select></label></div></div>
 <main class="wrap"><div class="play"><section class="card"><p class="key"><span><i class="a"></i>Attackers</span><span><i class="d"></i>Defenders</span><span><i class="o"></i>Open</span></p>
 <svg class="court" viewBox="-27 -2 54 50" role="img" aria-label="Ten-player half court"><g fill="none" stroke="#b5ad9e" stroke-width=".17"><path d="M-24.7 0H24.7V46H-24.7Z M-8 46V27H8V46 M-22 46V32 A23.2 23.2 0 0 1 22 32V46 M-3 42H3"/><circle cy="27" r="6"/><circle cy="40.7" r=".8" stroke="#c9460f"/></g><g id="players"></g></svg>

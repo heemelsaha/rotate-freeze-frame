@@ -1,24 +1,24 @@
-# ROTATE · Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen
+# Second Look · Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen
 
 **When the first passing window closes, is anyone else still open?**
 
-[Track every option](https://heemelsaha.github.io/rotate-freeze-frame/#passing-windows). At 0.60 seconds, 25 of 478 plays with a confirmed option had already lost all options and recovered. Opening history failed to improve points prediction. [Reproduce the analysis and try rotate.analyze()](docs/validation/OR1.md).
+[Track every option](https://heemelsaha.github.io/second-look/#passing-windows). At 0.60 seconds, 25 of 478 plays with a confirmed option had already lost all options and recovered. Opening history failed to improve points prediction. [Reproduce the analysis and try rotate.analyze()](docs/validation/OR1.md).
 
-[Forecast the next interruption](https://heemelsaha.github.io/rotate-freeze-frame/#interruptions) and [check tracking stability](docs/validation/OR2.md). History improved short-term interruption forecasts in all seven development games. Points prediction tied the training mean.
+[Forecast the next interruption](https://heemelsaha.github.io/second-look/#interruptions) and [check tracking stability](docs/validation/OR2.md). History improved short-term interruption forecasts in all seven development games. Points prediction tied the training mean.
 
 Watch the corner. A shooter has eleven feet of space, but a defender is moving across the passing lane. Would you throw it now or wait for the defence to shift again?
 
-In the [offline exercise](https://heemelsaha.github.io/rotate-freeze-frame/decision.html), make your choice before revealing the next frames. Try Cutoff in the [replay](https://heemelsaha.github.io/rotate-freeze-frame/unthrown.html). Switch the lane rule at the same instant, then rewind. Orange circles attack and blue squares defend. All four examples use invented positions. The [study](https://heemelsaha.github.io/rotate-freeze-frame/) reports aggregate results from seven previously studied SkillCorner Liga ACB games.
+In the [offline exercise](https://heemelsaha.github.io/second-look/decision.html), make your choice before revealing the next frames. Try Cutoff in the [replay](https://heemelsaha.github.io/second-look/unthrown.html). Switch the lane rule at the same instant, then rewind. Orange circles attack and blue squares defend. All four examples use invented positions. The [study](https://heemelsaha.github.io/second-look/) reports aggregate results from seven previously studied SkillCorner Liga ACB games.
 
 ## The last outlet
 
-In [101 of 152 closures](https://heemelsaha.github.io/rotate-freeze-frame/#passing-windows) within 0.60 seconds, no teammate had a confirmed window at the instant of expiry. In 51, someone else was available. On 23 of 92 fully followed plays with no immediate option, a window was back by the deadline. A later pause can hide that interruption.
+In [101 of 152 closures](https://heemelsaha.github.io/second-look/#passing-windows) within 0.60 seconds, no teammate had a confirmed window at the instant of expiry. In 51, someone else was available. On 23 of 92 fully followed plays with no immediate option, a window was back by the deadline. A later pause can hide that interruption.
 
 Those 92 plays averaged 0.72 points against 0.98 on the 44 with an immediate alternative. The adjusted gap of 0.19 is exploratory. [Methods](docs/validation/LO1.md).
 
 ## Can we trust the flag?
 
-The [forecast](https://heemelsaha.github.io/rotate-freeze-frame/#forecast) checks how close another teammate is to qualifying and how rapidly the first option changes. At ten picks per game it found 40 losses in 70 clips against 33 for the earlier model. Log loss improved in all seven development folds. Scoring forecasts still lost to the training average.
+The [forecast](https://heemelsaha.github.io/second-look/#forecast) checks how close another teammate is to qualifying and how rapidly the first option changes. At ten picks per game it found 40 losses in 70 clips against 33 for the earlier model. Log loss improved in all seven development folds. Scoring forecasts still lost to the training average.
 
 Only 56% of early loss flags repeated under simulated offsets. A separate retrospective score estimates how often the flag survives perturbations. Use it to review sensitive plays. It cannot establish player intent. [Tests and reuse](docs/validation/RS1.md).
 
@@ -44,9 +44,9 @@ Of 1,036 ball screens, 692 first screens qualified. We followed four potential r
 
 Use expiry to choose where to rewind. Check the passing angle, the next receiver and what the defence did. Avoid grading a decision from the flag.
 
-## Try it locally
+## Run locally
 
-From the source directory in a fresh Python environment run these commands.
+Run from the source folder in a fresh Python environment. Package name: `rotate`.
 
 ```sh
 python -m pip install .

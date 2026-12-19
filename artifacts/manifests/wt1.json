@@ -16,10 +16,10 @@
     "scripts/wait_study.py": "eccf34ffe9a9426cb91813a3d5738f31fe1e6c798e5f7a1f83ffa8657ad5cf44",
     "scripts/review_wait.py": "f88c607578602088de0f5b03ee032c18597cef9c4de7d7258ef85113351703d6",
     "src/rotate/screens/decision.py": "ee83928edb1fea30b8eceb9a7d4939ac6f9b02befc87f9b360d86c8f616731ea",
-    "src/rotate/screens/decision.html": "fc8eb886717d842c771990e339c3486d99c4aa1bf5a933f3e0c11dac04412fab",
+    "src/rotate/screens/decision.html": "13ef49377ef38a9ebc30a04c561782159da3854e3cc9dfc4343ce7e82a048862",
     "artifacts/manifests/pt1.json": "2d7cc55c6a2c27289bdc0322bc248cfe3501f53698d7cd0a8776211e4cce70c0",
     "artifacts/validation/wt1.json": "3a8256d635bcc45c03f68bc2198578522c6d047b038a86bb0e0749e8ff9f9db0",
-    "docs/decision.html": "10413c101a618069d8c02c14e222002a79b9cfc9746507f9c4c0299e0b2a956a",
+    "docs/decision.html": "01ffe85649c47a2906939f367b8293fb1458bc1ea97dd10bb82be82856192374",
     "docs/study_b/pass-demo.json": "a3f746e78f4ea5bc31ecf93933270b1984adf3b4a124a1bfcc90d96cc2f938c7"
   },
   "numpy": "2.5.4"
