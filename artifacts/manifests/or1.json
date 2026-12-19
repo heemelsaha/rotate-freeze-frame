@@ -4,6 +4,6 @@
     "scripts/resilience_study.py": "bbd66053192dd545641eac5dd996c9e7196695a229bdc1c283ee8f357f19883b",
     "src/rotate/screens/resilience.py": "1dde3700d964c670f67cb39ce9de439683cf3fa5f26433d7aff9b6e0358f446c",
     "docs/experiment_contracts/OR1.md": "311db65e2d86e0027f46229baffd7143d8c88bbd4e7f6211767ea30b98cbb5a3",
-    "artifacts/manifests/rs1.json": "91266f1f538443ff3e98d8bc305264c16c741a562d3b80a5c333f09373bb4ae1"
+    "artifacts/manifests/rs1.json": "3ae9989f5688e679ab7f86044d34bff8f1733330f763c93ef20e3063ae86dee3"
   }
 }

@@ -7,7 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCREENS = ROOT / "src/rotate/screens"
-REPO = "https://github.com/heemelsaha/rotate-freeze-frame"
+REPO = "https://github.com/heemelsaha/second-look"
+NAME = "Second Look"
 TITLE = "Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen"
 PAGES = {"index.html": "Overview", "decision.html": "Pass or hold", "unthrown.html": "Replay"}
 RETIRED = ("film", "guide", "help", "spacing", "timing")
@@ -23,7 +24,7 @@ def menu(current):
         for page, label in PAGES.items()
     )
     return (
-        '<div class="top"><div class="wrap"><a class="mark" href="index.html">ROTATE</a>'
+        f'<div class="top"><div class="wrap"><a class="mark" href="index.html">{NAME}</a>'
         f'<nav class="menu" id="menu" aria-label="Pages">{links}</nav></div></div>'
     )
 
@@ -343,7 +344,7 @@ def overview():
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{TITLE} · ROTATE</title>
+<title>{TITLE} · {NAME}</title>
 <meta name="description"
  content="Passing options after a ball screen in {f["games"]} Liga ACB games.">
 <style>
@@ -397,7 +398,7 @@ def export(target):
         (target / "fonts" / font.name).write_bytes(font.read_bytes())
     for old in RETIRED:
         (target / f"{old}.html").write_text(
-            '<!doctype html><html lang="en"><meta charset="utf-8"><title>ROTATE</title>'
+            f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{NAME}</title>'
             '<meta http-equiv="refresh" content="0;url=index.html">'
             '<a href="index.html">Overview</a></html>\n'
         )

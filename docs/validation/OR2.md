@@ -1,4 +1,4 @@
-# ROTATE · Will the next pass still be there?
+# Second Look · Will the next pass still be there?
 
 Use recent history to estimate the chance of **observing a gap in direct passing options**. Use current geometry when you have ten clips per game to review. Keep the training mean as the scoring benchmark. The seven Liga ACB development games support different conclusions for these three tasks.
 

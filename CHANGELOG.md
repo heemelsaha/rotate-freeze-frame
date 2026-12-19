@@ -1,3 +1,7 @@
+## 0.12.0rc2
+
+Renamed the project Second Look and added the competing-risks result to the Overview.
+
 ## 0.12.0rc1
 
 Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen.

@@ -4,7 +4,7 @@
     "src/rotate/screens/stability.py": "3ba1469f29d4500ee97ffd857090e578af83d180ad9c9625fd75547ce1f159df",
     "docs/experiment_contracts/OR2.md": "8adfff71485cb8c95e6399343281e30032b360200a407304bd113be5a5ad2ff2",
     "artifacts/validation/or2.json": "a736c19d5f4fb5a247f4767e0d4250c553f203a77d86df7151e35d23a0f330e6",
-    "artifacts/manifests/or1.json": "b0e0664926b35be32372f2fff23d4cd88b52050a7201b3be07bb2be159ca19d9"
+    "artifacts/manifests/or1.json": "7f34d43245fc92980793cbdf158816b67b9eb436e6f245ae36338f30e6697668"
   },
   "application": {
     "src/rotate/screens/interruption.json": "b2097dad1ee6bfb38b335b96ce40b0f873082a1ff5b4eae3989f53ad11feff91",

@@ -15,7 +15,7 @@
     "scripts/race_model.py": "a8b59ffcb52d6bcf126b132f15d0c4d471f3a782d9d110d3696b48148c5b5251",
     "scripts/race_study.py": "aa68a9e5eecdf3146495994dcb0e77e2202b04d600928933ece84fc0e87414f6",
     "docs/experiment_contracts/BR1.md": "fc43350a982bb2ee543d4f2fb4b3f914d0770c94fdd3e630e048f265c4e8099d",
-    "artifacts/manifests/wt1.json": "457e6afdba471efabb379afb93aac1faa83191e6d751139c4c9ec0845570a8cc",
+    "artifacts/manifests/wt1.json": "396d422e453c0643f9cb8338cda043fe40c652af10194be70dfb6a2d586c3942",
     "artifacts/validation/br1.json": "b000340c780f833084452920bdeac010f1ae61e6e1b51fb2a0914d3903247550"
   },
   "numpy": "2.5.4"
