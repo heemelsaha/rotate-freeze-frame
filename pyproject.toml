@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "rotate-freeze-frame"
 version = "0.12.0rc1"
-description = "The Pass That Never Happened. Review unused passing options."
+description = "Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen."
 requires-python = ">=3.11,<3.15"
 license = "MIT"
 readme = "README.md"

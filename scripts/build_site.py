@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCREENS = ROOT / "src/rotate/screens"
 REPO = "https://github.com/heemelsaha/rotate-freeze-frame"
+TITLE = "Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen"
 PAGES = {"index.html": "Overview", "decision.html": "Pass or hold", "unthrown.html": "Replay"}
 RETIRED = ("film", "guide", "help", "spacing", "timing")
 
@@ -309,13 +310,14 @@ def overview():
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Pass That Never Happened · ROTATE</title>
+<title>{TITLE} · ROTATE</title>
 <meta name="description"
  content="Passing options after a ball screen in {f["games"]} Liga ACB games.">
 <style>
-{css}</style></head><body>
+{css}h1{{max-width:24em;line-height:1.2;text-wrap:balance}}.context{{flex-basis:100%}}
+</style></head><body>
 <div class="band">{menu("index.html")}
-<div class="wrap"><div class="head"><div><h1>The Pass That Never Happened</h1>
+<div class="wrap"><div class="head"><div><h1>{TITLE}</h1>
 <span class="context">{f["games"]} games · Liga ACB 2025–26</span></div></div>
 <dl class="tiles">{tiles}</dl></div></div>
 <main class="wrap">
