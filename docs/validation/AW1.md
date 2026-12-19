@@ -129,9 +129,9 @@ attempts. These data cannot establish a gain from choosing a different pass.
 ## Reproduction
 
 Use Python 3.12 and install the package as described in the README.
-Run `python scripts/advantage_study.py` for the source hashes, count checks,
+Run `uv run python scripts/advantage_study.py` for the source hashes, count checks,
 game comparisons and sensitivity results. For full reproduction run
-`python scripts/advantage_study.py --data "$DATA"` with the parent of the seven
+`uv run python scripts/advantage_study.py --data "$DATA"` with the parent of the seven
 authorized local game directories. Each folder needs its original dynamic events,
 tracking gzip and player alias CSV. SHA-256 pins are in
 [aw1-inputs.json](../../artifacts/manifests/aw1-inputs.json). No downloads or

@@ -5,8 +5,8 @@ interactive story. No data download, graphics engine or trained policy is requir
 
 ```sh
 export PYTHONPATH="$PWD/src"
-python scripts/example_timing.py
-python scripts/example_timing.py --margin 3
+uv run python scripts/example_timing.py
+uv run python scripts/example_timing.py --margin 3
 ```
 
 At one second help leads by 2.3 feet. At two seconds relocation leads by 5.1 feet.
@@ -40,10 +40,10 @@ The function measures one screen. It cannot estimate the association with shooti
 
 ## Earlier single-pair example
 
-From the repository root, run the example after installing the package. It uses invented positions and requires no tracking download.
+From the repository root, run the example after `uv sync`. It uses invented positions and requires no tracking download.
 
 ```sh
-python scripts/example_offball.py
+uv run python scripts/example_offball.py
 ```
 
 The [example](../../scripts/example_offball.py) prints `6.6 7.2` feet. The defender closed 6.6 feet on the screener’s final spot. The attacker gained 7.2 feet relative to the defender’s original spot.

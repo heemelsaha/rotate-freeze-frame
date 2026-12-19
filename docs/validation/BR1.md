@@ -83,9 +83,9 @@ Across the held-out plays, expected versus observed counts for active, expired, 
 From the source directory after installing the toolkit, use the following commands.
 
 ```sh
-python scripts/race_study.py
-python scripts/race_study.py --clips docs/study_b/pass-demo.json
-python scripts/race_study.py --data DATA
+uv run python scripts/race_study.py
+uv run python scripts/race_study.py --clips docs/study_b/pass-demo.json
+uv run python scripts/race_study.py --data DATA
 ```
 
 The first command verifies saved evidence and shows the comparison. The second locates the first confirmation in each consecutive pre-pass clip and returns the four-class ridge forecast plus six Bayesian group estimates. The stored ridge coefficients are fitted on all seven games for reuse. The example positions are invented. No action is recommended. An unsupported clip returns no confirmed opening or an input error. DATA is the authorized local corpus described in PT1. The last command reproduces the report from those games.

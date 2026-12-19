@@ -70,12 +70,12 @@ This supplies possible explanations to inspect, not a decomposition of the score
 From the extracted ROTATE folder in a fresh environment run the following commands.
 
 ```sh
-python -m pip install .
-second-look-review docs/study_b/pass-demo.json --forecast expanded
-second-look-review docs/study_b/pass-demo.json --forecast count
-second-look-review docs/study_b/pass-demo.json --radii 1 1 1 1 1 1 1 1 1 1
-python scripts/reliability_study.py
-python scripts/reliability_queue.py
+uv sync
+uv run second-look-review docs/study_b/pass-demo.json --forecast expanded
+uv run second-look-review docs/study_b/pass-demo.json --forecast count
+uv run second-look-review docs/study_b/pass-demo.json --radii 1 1 1 1 1 1 1 1 1 1
+uv run python scripts/reliability_study.py
+uv run python scripts/reliability_queue.py
 node scripts/check_reliability.cjs
 ```
 
@@ -84,8 +84,8 @@ The four clips and one-foot radii are illustrative. The CLI applies one radius v
 For your own long-format CSV use the header `frame,period,role,player,x,y`, one row per player per 25 Hz frame, from screen start. Coordinates are centred on midcourt. Trim at the eligible clip boundary, ending before any new screen, loss of control, shot or other action stop. For an included pass frame, supply the absolute index. The importer checks continuity, unique identities, period and court bounds, rotates right-going attacks, and converts metres to feet. It cannot infer tracking quality, sample frequency or event eligibility. Review those before importing. Keep the output private.
 
 ```sh
-second-look-import play.csv --period 2 --id example --unit m --attack right --pass-frame 120 > play.json
-second-look-review play.json --forecast expanded
+uv run second-look-import play.csv --period 2 --id example --unit m --attack right --pass-frame 120 > play.json
+uv run second-look-review play.json --forecast expanded
 ```
 
 Run either study script with `--data DATA` to rebuild its evidence from the seven authorized pinned games. Other commands require no provider files. Full-development coefficients live in the installed package and are checked against the saved report. For genuine external evaluation keep the coefficients frozen, exclude games used in development and report every game and missing case using the same target. No new files were acquired for this study.
@@ -94,7 +94,7 @@ Run either study script with `--data DATA` to rebuild its evidence from the seve
 
 Only use newly authorized, independent, non-final data. Confirm provenance and lock inclusion decisions before running. A separate operator should prepare seven game files and a manifest mapping canonical numeric game IDs to SHA-256 file digests. Each file GAME.json contains a list of objects with a string game field and a clip field using the same schema as pass-demo.json. Preserve all eligible first screens in source order, including incomplete sequences. Enforce the LO1 stop rules before import. Unsupported or missing games must remain documented.
 
-Run `python scripts/replicate_rs1.py FOLDER MANIFEST` from the extracted toolkit. It checks the known-game exclusion list before reading clips and rejects digest mismatches, duplicated plays and invalid geometry. Numeric IDs alone cannot establish novelty or consent. Each model sees only the prefix through first confirmation. It does not refit. The runner records flow and stops short of a comparison if any game has fewer than ten confirmations. The declared comparison requires lower average log loss and Brier score, at least five log wins and no lower ten-clip yield. A generated seven-file fixture checks this software path. No external basketball results were obtained.
+Run `uv run python scripts/replicate_rs1.py FOLDER MANIFEST` from the extracted toolkit. It checks the known-game exclusion list before reading clips and rejects digest mismatches, duplicated plays and invalid geometry. Numeric IDs alone cannot establish novelty or consent. Each model sees only the prefix through first confirmation. It does not refit. The runner records flow and stops short of a comparison if any game has fewer than ten confirmations. The declared comparison requires lower average log loss and Brier score, at least five log wins and no lower ten-clip yield. A generated seven-file fixture checks this software path. No external basketball results were obtained.
 
 ## Follow-up · preserve measured positives
 
@@ -106,4 +106,4 @@ The [follow-up plan](../experiment_contracts/RS1-followup.md) addresses the loss
 | 10 | 58 | 37.81 | 36.67 | 67 |
 | 20 | 69 | 48.98 | 54.28 | 132 |
 
-For one game, save the retrospective output from second-look-review as review.json. Use separate credible radii for each clip where needed, concatenate the records into one JSON list and run `python scripts/reliability_queue.py --rank review.json`. The response includes a ranked queue and unsupported records separately. Do not mix forecasts and retrospective results. The library cannot establish that the supplied radii are accurate.
+For one game, save the retrospective output from second-look-review as review.json. Use separate credible radii for each clip where needed, concatenate the records into one JSON list and run `uv run python scripts/reliability_queue.py --rank review.json`. The response includes a ranked queue and unsupported records separately. Do not mix forecasts and retrospective results. The library cannot establish that the supplied radii are accurate.

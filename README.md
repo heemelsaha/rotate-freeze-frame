@@ -59,17 +59,15 @@ A closed window does not mean the handler was wrong. The model knows where playe
 
 ## Run it
 
-You need Python 3.11 to 3.14. On Windows, activate with `.venv\Scripts\activate`.
+The project uses [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python and every package.
 
 ```sh
 git clone https://github.com/heemelsaha/second-look.git
 cd second-look
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-second-look-pass docs/study_b/pass-demo.json review.html --illustrative
-second-look-decide docs/study_b/pass-demo.json pause.html --illustrative --pause 12
-second-look-review docs/study_b/pass-demo.json --forecast expanded
+uv sync
+uv run second-look-pass docs/study_b/pass-demo.json review.html --illustrative
+uv run second-look-decide docs/study_b/pass-demo.json pause.html --illustrative --pause 12
+uv run second-look-review docs/study_b/pass-demo.json --forecast expanded
 ```
 
 Open `review.html` for the replay and `pause.html` for the pass-or-hold exercise.
@@ -77,14 +75,14 @@ Open `review.html` for the replay and `pause.html` for the pass-or-hold exercise
 These check the published results without the tracking data:
 
 ```sh
-python scripts/wait_study.py
-python scripts/outlet_study.py
-python scripts/race_study.py
-python scripts/pass_study.py
-python scripts/reliability_study.py
+uv run python scripts/wait_study.py
+uv run python scripts/outlet_study.py
+uv run python scripts/race_study.py
+uv run python scripts/pass_study.py
+uv run python scripts/reliability_study.py
 ```
 
-Add `--data DATA` to rebuild them from the SkillCorner files. `python scripts/readme_figures.py --data DATA` redraws both figures. The [folder layout](https://github.com/heemelsaha/second-look/blob/main/docs/reproduction.md) is documented.
+Add `--data DATA` to rebuild them from the SkillCorner files. `uv run python scripts/readme_figures.py --data DATA` redraws both figures. The [folder layout](https://github.com/heemelsaha/second-look/blob/main/docs/reproduction.md) is documented.
 
 For your own tracking, `second-look-import` turns a CSV in feet or metres into a clip that every command can read. The [format](docs/validation/RS1.md#use-with-local-clips) and the [Python functions](docs/validation/OR1.md) are short.
 
