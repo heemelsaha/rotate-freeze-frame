@@ -1,0 +1,3448 @@
+{
+  "games": {
+    "114086": {
+      "horizons": {
+        "5": {
+          "total": 94,
+          "initial": 88,
+          "complete": 84,
+          "unknown_pass": 4,
+          "chains": 19,
+          "duration_frames": [
+            1439,
+            1852
+          ],
+          "states": {
+            "persist": 80,
+            "none": 6,
+            "empty": 3,
+            "unknown": 4,
+            "existing": 1
+          },
+          "bounds": [
+            80,
+            84
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "10": {
+          "total": 94,
+          "initial": 88,
+          "complete": 74,
+          "unknown_pass": 11,
+          "chains": 19,
+          "duration_frames": [
+            1439,
+            1852
+          ],
+          "states": {
+            "persist": 63,
+            "none": 6,
+            "unknown": 14,
+            "empty": 7,
+            "other": 2,
+            "existing": 2
+          },
+          "bounds": [
+            63,
+            77
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "15": {
+          "total": 94,
+          "initial": 88,
+          "complete": 67,
+          "unknown_pass": 18,
+          "chains": 19,
+          "duration_frames": [
+            1439,
+            1852
+          ],
+          "states": {
+            "persist": 47,
+            "none": 6,
+            "unknown": 21,
+            "existing": 6,
+            "other": 2,
+            "empty": 8,
+            "multiple": 3,
+            "better": 1
+          },
+          "bounds": [
+            47,
+            68
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "20": {
+          "total": 94,
+          "initial": 88,
+          "complete": 58,
+          "unknown_pass": 23,
+          "chains": 19,
+          "duration_frames": [
+            1439,
+            1852
+          ],
+          "states": {
+            "persist": 36,
+            "none": 6,
+            "unknown": 27,
+            "existing": 5,
+            "empty": 10,
+            "other": 2,
+            "reopen": 3,
+            "multiple": 2,
+            "early_loss": 3
+          },
+          "bounds": [
+            36,
+            63
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "25": {
+          "total": 94,
+          "initial": 88,
+          "complete": 55,
+          "unknown_pass": 24,
+          "chains": 19,
+          "duration_frames": [
+            1439,
+            1852
+          ],
+          "states": {
+            "persist": 33,
+            "none": 6,
+            "unknown": 28,
+            "reopen": 6,
+            "empty": 10,
+            "early_loss": 5,
+            "existing": 1,
+            "other": 3,
+            "multiple": 2
+          },
+          "bounds": [
+            33,
+            61
+          ],
+          "gain_counts": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "coverage": {
+        "ice": {
+          "total": 2,
+          "initial": 2,
+          "complete": 2,
+          "unknown_pass": 0,
+          "chains": 0,
+          "duration_frames": [
+            50,
+            50
+          ],
+          "states": {
+            "persist": 2
+          },
+          "bounds": [
+            2,
+            2
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "show": {
+          "total": 40,
+          "initial": 37,
+          "complete": 28,
+          "unknown_pass": 8,
+          "chains": 8,
+          "duration_frames": [
+            614,
+            788
+          ],
+          "states": {
+            "persist": 19,
+            "existing": 3,
+            "unknown": 9,
+            "empty": 3,
+            "multiple": 2,
+            "none": 3,
+            "other": 1
+          },
+          "bounds": [
+            19,
+            28
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "soft": {
+          "total": 42,
+          "initial": 40,
+          "complete": 28,
+          "unknown_pass": 10,
+          "chains": 9,
+          "duration_frames": [
+            644,
+            883
+          ],
+          "states": {
+            "none": 2,
+            "unknown": 12,
+            "persist": 23,
+            "other": 1,
+            "empty": 1,
+            "existing": 2,
+            "multiple": 1
+          },
+          "bounds": [
+            23,
+            35
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "switch": {
+          "total": 10,
+          "initial": 9,
+          "complete": 9,
+          "unknown_pass": 0,
+          "chains": 2,
+          "duration_frames": [
+            131,
+            131
+          ],
+          "states": {
+            "persist": 3,
+            "existing": 1,
+            "empty": 4,
+            "none": 1,
+            "better": 1
+          },
+          "bounds": [
+            3,
+            3
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "outcomes": {
+        "persist": {
+          "n": 47,
+          "points": 42,
+          "shots": 31,
+          "quality_sum": 1284.002325,
+          "targets": 25
+        },
+        "existing": {
+          "n": 6,
+          "points": 3,
+          "shots": 5,
+          "quality_sum": 184.703905,
+          "targets": 1
+        },
+        "other": {
+          "n": 2,
+          "points": 3,
+          "shots": 1,
+          "quality_sum": 38.429295,
+          "targets": 2
+        },
+        "empty": {
+          "n": 8,
+          "points": 8,
+          "shots": 6,
+          "quality_sum": 198.316105,
+          "targets": 6
+        },
+        "multiple": {
+          "n": 3,
+          "points": 8,
+          "shots": 3,
+          "quality_sum": 161.256824,
+          "targets": 2
+        },
+        "better": {
+          "n": 1,
+          "points": 0,
+          "shots": 1,
+          "quality_sum": 50.705997,
+          "targets": 0
+        }
+      },
+      "queue": {
+        "eligible": 49,
+        "short": 45,
+        "missing": 0,
+        "hits": 14,
+        "budgets": {
+          "5": {
+            "random": 1.4285714285714286,
+            "gap": 4,
+            "close": 3,
+            "lane": 1,
+            "pressure": 5,
+            "chain": 1,
+            "stable": 1,
+            "sample": 0
+          },
+          "10": {
+            "random": 2.857142857142857,
+            "gap": 4,
+            "close": 5,
+            "lane": 1,
+            "pressure": 9,
+            "chain": 3,
+            "stable": 3,
+            "sample": 1
+          },
+          "20": {
+            "random": 5.714285714285714,
+            "gap": 8,
+            "close": 5,
+            "lane": 5,
+            "pressure": 14,
+            "chain": 6,
+            "stable": 7,
+            "sample": 4
+          }
+        },
+        "with_link": 2
+      },
+      "movement": {
+        "opening": {
+          "total": 125,
+          "handler": 53,
+          "receiver": 50,
+          "screener": 28,
+          "during_drive": 47,
+          "near_offball_screen": 1,
+          "defender": 85,
+          "several_defenders": 11,
+          "neither": 9,
+          "other_move": 33,
+          "retreat": 49,
+          "toward_rim": 8,
+          "approach": 10,
+          "lateral": 37,
+          "stationary": 9
+        },
+        "expiry": {
+          "total": 106,
+          "handler": 49,
+          "receiver": 51,
+          "screener": 13,
+          "during_drive": 39,
+          "near_offball_screen": 0,
+          "defender": 65,
+          "several_defenders": 0,
+          "neither": 3,
+          "approach": 27,
+          "retreat": 9,
+          "toward_rim": 20,
+          "other_move": 22,
+          "lateral": 29,
+          "stationary": 9
+        }
+      }
+    },
+    "114099": {
+      "horizons": {
+        "5": {
+          "total": 99,
+          "initial": 96,
+          "complete": 93,
+          "unknown_pass": 2,
+          "chains": 22,
+          "duration_frames": [
+            1728,
+            2014
+          ],
+          "states": {
+            "persist": 84,
+            "none": 3,
+            "empty": 6,
+            "other": 2,
+            "unknown": 3,
+            "existing": 1
+          },
+          "bounds": [
+            84,
+            87
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "10": {
+          "total": 99,
+          "initial": 96,
+          "complete": 91,
+          "unknown_pass": 4,
+          "chains": 22,
+          "duration_frames": [
+            1728,
+            2014
+          ],
+          "states": {
+            "persist": 77,
+            "none": 3,
+            "other": 3,
+            "empty": 5,
+            "existing": 4,
+            "unknown": 5,
+            "multiple": 1,
+            "better": 1
+          },
+          "bounds": [
+            77,
+            82
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "15": {
+          "total": 99,
+          "initial": 96,
+          "complete": 82,
+          "unknown_pass": 10,
+          "chains": 22,
+          "duration_frames": [
+            1728,
+            2014
+          ],
+          "states": {
+            "persist": 63,
+            "none": 3,
+            "other": 5,
+            "reopen": 2,
+            "unknown": 13,
+            "existing": 7,
+            "empty": 5,
+            "early_loss": 1
+          },
+          "bounds": [
+            63,
+            76
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "20": {
+          "total": 99,
+          "initial": 96,
+          "complete": 73,
+          "unknown_pass": 16,
+          "chains": 22,
+          "duration_frames": [
+            1728,
+            2014
+          ],
+          "states": {
+            "persist": 52,
+            "unknown": 20,
+            "none": 3,
+            "early_loss": 3,
+            "existing": 7,
+            "reopen": 8,
+            "other": 3,
+            "better": 2,
+            "empty": 1
+          },
+          "bounds": [
+            52,
+            72
+          ],
+          "gain_counts": [
+            2,
+            2,
+            2
+          ]
+        },
+        "25": {
+          "total": 99,
+          "initial": 96,
+          "complete": 63,
+          "unknown_pass": 22,
+          "chains": 22,
+          "duration_frames": [
+            1728,
+            2014
+          ],
+          "states": {
+            "persist": 39,
+            "unknown": 27,
+            "none": 3,
+            "early_loss": 6,
+            "existing": 7,
+            "reopen": 7,
+            "empty": 5,
+            "other": 3,
+            "better": 1,
+            "multiple": 1
+          },
+          "bounds": [
+            39,
+            66
+          ],
+          "gain_counts": [
+            2,
+            1,
+            1
+          ]
+        }
+      },
+      "coverage": {
+        "show": {
+          "total": 53,
+          "initial": 51,
+          "complete": 47,
+          "unknown_pass": 4,
+          "chains": 14,
+          "duration_frames": [
+            926,
+            1035
+          ],
+          "states": {
+            "persist": 35,
+            "none": 2,
+            "other": 5,
+            "unknown": 4,
+            "empty": 2,
+            "existing": 4,
+            "reopen": 1
+          },
+          "bounds": [
+            35,
+            39
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "soft": {
+          "total": 34,
+          "initial": 33,
+          "complete": 25,
+          "unknown_pass": 4,
+          "chains": 7,
+          "duration_frames": [
+            589,
+            733
+          ],
+          "states": {
+            "persist": 21,
+            "unknown": 7,
+            "early_loss": 1,
+            "none": 1,
+            "empty": 3,
+            "existing": 1
+          },
+          "bounds": [
+            21,
+            28
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "switch": {
+          "total": 12,
+          "initial": 12,
+          "complete": 10,
+          "unknown_pass": 2,
+          "chains": 1,
+          "duration_frames": [
+            213,
+            246
+          ],
+          "states": {
+            "persist": 7,
+            "reopen": 1,
+            "existing": 2,
+            "unknown": 2
+          },
+          "bounds": [
+            7,
+            9
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "outcomes": {
+        "persist": {
+          "n": 63,
+          "points": 60,
+          "shots": 54,
+          "quality_sum": 2278.81109,
+          "targets": 32
+        },
+        "other": {
+          "n": 5,
+          "points": 5,
+          "shots": 3,
+          "quality_sum": 119.429291,
+          "targets": 4
+        },
+        "reopen": {
+          "n": 2,
+          "points": 0,
+          "shots": 0,
+          "quality_sum": 0,
+          "targets": 1
+        },
+        "existing": {
+          "n": 7,
+          "points": 5,
+          "shots": 5,
+          "quality_sum": 188.279556,
+          "targets": 5
+        },
+        "empty": {
+          "n": 5,
+          "points": 5,
+          "shots": 4,
+          "quality_sum": 190.72123,
+          "targets": 1
+        }
+      },
+      "queue": {
+        "eligible": 61,
+        "short": 38,
+        "missing": 0,
+        "hits": 7,
+        "budgets": {
+          "5": {
+            "random": 0.5737704918032787,
+            "gap": 1,
+            "close": 2,
+            "lane": 0,
+            "pressure": 2,
+            "chain": 1,
+            "stable": 1,
+            "sample": 1
+          },
+          "10": {
+            "random": 1.1475409836065573,
+            "gap": 1,
+            "close": 3,
+            "lane": 0,
+            "pressure": 4,
+            "chain": 1,
+            "stable": 2,
+            "sample": 1
+          },
+          "20": {
+            "random": 2.2950819672131146,
+            "gap": 3,
+            "close": 5,
+            "lane": 3,
+            "pressure": 5,
+            "chain": 2,
+            "stable": 3,
+            "sample": 1
+          }
+        },
+        "with_link": 5
+      },
+      "movement": {
+        "opening": {
+          "total": 143,
+          "handler": 70,
+          "receiver": 57,
+          "screener": 24,
+          "during_drive": 54,
+          "near_offball_screen": 0,
+          "defender": 89,
+          "several_defenders": 19,
+          "neither": 9,
+          "retreat": 54,
+          "other_move": 44,
+          "lateral": 43,
+          "approach": 12,
+          "toward_rim": 8,
+          "stationary": 5
+        },
+        "expiry": {
+          "total": 127,
+          "handler": 57,
+          "receiver": 42,
+          "screener": 16,
+          "during_drive": 52,
+          "near_offball_screen": 0,
+          "defender": 77,
+          "several_defenders": 0,
+          "neither": 4,
+          "other_move": 14,
+          "lateral": 26,
+          "approach": 41,
+          "toward_rim": 16,
+          "stationary": 12,
+          "retreat": 10
+        }
+      }
+    },
+    "114169": {
+      "horizons": {
+        "5": {
+          "total": 114,
+          "initial": 111,
+          "complete": 105,
+          "unknown_pass": 3,
+          "chains": 13,
+          "duration_frames": [
+            1831,
+            2220
+          ],
+          "states": {
+            "persist": 97,
+            "empty": 6,
+            "none": 3,
+            "unknown": 6,
+            "existing": 2
+          },
+          "bounds": [
+            97,
+            103
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "10": {
+          "total": 114,
+          "initial": 111,
+          "complete": 100,
+          "unknown_pass": 4,
+          "chains": 13,
+          "duration_frames": [
+            1831,
+            2220
+          ],
+          "states": {
+            "persist": 81,
+            "empty": 13,
+            "existing": 5,
+            "none": 3,
+            "unknown": 8,
+            "early_loss": 3,
+            "multiple": 1
+          },
+          "bounds": [
+            81,
+            89
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "15": {
+          "total": 114,
+          "initial": 111,
+          "complete": 89,
+          "unknown_pass": 10,
+          "chains": 13,
+          "duration_frames": [
+            1831,
+            2220
+          ],
+          "states": {
+            "persist": 62,
+            "empty": 18,
+            "better": 1,
+            "existing": 4,
+            "reopen": 2,
+            "unknown": 18,
+            "none": 3,
+            "early_loss": 4,
+            "other": 1,
+            "multiple": 1
+          },
+          "bounds": [
+            62,
+            80
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "20": {
+          "total": 114,
+          "initial": 111,
+          "complete": 79,
+          "unknown_pass": 14,
+          "chains": 13,
+          "duration_frames": [
+            1831,
+            2220
+          ],
+          "states": {
+            "persist": 50,
+            "empty": 17,
+            "reopen": 5,
+            "existing": 3,
+            "early_loss": 7,
+            "unknown": 25,
+            "none": 3,
+            "other": 2,
+            "better": 1,
+            "multiple": 1
+          },
+          "bounds": [
+            50,
+            75
+          ],
+          "gain_counts": [
+            2,
+            1,
+            1
+          ]
+        },
+        "25": {
+          "total": 114,
+          "initial": 111,
+          "complete": 71,
+          "unknown_pass": 20,
+          "chains": 13,
+          "duration_frames": [
+            1831,
+            2220
+          ],
+          "states": {
+            "empty": 19,
+            "persist": 37,
+            "existing": 5,
+            "reopen": 6,
+            "unknown": 33,
+            "early_loss": 7,
+            "none": 3,
+            "other": 3,
+            "multiple": 1
+          },
+          "bounds": [
+            37,
+            70
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "coverage": {
+        "ice": {
+          "total": 3,
+          "initial": 3,
+          "complete": 3,
+          "unknown_pass": 0,
+          "chains": 0,
+          "duration_frames": [
+            72,
+            75
+          ],
+          "states": {
+            "persist": 3
+          },
+          "bounds": [
+            3,
+            3
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "none": {
+          "total": 1,
+          "initial": 1,
+          "complete": 1,
+          "unknown_pass": 0,
+          "chains": 0,
+          "duration_frames": [
+            6,
+            6
+          ],
+          "states": {
+            "multiple": 1
+          },
+          "bounds": [
+            0,
+            0
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "show": {
+          "total": 29,
+          "initial": 28,
+          "complete": 21,
+          "unknown_pass": 2,
+          "chains": 2,
+          "duration_frames": [
+            430,
+            580
+          ],
+          "states": {
+            "persist": 16,
+            "unknown": 6,
+            "none": 1,
+            "empty": 4,
+            "early_loss": 1,
+            "reopen": 1
+          },
+          "bounds": [
+            16,
+            22
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "soft": {
+          "total": 60,
+          "initial": 59,
+          "complete": 49,
+          "unknown_pass": 7,
+          "chains": 8,
+          "duration_frames": [
+            1030,
+            1212
+          ],
+          "states": {
+            "persist": 35,
+            "empty": 9,
+            "better": 1,
+            "existing": 3,
+            "unknown": 9,
+            "other": 1,
+            "early_loss": 1,
+            "none": 1
+          },
+          "bounds": [
+            35,
+            44
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "switch": {
+          "total": 21,
+          "initial": 20,
+          "complete": 15,
+          "unknown_pass": 1,
+          "chains": 3,
+          "duration_frames": [
+            293,
+            347
+          ],
+          "states": {
+            "reopen": 1,
+            "empty": 5,
+            "none": 1,
+            "persist": 8,
+            "unknown": 3,
+            "early_loss": 2,
+            "existing": 1
+          },
+          "bounds": [
+            8,
+            11
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "outcomes": {
+        "persist": {
+          "n": 62,
+          "points": 54,
+          "shots": 47,
+          "quality_sum": 1869.430369,
+          "targets": 27
+        },
+        "empty": {
+          "n": 18,
+          "points": 9,
+          "shots": 13,
+          "quality_sum": 534.662195,
+          "targets": 6
+        },
+        "better": {
+          "n": 1,
+          "points": 2,
+          "shots": 1,
+          "quality_sum": 17.07535,
+          "targets": 0
+        },
+        "existing": {
+          "n": 4,
+          "points": 5,
+          "shots": 3,
+          "quality_sum": 125.678192,
+          "targets": 1
+        },
+        "reopen": {
+          "n": 2,
+          "points": 2,
+          "shots": 2,
+          "quality_sum": 96.371231,
+          "targets": 1
+        },
+        "other": {
+          "n": 1,
+          "points": 0,
+          "shots": 1,
+          "quality_sum": 26.028801,
+          "targets": 0
+        },
+        "multiple": {
+          "n": 1,
+          "points": 3,
+          "shots": 1,
+          "quality_sum": 41.263432,
+          "targets": 1
+        }
+      },
+      "queue": {
+        "eligible": 77,
+        "short": 36,
+        "missing": 1,
+        "hits": 15,
+        "budgets": {
+          "5": {
+            "random": 0.974025974025974,
+            "gap": 0,
+            "close": 3,
+            "lane": 1,
+            "pressure": 5,
+            "chain": 1,
+            "stable": 2,
+            "sample": 2
+          },
+          "10": {
+            "random": 1.948051948051948,
+            "gap": 1,
+            "close": 5,
+            "lane": 2,
+            "pressure": 8,
+            "chain": 4,
+            "stable": 2,
+            "sample": 4
+          },
+          "20": {
+            "random": 3.896103896103896,
+            "gap": 2,
+            "close": 6,
+            "lane": 2,
+            "pressure": 11,
+            "chain": 6,
+            "stable": 3,
+            "sample": 4
+          }
+        },
+        "with_link": 5
+      },
+      "movement": {
+        "opening": {
+          "total": 149,
+          "handler": 66,
+          "receiver": 77,
+          "screener": 27,
+          "during_drive": 48,
+          "near_offball_screen": 3,
+          "defender": 85,
+          "several_defenders": 6,
+          "neither": 9,
+          "toward_rim": 8,
+          "retreat": 39,
+          "lateral": 43,
+          "other_move": 54,
+          "approach": 9,
+          "stationary": 15
+        },
+        "expiry": {
+          "total": 115,
+          "handler": 49,
+          "receiver": 50,
+          "screener": 15,
+          "during_drive": 48,
+          "near_offball_screen": 3,
+          "defender": 81,
+          "several_defenders": 0,
+          "neither": 1,
+          "toward_rim": 13,
+          "approach": 40,
+          "other_move": 24,
+          "lateral": 30,
+          "stationary": 13,
+          "retreat": 11
+        }
+      }
+    },
+    "179612": {
+      "horizons": {
+        "5": {
+          "total": 89,
+          "initial": 88,
+          "complete": 87,
+          "unknown_pass": 1,
+          "chains": 20,
+          "duration_frames": [
+            1642,
+            1815
+          ],
+          "states": {
+            "persist": 81,
+            "unknown": 1,
+            "empty": 4,
+            "existing": 2,
+            "none": 1
+          },
+          "bounds": [
+            81,
+            82
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "10": {
+          "total": 89,
+          "initial": 88,
+          "complete": 83,
+          "unknown_pass": 4,
+          "chains": 20,
+          "duration_frames": [
+            1642,
+            1815
+          ],
+          "states": {
+            "persist": 71,
+            "existing": 4,
+            "empty": 8,
+            "early_loss": 1,
+            "unknown": 4,
+            "none": 1
+          },
+          "bounds": [
+            71,
+            75
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "15": {
+          "total": 89,
+          "initial": 88,
+          "complete": 79,
+          "unknown_pass": 6,
+          "chains": 20,
+          "duration_frames": [
+            1642,
+            1815
+          ],
+          "states": {
+            "persist": 60,
+            "existing": 4,
+            "early_loss": 3,
+            "empty": 9,
+            "unknown": 6,
+            "better": 2,
+            "reopen": 3,
+            "other": 1,
+            "none": 1
+          },
+          "bounds": [
+            60,
+            66
+          ],
+          "gain_counts": [
+            2,
+            2,
+            2
+          ]
+        },
+        "20": {
+          "total": 89,
+          "initial": 88,
+          "complete": 70,
+          "unknown_pass": 12,
+          "chains": 20,
+          "duration_frames": [
+            1642,
+            1815
+          ],
+          "states": {
+            "persist": 49,
+            "existing": 6,
+            "early_loss": 6,
+            "unknown": 12,
+            "empty": 6,
+            "reopen": 5,
+            "other": 2,
+            "better": 2,
+            "none": 1
+          },
+          "bounds": [
+            49,
+            61
+          ],
+          "gain_counts": [
+            2,
+            2,
+            2
+          ]
+        },
+        "25": {
+          "total": 89,
+          "initial": 88,
+          "complete": 62,
+          "unknown_pass": 17,
+          "chains": 20,
+          "duration_frames": [
+            1642,
+            1815
+          ],
+          "states": {
+            "persist": 42,
+            "unknown": 18,
+            "existing": 2,
+            "early_loss": 8,
+            "other": 5,
+            "empty": 5,
+            "reopen": 5,
+            "better": 3,
+            "none": 1
+          },
+          "bounds": [
+            42,
+            60
+          ],
+          "gain_counts": [
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      "coverage": {
+        "blitz": {
+          "total": 1,
+          "initial": 1,
+          "complete": 1,
+          "unknown_pass": 0,
+          "chains": 0,
+          "duration_frames": [
+            25,
+            25
+          ],
+          "states": {
+            "persist": 1
+          },
+          "bounds": [
+            1,
+            1
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "show": {
+          "total": 60,
+          "initial": 60,
+          "complete": 53,
+          "unknown_pass": 4,
+          "chains": 14,
+          "duration_frames": [
+            1116,
+            1238
+          ],
+          "states": {
+            "persist": 42,
+            "existing": 1,
+            "early_loss": 3,
+            "empty": 5,
+            "unknown": 4,
+            "better": 2,
+            "reopen": 3
+          },
+          "bounds": [
+            42,
+            46
+          ],
+          "gain_counts": [
+            2,
+            2,
+            2
+          ]
+        },
+        "soft": {
+          "total": 21,
+          "initial": 21,
+          "complete": 19,
+          "unknown_pass": 2,
+          "chains": 4,
+          "duration_frames": [
+            375,
+            426
+          ],
+          "states": {
+            "persist": 12,
+            "existing": 2,
+            "empty": 4,
+            "unknown": 2,
+            "other": 1
+          },
+          "bounds": [
+            12,
+            14
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "switch": {
+          "total": 7,
+          "initial": 6,
+          "complete": 6,
+          "unknown_pass": 0,
+          "chains": 2,
+          "duration_frames": [
+            126,
+            126
+          ],
+          "states": {
+            "persist": 5,
+            "existing": 1,
+            "none": 1
+          },
+          "bounds": [
+            5,
+            5
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "outcomes": {
+        "persist": {
+          "n": 60,
+          "points": 59,
+          "shots": 43,
+          "quality_sum": 1721.851707,
+          "targets": 30
+        },
+        "existing": {
+          "n": 4,
+          "points": 2,
+          "shots": 2,
+          "quality_sum": 116.438183,
+          "targets": 2
+        },
+        "empty": {
+          "n": 9,
+          "points": 7,
+          "shots": 8,
+          "quality_sum": 327.354357,
+          "targets": 5
+        },
+        "better": {
+          "n": 2,
+          "points": 6,
+          "shots": 2,
+          "quality_sum": 73.469023,
+          "targets": 2
+        },
+        "reopen": {
+          "n": 3,
+          "points": 2,
+          "shots": 2,
+          "quality_sum": 82.600294,
+          "targets": 1
+        },
+        "other": {
+          "n": 1,
+          "points": 0,
+          "shots": 1,
+          "quality_sum": 29.088581,
+          "targets": 0
+        }
+      },
+      "queue": {
+        "eligible": 51,
+        "short": 36,
+        "missing": 2,
+        "hits": 6,
+        "budgets": {
+          "5": {
+            "random": 0.5882352941176471,
+            "gap": 1,
+            "close": 1,
+            "lane": 1,
+            "pressure": 5,
+            "chain": 0,
+            "stable": 0,
+            "sample": 0
+          },
+          "10": {
+            "random": 1.1764705882352942,
+            "gap": 1,
+            "close": 2,
+            "lane": 1,
+            "pressure": 6,
+            "chain": 3,
+            "stable": 0,
+            "sample": 1
+          },
+          "20": {
+            "random": 2.3529411764705883,
+            "gap": 3,
+            "close": 3,
+            "lane": 1,
+            "pressure": 6,
+            "chain": 5,
+            "stable": 1,
+            "sample": 3
+          }
+        },
+        "with_link": 5
+      },
+      "movement": {
+        "opening": {
+          "total": 119,
+          "handler": 56,
+          "receiver": 48,
+          "screener": 25,
+          "during_drive": 23,
+          "near_offball_screen": 0,
+          "defender": 78,
+          "several_defenders": 14,
+          "neither": 5,
+          "other_move": 33,
+          "retreat": 51,
+          "approach": 13,
+          "lateral": 28,
+          "toward_rim": 10,
+          "stationary": 5
+        },
+        "expiry": {
+          "total": 105,
+          "handler": 52,
+          "receiver": 43,
+          "screener": 12,
+          "during_drive": 22,
+          "near_offball_screen": 0,
+          "defender": 62,
+          "several_defenders": 0,
+          "neither": 0,
+          "toward_rim": 26,
+          "stationary": 3,
+          "lateral": 27,
+          "other_move": 14,
+          "retreat": 4,
+          "approach": 31
+        }
+      }
+    },
+    "191313": {
+      "horizons": {
+        "5": {
+          "total": 103,
+          "initial": 100,
+          "complete": 99,
+          "unknown_pass": 1,
+          "chains": 21,
+          "duration_frames": [
+            1886,
+            2087
+          ],
+          "states": {
+            "persist": 93,
+            "none": 3,
+            "empty": 6,
+            "unknown": 1
+          },
+          "bounds": [
+            93,
+            94
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "10": {
+          "total": 103,
+          "initial": 100,
+          "complete": 98,
+          "unknown_pass": 2,
+          "chains": 21,
+          "duration_frames": [
+            1886,
+            2087
+          ],
+          "states": {
+            "persist": 79,
+            "existing": 8,
+            "empty": 10,
+            "none": 3,
+            "unknown": 2,
+            "better": 1
+          },
+          "bounds": [
+            79,
+            81
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "15": {
+          "total": 103,
+          "initial": 100,
+          "complete": 90,
+          "unknown_pass": 7,
+          "chains": 21,
+          "duration_frames": [
+            1886,
+            2087
+          ],
+          "states": {
+            "persist": 70,
+            "existing": 6,
+            "unknown": 8,
+            "empty": 10,
+            "none": 3,
+            "early_loss": 2,
+            "multiple": 1,
+            "reopen": 2,
+            "other": 1
+          },
+          "bounds": [
+            70,
+            78
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "20": {
+          "total": 103,
+          "initial": 100,
+          "complete": 82,
+          "unknown_pass": 12,
+          "chains": 21,
+          "duration_frames": [
+            1886,
+            2087
+          ],
+          "states": {
+            "empty": 11,
+            "persist": 57,
+            "reopen": 6,
+            "unknown": 16,
+            "existing": 5,
+            "none": 3,
+            "early_loss": 2,
+            "multiple": 2,
+            "better": 1
+          },
+          "bounds": [
+            57,
+            73
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "25": {
+          "total": 103,
+          "initial": 100,
+          "complete": 76,
+          "unknown_pass": 13,
+          "chains": 21,
+          "duration_frames": [
+            1886,
+            2087
+          ],
+          "states": {
+            "early_loss": 5,
+            "persist": 54,
+            "reopen": 6,
+            "unknown": 19,
+            "existing": 5,
+            "none": 3,
+            "other": 2,
+            "empty": 8,
+            "multiple": 1
+          },
+          "bounds": [
+            54,
+            73
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "coverage": {
+        "blitz": {
+          "total": 2,
+          "initial": 2,
+          "complete": 2,
+          "unknown_pass": 0,
+          "chains": 0,
+          "duration_frames": [
+            42,
+            50
+          ],
+          "states": {
+            "persist": 2
+          },
+          "bounds": [
+            2,
+            2
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "none": {
+          "total": 1,
+          "initial": 1,
+          "complete": 1,
+          "unknown_pass": 0,
+          "chains": 0,
+          "duration_frames": [
+            22,
+            25
+          ],
+          "states": {
+            "persist": 1
+          },
+          "bounds": [
+            1,
+            1
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "show": {
+          "total": 45,
+          "initial": 44,
+          "complete": 36,
+          "unknown_pass": 7,
+          "chains": 5,
+          "duration_frames": [
+            816,
+            971
+          ],
+          "states": {
+            "persist": 31,
+            "unknown": 7,
+            "empty": 2,
+            "early_loss": 1,
+            "existing": 2,
+            "reopen": 1,
+            "none": 1
+          },
+          "bounds": [
+            31,
+            38
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "soft": {
+          "total": 34,
+          "initial": 33,
+          "complete": 32,
+          "unknown_pass": 0,
+          "chains": 10,
+          "duration_frames": [
+            624,
+            659
+          ],
+          "states": {
+            "persist": 23,
+            "existing": 3,
+            "multiple": 1,
+            "unknown": 1,
+            "empty": 4,
+            "none": 1,
+            "other": 1
+          },
+          "bounds": [
+            23,
+            24
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "switch": {
+          "total": 21,
+          "initial": 20,
+          "complete": 19,
+          "unknown_pass": 0,
+          "chains": 6,
+          "duration_frames": [
+            382,
+            382
+          ],
+          "states": {
+            "persist": 13,
+            "existing": 1,
+            "none": 1,
+            "early_loss": 1,
+            "empty": 4,
+            "reopen": 1
+          },
+          "bounds": [
+            13,
+            13
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "outcomes": {
+        "persist": {
+          "n": 70,
+          "points": 74,
+          "shots": 52,
+          "quality_sum": 2256.173602,
+          "targets": 28
+        },
+        "existing": {
+          "n": 6,
+          "points": 6,
+          "shots": 5,
+          "quality_sum": 171.753956,
+          "targets": 3
+        },
+        "empty": {
+          "n": 10,
+          "points": 1,
+          "shots": 6,
+          "quality_sum": 281.873041,
+          "targets": 7
+        },
+        "multiple": {
+          "n": 1,
+          "points": 2,
+          "shots": 1,
+          "quality_sum": 41.794987,
+          "targets": 0
+        },
+        "reopen": {
+          "n": 2,
+          "points": 3,
+          "shots": 2,
+          "quality_sum": 69.55928,
+          "targets": 0
+        },
+        "other": {
+          "n": 1,
+          "points": 0,
+          "shots": 0,
+          "quality_sum": 0,
+          "targets": 1
+        }
+      },
+      "queue": {
+        "eligible": 68,
+        "short": 33,
+        "missing": 2,
+        "hits": 11,
+        "budgets": {
+          "5": {
+            "random": 0.8088235294117647,
+            "gap": 1,
+            "close": 2,
+            "lane": 0,
+            "pressure": 3,
+            "chain": 0,
+            "stable": 0,
+            "sample": 1
+          },
+          "10": {
+            "random": 1.6176470588235294,
+            "gap": 1,
+            "close": 3,
+            "lane": 1,
+            "pressure": 6,
+            "chain": 0,
+            "stable": 0,
+            "sample": 1
+          },
+          "20": {
+            "random": 3.235294117647059,
+            "gap": 2,
+            "close": 4,
+            "lane": 2,
+            "pressure": 10,
+            "chain": 2,
+            "stable": 0,
+            "sample": 3
+          }
+        },
+        "with_link": 6
+      },
+      "movement": {
+        "opening": {
+          "total": 145,
+          "handler": 60,
+          "receiver": 60,
+          "screener": 12,
+          "during_drive": 28,
+          "near_offball_screen": 1,
+          "defender": 93,
+          "several_defenders": 27,
+          "neither": 8,
+          "other_move": 40,
+          "retreat": 68,
+          "lateral": 41,
+          "approach": 13,
+          "toward_rim": 8,
+          "stationary": 12
+        },
+        "expiry": {
+          "total": 141,
+          "handler": 62,
+          "receiver": 49,
+          "screener": 5,
+          "during_drive": 35,
+          "near_offball_screen": 2,
+          "defender": 97,
+          "several_defenders": 0,
+          "neither": 1,
+          "retreat": 12,
+          "toward_rim": 17,
+          "approach": 38,
+          "stationary": 15,
+          "lateral": 47,
+          "other_move": 17
+        }
+      }
+    },
+    "188630": {
+      "horizons": {
+        "5": {
+          "total": 93,
+          "initial": 91,
+          "complete": 89,
+          "unknown_pass": 2,
+          "chains": 22,
+          "duration_frames": [
+            1834,
+            2015
+          ],
+          "states": {
+            "persist": 86,
+            "unknown": 2,
+            "empty": 3,
+            "none": 2
+          },
+          "bounds": [
+            86,
+            88
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "10": {
+          "total": 93,
+          "initial": 91,
+          "complete": 86,
+          "unknown_pass": 4,
+          "chains": 22,
+          "duration_frames": [
+            1834,
+            2015
+          ],
+          "states": {
+            "persist": 78,
+            "empty": 5,
+            "unknown": 5,
+            "better": 1,
+            "existing": 2,
+            "none": 2
+          },
+          "bounds": [
+            78,
+            83
+          ],
+          "gain_counts": [
+            1,
+            1,
+            0
+          ]
+        },
+        "15": {
+          "total": 93,
+          "initial": 91,
+          "complete": 82,
+          "unknown_pass": 7,
+          "chains": 22,
+          "duration_frames": [
+            1834,
+            2015
+          ],
+          "states": {
+            "persist": 69,
+            "empty": 5,
+            "unknown": 8,
+            "better": 1,
+            "early_loss": 1,
+            "other": 2,
+            "existing": 4,
+            "multiple": 1,
+            "none": 2
+          },
+          "bounds": [
+            69,
+            77
+          ],
+          "gain_counts": [
+            1,
+            1,
+            0
+          ]
+        },
+        "20": {
+          "total": 93,
+          "initial": 91,
+          "complete": 76,
+          "unknown_pass": 10,
+          "chains": 22,
+          "duration_frames": [
+            1834,
+            2015
+          ],
+          "states": {
+            "persist": 62,
+            "empty": 6,
+            "unknown": 11,
+            "existing": 5,
+            "reopen": 1,
+            "early_loss": 4,
+            "multiple": 1,
+            "none": 2,
+            "better": 1
+          },
+          "bounds": [
+            62,
+            73
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "25": {
+          "total": 93,
+          "initial": 91,
+          "complete": 68,
+          "unknown_pass": 15,
+          "chains": 22,
+          "duration_frames": [
+            1834,
+            2015
+          ],
+          "states": {
+            "persist": 48,
+            "reopen": 4,
+            "unknown": 18,
+            "empty": 3,
+            "existing": 8,
+            "early_loss": 5,
+            "other": 2,
+            "better": 1,
+            "multiple": 2,
+            "none": 2
+          },
+          "bounds": [
+            48,
+            66
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "coverage": {
+        "ice": {
+          "total": 1,
+          "initial": 1,
+          "complete": 1,
+          "unknown_pass": 0,
+          "chains": 1,
+          "duration_frames": [
+            4,
+            4
+          ],
+          "states": {
+            "better": 1
+          },
+          "bounds": [
+            0,
+            0
+          ],
+          "gain_counts": [
+            1,
+            1,
+            0
+          ]
+        },
+        "show": {
+          "total": 29,
+          "initial": 29,
+          "complete": 26,
+          "unknown_pass": 3,
+          "chains": 8,
+          "duration_frames": [
+            586,
+            652
+          ],
+          "states": {
+            "unknown": 3,
+            "persist": 21,
+            "other": 2,
+            "empty": 1,
+            "existing": 1,
+            "multiple": 1
+          },
+          "bounds": [
+            21,
+            24
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "soft": {
+          "total": 50,
+          "initial": 49,
+          "complete": 44,
+          "unknown_pass": 4,
+          "chains": 11,
+          "duration_frames": [
+            1006,
+            1121
+          ],
+          "states": {
+            "persist": 39,
+            "unknown": 5,
+            "empty": 2,
+            "existing": 3,
+            "none": 1
+          },
+          "bounds": [
+            39,
+            44
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "switch": {
+          "total": 13,
+          "initial": 12,
+          "complete": 11,
+          "unknown_pass": 0,
+          "chains": 2,
+          "duration_frames": [
+            238,
+            238
+          ],
+          "states": {
+            "persist": 9,
+            "empty": 2,
+            "early_loss": 1,
+            "none": 1
+          },
+          "bounds": [
+            9,
+            9
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "outcomes": {
+        "persist": {
+          "n": 69,
+          "points": 65,
+          "shots": 54,
+          "quality_sum": 2323.454943,
+          "targets": 40
+        },
+        "empty": {
+          "n": 5,
+          "points": 3,
+          "shots": 2,
+          "quality_sum": 56.010384,
+          "targets": 2
+        },
+        "better": {
+          "n": 1,
+          "points": 2,
+          "shots": 1,
+          "quality_sum": 47.167496,
+          "targets": 0
+        },
+        "other": {
+          "n": 2,
+          "points": 0,
+          "shots": 1,
+          "quality_sum": 35.342876,
+          "targets": 1
+        },
+        "existing": {
+          "n": 4,
+          "points": 3,
+          "shots": 4,
+          "quality_sum": 132.972393,
+          "targets": 1
+        },
+        "multiple": {
+          "n": 1,
+          "points": 0,
+          "shots": 1,
+          "quality_sum": 40.464252,
+          "targets": 0
+        }
+      },
+      "queue": {
+        "eligible": 60,
+        "short": 32,
+        "missing": 1,
+        "hits": 4,
+        "budgets": {
+          "5": {
+            "random": 0.3333333333333333,
+            "gap": 0,
+            "close": 0,
+            "lane": 1,
+            "pressure": 3,
+            "chain": 0,
+            "stable": 0,
+            "sample": 0
+          },
+          "10": {
+            "random": 0.6666666666666666,
+            "gap": 0,
+            "close": 1,
+            "lane": 1,
+            "pressure": 4,
+            "chain": 1,
+            "stable": 1,
+            "sample": 0
+          },
+          "20": {
+            "random": 1.3333333333333333,
+            "gap": 0,
+            "close": 2,
+            "lane": 2,
+            "pressure": 4,
+            "chain": 2,
+            "stable": 1,
+            "sample": 1
+          }
+        },
+        "with_link": 1
+      },
+      "movement": {
+        "opening": {
+          "total": 140,
+          "handler": 68,
+          "receiver": 59,
+          "screener": 27,
+          "during_drive": 42,
+          "near_offball_screen": 1,
+          "defender": 87,
+          "several_defenders": 16,
+          "neither": 8,
+          "toward_rim": 5,
+          "retreat": 61,
+          "approach": 7,
+          "stationary": 20,
+          "other_move": 34,
+          "lateral": 35
+        },
+        "expiry": {
+          "total": 117,
+          "handler": 51,
+          "receiver": 41,
+          "screener": 12,
+          "during_drive": 35,
+          "near_offball_screen": 0,
+          "defender": 81,
+          "several_defenders": 0,
+          "neither": 6,
+          "approach": 30,
+          "lateral": 37,
+          "stationary": 18,
+          "other_move": 9,
+          "toward_rim": 14,
+          "retreat": 14
+        }
+      }
+    },
+    "114243": {
+      "horizons": {
+        "5": {
+          "total": 100,
+          "initial": 90,
+          "complete": 85,
+          "unknown_pass": 5,
+          "chains": 13,
+          "duration_frames": [
+            1340,
+            1797
+          ],
+          "states": {
+            "existing": 2,
+            "persist": 78,
+            "unknown": 5,
+            "none": 10,
+            "empty": 5
+          },
+          "bounds": [
+            78,
+            83
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "10": {
+          "total": 100,
+          "initial": 90,
+          "complete": 74,
+          "unknown_pass": 13,
+          "chains": 13,
+          "duration_frames": [
+            1340,
+            1797
+          ],
+          "states": {
+            "reopen": 2,
+            "persist": 56,
+            "unknown": 14,
+            "none": 10,
+            "other": 1,
+            "empty": 14,
+            "early_loss": 2,
+            "existing": 1
+          },
+          "bounds": [
+            56,
+            70
+          ],
+          "gain_counts": [
+            1,
+            0,
+            0
+          ]
+        },
+        "15": {
+          "total": 100,
+          "initial": 90,
+          "complete": 62,
+          "unknown_pass": 21,
+          "chains": 13,
+          "duration_frames": [
+            1340,
+            1797
+          ],
+          "states": {
+            "existing": 2,
+            "unknown": 23,
+            "persist": 44,
+            "none": 10,
+            "other": 2,
+            "empty": 12,
+            "reopen": 1,
+            "early_loss": 5,
+            "better": 1
+          },
+          "bounds": [
+            44,
+            67
+          ],
+          "gain_counts": [
+            2,
+            1,
+            1
+          ]
+        },
+        "20": {
+          "total": 100,
+          "initial": 90,
+          "complete": 54,
+          "unknown_pass": 26,
+          "chains": 13,
+          "duration_frames": [
+            1340,
+            1797
+          ],
+          "states": {
+            "empty": 12,
+            "unknown": 29,
+            "persist": 34,
+            "existing": 2,
+            "none": 10,
+            "other": 1,
+            "early_loss": 7,
+            "reopen": 3,
+            "better": 2
+          },
+          "bounds": [
+            34,
+            63
+          ],
+          "gain_counts": [
+            2,
+            2,
+            2
+          ]
+        },
+        "25": {
+          "total": 100,
+          "initial": 90,
+          "complete": 47,
+          "unknown_pass": 31,
+          "chains": 13,
+          "duration_frames": [
+            1340,
+            1797
+          ],
+          "states": {
+            "empty": 13,
+            "unknown": 34,
+            "persist": 24,
+            "existing": 4,
+            "none": 10,
+            "other": 2,
+            "early_loss": 9,
+            "reopen": 4
+          },
+          "bounds": [
+            24,
+            58
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "coverage": {
+        "blitz": {
+          "total": 1,
+          "initial": 1,
+          "complete": 1,
+          "unknown_pass": 0,
+          "chains": 0,
+          "duration_frames": [
+            7,
+            7
+          ],
+          "states": {
+            "empty": 1
+          },
+          "bounds": [
+            0,
+            0
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "none": {
+          "total": 1,
+          "initial": 1,
+          "complete": 1,
+          "unknown_pass": 0,
+          "chains": 0,
+          "duration_frames": [
+            6,
+            6
+          ],
+          "states": {
+            "empty": 1
+          },
+          "bounds": [
+            0,
+            0
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        },
+        "show": {
+          "total": 41,
+          "initial": 36,
+          "complete": 24,
+          "unknown_pass": 8,
+          "chains": 4,
+          "duration_frames": [
+            537,
+            728
+          ],
+          "states": {
+            "unknown": 9,
+            "persist": 18,
+            "other": 1,
+            "none": 5,
+            "reopen": 1,
+            "early_loss": 3,
+            "empty": 4
+          },
+          "bounds": [
+            18,
+            27
+          ],
+          "gain_counts": [
+            1,
+            0,
+            0
+          ]
+        },
+        "soft": {
+          "total": 43,
+          "initial": 38,
+          "complete": 27,
+          "unknown_pass": 8,
+          "chains": 7,
+          "duration_frames": [
+            572,
+            747
+          ],
+          "states": {
+            "existing": 2,
+            "persist": 19,
+            "unknown": 9,
+            "none": 5,
+            "empty": 4,
+            "early_loss": 2,
+            "other": 1,
+            "better": 1
+          },
+          "bounds": [
+            19,
+            28
+          ],
+          "gain_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "switch": {
+          "total": 14,
+          "initial": 14,
+          "complete": 9,
+          "unknown_pass": 5,
+          "chains": 2,
+          "duration_frames": [
+            218,
+            309
+          ],
+          "states": {
+            "persist": 7,
+            "unknown": 5,
+            "empty": 2
+          },
+          "bounds": [
+            7,
+            12
+          ],
+          "gain_counts": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "outcomes": {
+        "existing": {
+          "n": 2,
+          "points": 0,
+          "shots": 1,
+          "quality_sum": 37.922905,
+          "targets": 1
+        },
+        "persist": {
+          "n": 44,
+          "points": 42,
+          "shots": 34,
+          "quality_sum": 1332.049177,
+          "targets": 20
+        },
+        "other": {
+          "n": 2,
+          "points": 3,
+          "shots": 2,
+          "quality_sum": 59.823969,
+          "targets": 2
+        },
+        "empty": {
+          "n": 12,
+          "points": 11,
+          "shots": 11,
+          "quality_sum": 410.09046,
+          "targets": 10
+        },
+        "reopen": {
+          "n": 1,
+          "points": 0,
+          "shots": 1,
+          "quality_sum": 27.524359,
+          "targets": 0
+        },
+        "better": {
+          "n": 1,
+          "points": 0,
+          "shots": 1,
+          "quality_sum": 14.447289,
+          "targets": 1
+        }
+      },
+      "queue": {
+        "eligible": 42,
+        "short": 57,
+        "missing": 1,
+        "hits": 11,
+        "budgets": {
+          "5": {
+            "random": 1.3095238095238095,
+            "gap": 2,
+            "close": 3,
+            "lane": 1,
+            "pressure": 5,
+            "chain": 3,
+            "stable": 2,
+            "sample": 3
+          },
+          "10": {
+            "random": 2.619047619047619,
+            "gap": 4,
+            "close": 6,
+            "lane": 1,
+            "pressure": 9,
+            "chain": 4,
+            "stable": 6,
+            "sample": 4
+          },
+          "20": {
+            "random": 5.238095238095238,
+            "gap": 7,
+            "close": 7,
+            "lane": 5,
+            "pressure": 11,
+            "chain": 6,
+            "stable": 8,
+            "sample": 5
+          }
+        },
+        "with_link": 4
+      },
+      "movement": {
+        "opening": {
+          "total": 94,
+          "handler": 42,
+          "receiver": 47,
+          "screener": 8,
+          "during_drive": 25,
+          "near_offball_screen": 0,
+          "defender": 57,
+          "several_defenders": 9,
+          "neither": 4,
+          "stationary": 9,
+          "lateral": 29,
+          "retreat": 37,
+          "other_move": 35,
+          "toward_rim": 3
+        },
+        "expiry": {
+          "total": 86,
+          "handler": 43,
+          "receiver": 28,
+          "screener": 2,
+          "during_drive": 30,
+          "near_offball_screen": 1,
+          "defender": 50,
+          "several_defenders": 0,
+          "neither": 1,
+          "lateral": 22,
+          "approach": 20,
+          "stationary": 7,
+          "retreat": 8,
+          "toward_rim": 11,
+          "other_move": 10
+        }
+      }
+    }
+  },
+  "horizons": {
+    "5": {
+      "total": 692,
+      "initial": 664,
+      "complete": 642,
+      "unknown_pass": 18,
+      "chains": 130,
+      "duration_frames": [
+        11700,
+        13800
+      ],
+      "states": {
+        "persist": 599,
+        "none": 28,
+        "empty": 33,
+        "unknown": 22,
+        "existing": 8,
+        "other": 2
+      },
+      "bounds": [
+        599,
+        621
+      ],
+      "gain_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "10": {
+      "total": 692,
+      "initial": 664,
+      "complete": 606,
+      "unknown_pass": 42,
+      "chains": 130,
+      "duration_frames": [
+        11700,
+        13800
+      ],
+      "states": {
+        "persist": 505,
+        "none": 28,
+        "unknown": 52,
+        "empty": 62,
+        "other": 6,
+        "existing": 26,
+        "multiple": 2,
+        "better": 3,
+        "early_loss": 6,
+        "reopen": 2
+      },
+      "bounds": [
+        505,
+        557
+      ],
+      "gain_counts": [
+        4,
+        3,
+        2
+      ]
+    },
+    "15": {
+      "total": 692,
+      "initial": 664,
+      "complete": 551,
+      "unknown_pass": 79,
+      "chains": 130,
+      "duration_frames": [
+        11700,
+        13800
+      ],
+      "states": {
+        "persist": 415,
+        "none": 28,
+        "unknown": 97,
+        "existing": 33,
+        "other": 14,
+        "empty": 67,
+        "multiple": 6,
+        "better": 6,
+        "reopen": 10,
+        "early_loss": 16
+      },
+      "bounds": [
+        415,
+        512
+      ],
+      "gain_counts": [
+        7,
+        6,
+        5
+      ]
+    },
+    "20": {
+      "total": 692,
+      "initial": 664,
+      "complete": 492,
+      "unknown_pass": 113,
+      "chains": 130,
+      "duration_frames": [
+        11700,
+        13800
+      ],
+      "states": {
+        "persist": 340,
+        "none": 28,
+        "unknown": 140,
+        "existing": 33,
+        "empty": 63,
+        "other": 10,
+        "reopen": 31,
+        "multiple": 6,
+        "early_loss": 32,
+        "better": 9
+      },
+      "bounds": [
+        340,
+        480
+      ],
+      "gain_counts": [
+        10,
+        9,
+        9
+      ]
+    },
+    "25": {
+      "total": 692,
+      "initial": 664,
+      "complete": 442,
+      "unknown_pass": 142,
+      "chains": 130,
+      "duration_frames": [
+        11700,
+        13800
+      ],
+      "states": {
+        "persist": 277,
+        "none": 28,
+        "unknown": 177,
+        "reopen": 38,
+        "empty": 63,
+        "early_loss": 45,
+        "existing": 32,
+        "other": 20,
+        "multiple": 7,
+        "better": 5
+      },
+      "bounds": [
+        277,
+        454
+      ],
+      "gain_counts": [
+        7,
+        5,
+        5
+      ]
+    }
+  },
+  "coverage": {
+    "blitz": {
+      "total": 4,
+      "initial": 4,
+      "complete": 4,
+      "unknown_pass": 0,
+      "chains": 0,
+      "duration_frames": [
+        74,
+        82
+      ],
+      "states": {
+        "persist": 3,
+        "empty": 1
+      },
+      "bounds": [
+        3,
+        3
+      ],
+      "gain_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "ice": {
+      "total": 6,
+      "initial": 6,
+      "complete": 6,
+      "unknown_pass": 0,
+      "chains": 1,
+      "duration_frames": [
+        126,
+        129
+      ],
+      "states": {
+        "persist": 5,
+        "better": 1
+      },
+      "bounds": [
+        5,
+        5
+      ],
+      "gain_counts": [
+        1,
+        1,
+        0
+      ]
+    },
+    "none": {
+      "total": 3,
+      "initial": 3,
+      "complete": 3,
+      "unknown_pass": 0,
+      "chains": 0,
+      "duration_frames": [
+        34,
+        37
+      ],
+      "states": {
+        "multiple": 1,
+        "persist": 1,
+        "empty": 1
+      },
+      "bounds": [
+        1,
+        1
+      ],
+      "gain_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "show": {
+      "total": 297,
+      "initial": 285,
+      "complete": 235,
+      "unknown_pass": 36,
+      "chains": 55,
+      "duration_frames": [
+        5025,
+        5992
+      ],
+      "states": {
+        "persist": 182,
+        "existing": 11,
+        "unknown": 42,
+        "empty": 21,
+        "multiple": 3,
+        "none": 12,
+        "other": 9,
+        "reopen": 7,
+        "early_loss": 8,
+        "better": 2
+      },
+      "bounds": [
+        182,
+        224
+      ],
+      "gain_counts": [
+        3,
+        2,
+        2
+      ]
+    },
+    "soft": {
+      "total": 284,
+      "initial": 273,
+      "complete": 224,
+      "unknown_pass": 35,
+      "chains": 56,
+      "duration_frames": [
+        4840,
+        5781
+      ],
+      "states": {
+        "none": 11,
+        "unknown": 45,
+        "persist": 172,
+        "other": 5,
+        "empty": 27,
+        "existing": 16,
+        "multiple": 2,
+        "early_loss": 4,
+        "better": 2
+      },
+      "bounds": [
+        172,
+        217
+      ],
+      "gain_counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    "switch": {
+      "total": 98,
+      "initial": 93,
+      "complete": 79,
+      "unknown_pass": 8,
+      "chains": 18,
+      "duration_frames": [
+        1601,
+        1779
+      ],
+      "states": {
+        "persist": 52,
+        "existing": 6,
+        "empty": 17,
+        "none": 5,
+        "better": 1,
+        "reopen": 3,
+        "unknown": 10,
+        "early_loss": 4
+      },
+      "bounds": [
+        52,
+        62
+      ],
+      "gain_counts": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "outcomes": {
+    "persist": {
+      "n": 415,
+      "points": 396,
+      "shots": 315,
+      "quality_sum": 13065.773213,
+      "targets": 202
+    },
+    "existing": {
+      "n": 33,
+      "points": 24,
+      "shots": 25,
+      "quality_sum": 957.74909,
+      "targets": 14
+    },
+    "other": {
+      "n": 14,
+      "points": 11,
+      "shots": 9,
+      "quality_sum": 308.142813,
+      "targets": 10
+    },
+    "empty": {
+      "n": 67,
+      "points": 44,
+      "shots": 50,
+      "quality_sum": 1999.027771,
+      "targets": 37
+    },
+    "multiple": {
+      "n": 6,
+      "points": 13,
+      "shots": 6,
+      "quality_sum": 284.779495,
+      "targets": 3
+    },
+    "better": {
+      "n": 6,
+      "points": 10,
+      "shots": 6,
+      "quality_sum": 202.865155,
+      "targets": 3
+    },
+    "reopen": {
+      "n": 10,
+      "points": 7,
+      "shots": 7,
+      "quality_sum": 276.055164,
+      "targets": 3
+    }
+  },
+  "queues": {
+    "5": {
+      "games": 7,
+      "means": {
+        "random": 0.8594691229696051,
+        "gap": 1.2857142857142858,
+        "close": 2,
+        "lane": 0.7142857142857143,
+        "pressure": 4,
+        "chain": 0.8571428571428571,
+        "stable": 0.8571428571428571,
+        "sample": 1
+      },
+      "effects": {
+        "chain": {
+          "random": {
+            "delta": -0.0023262658267479896,
+            "wins": 3,
+            "omit": [
+              -0.2844600085439044,
+              0.1320899447707548
+            ]
+          },
+          "gap": {
+            "delta": -0.42857142857142855,
+            "wins": 2,
+            "omit": [
+              -0.6666666666666666,
+              0
+            ]
+          },
+          "close": {
+            "delta": -1.1428571428571428,
+            "wins": 0,
+            "omit": [
+              -1.3333333333333333,
+              -1
+            ]
+          },
+          "lane": {
+            "delta": 0.14285714285714285,
+            "wins": 2,
+            "omit": [
+              -0.16666666666666666,
+              0.3333333333333333
+            ]
+          },
+          "pressure": {
+            "delta": -3.142857142857143,
+            "wins": 0,
+            "omit": [
+              -3.5,
+              -2.8333333333333335
+            ]
+          }
+        },
+        "stable": {
+          "random": {
+            "delta": -0.0023262658267479896,
+            "wins": 3,
+            "omit": [
+              -0.17370964779354364,
+              0.1320899447707548
+            ]
+          },
+          "gap": {
+            "delta": -0.42857142857142855,
+            "wins": 1,
+            "omit": [
+              -0.8333333333333334,
+              0
+            ]
+          },
+          "close": {
+            "delta": -1.1428571428571428,
+            "wins": 0,
+            "omit": [
+              -1.3333333333333333,
+              -1
+            ]
+          },
+          "lane": {
+            "delta": 0.14285714285714285,
+            "wins": 3,
+            "omit": [
+              0,
+              0.3333333333333333
+            ]
+          },
+          "chain": {
+            "delta": 0,
+            "wins": 1,
+            "omit": [
+              -0.16666666666666666,
+              0.16666666666666666
+            ]
+          },
+          "pressure": {
+            "delta": -3.142857142857143,
+            "wins": 0,
+            "omit": [
+              -3.5,
+              -2.8333333333333335
+            ]
+          }
+        }
+      }
+    },
+    "10": {
+      "games": 7,
+      "means": {
+        "random": 1.7189382459392102,
+        "gap": 1.7142857142857142,
+        "close": 3.5714285714285716,
+        "lane": 1,
+        "pressure": 6.571428571428571,
+        "chain": 2.2857142857142856,
+        "stable": 2,
+        "sample": 1.7142857142857142
+      },
+      "effects": {
+        "chain": {
+          "random": {
+            "delta": 0.5667760397750754,
+            "wins": 5,
+            "omit": [
+              0.31924737107957935,
+              0.9308465562081762
+            ]
+          },
+          "gap": {
+            "delta": 0.5714285714285714,
+            "wins": 3,
+            "omit": [
+              0.16666666666666666,
+              0.8333333333333334
+            ]
+          },
+          "close": {
+            "delta": -1.2857142857142858,
+            "wins": 1,
+            "omit": [
+              -1.6666666666666667,
+              -1
+            ]
+          },
+          "lane": {
+            "delta": 1.2857142857142858,
+            "wins": 5,
+            "omit": [
+              1,
+              1.6666666666666667
+            ]
+          },
+          "pressure": {
+            "delta": -4.285714285714286,
+            "wins": 0,
+            "omit": [
+              -4.5,
+              -4
+            ]
+          }
+        },
+        "stable": {
+          "random": {
+            "delta": 0.28106175406078976,
+            "wins": 5,
+            "omit": [
+              -0.23558668375447547,
+              0.597513222874843
+            ]
+          },
+          "gap": {
+            "delta": 0.2857142857142857,
+            "wins": 4,
+            "omit": [
+              0,
+              0.5
+            ]
+          },
+          "close": {
+            "delta": -1.5714285714285714,
+            "wins": 0,
+            "omit": [
+              -1.8333333333333333,
+              -1.3333333333333333
+            ]
+          },
+          "lane": {
+            "delta": 1,
+            "wins": 3,
+            "omit": [
+              0.3333333333333333,
+              1.3333333333333333
+            ]
+          },
+          "chain": {
+            "delta": -0.2857142857142857,
+            "wins": 2,
+            "omit": [
+              -0.6666666666666666,
+              0.16666666666666666
+            ]
+          },
+          "pressure": {
+            "delta": -4.571428571428571,
+            "wins": 0,
+            "omit": [
+              -5,
+              -4.333333333333333
+            ]
+          }
+        }
+      }
+    },
+    "20": {
+      "games": 7,
+      "means": {
+        "random": 3.4378764918784204,
+        "gap": 3.5714285714285716,
+        "close": 4.571428571428571,
+        "lane": 2.857142857142857,
+        "pressure": 8.714285714285714,
+        "chain": 4.142857142857143,
+        "stable": 3.2857142857142856,
+        "sample": 3
+      },
+      "effects": {
+        "chain": {
+          "random": {
+            "delta": 0.7049806509787223,
+            "wins": 5,
+            "omit": [
+              0.38130095555360743,
+              1.0283597790830192
+            ]
+          },
+          "gap": {
+            "delta": 0.5714285714285714,
+            "wins": 3,
+            "omit": [
+              0,
+              1
+            ]
+          },
+          "close": {
+            "delta": -0.42857142857142855,
+            "wins": 2,
+            "omit": [
+              -0.8333333333333334,
+              0
+            ]
+          },
+          "lane": {
+            "delta": 1.2857142857142858,
+            "wins": 4,
+            "omit": [
+              0.8333333333333334,
+              1.6666666666666667
+            ]
+          },
+          "pressure": {
+            "delta": -4.571428571428571,
+            "wins": 0,
+            "omit": [
+              -5.166666666666667,
+              -4
+            ]
+          }
+        },
+        "stable": {
+          "random": {
+            "delta": -0.1521622061641348,
+            "wins": 3,
+            "omit": [
+              -0.6378400341756176,
+              0.36169311241635255
+            ]
+          },
+          "gap": {
+            "delta": -0.2857142857142857,
+            "wins": 3,
+            "omit": [
+              -0.5,
+              0
+            ]
+          },
+          "close": {
+            "delta": -1.2857142857142858,
+            "wins": 2,
+            "omit": [
+              -1.8333333333333333,
+              -0.8333333333333334
+            ]
+          },
+          "lane": {
+            "delta": 0.42857142857142855,
+            "wins": 3,
+            "omit": [
+              0,
+              0.8333333333333334
+            ]
+          },
+          "chain": {
+            "delta": -0.8571428571428571,
+            "wins": 3,
+            "omit": [
+              -1.3333333333333333,
+              -0.3333333333333333
+            ]
+          },
+          "pressure": {
+            "delta": -5.428571428571429,
+            "wins": 0,
+            "omit": [
+              -6,
+              -4.666666666666667
+            ]
+          }
+        }
+      }
+    }
+  },
+  "movement": {
+    "opening": {
+      "total": 915,
+      "handler": 415,
+      "receiver": 398,
+      "screener": 151,
+      "during_drive": 267,
+      "near_offball_screen": 6,
+      "defender": 574,
+      "several_defenders": 102,
+      "neither": 52,
+      "other_move": 273,
+      "retreat": 359,
+      "toward_rim": 50,
+      "approach": 64,
+      "lateral": 256,
+      "stationary": 75
+    },
+    "expiry": {
+      "total": 797,
+      "handler": 363,
+      "receiver": 304,
+      "screener": 75,
+      "during_drive": 261,
+      "defender": 513,
+      "neither": 16,
+      "approach": 227,
+      "retreat": 68,
+      "toward_rim": 117,
+      "other_move": 110,
+      "lateral": 218,
+      "stationary": 77,
+      "near_offball_screen": 6
+    }
+  }
+}

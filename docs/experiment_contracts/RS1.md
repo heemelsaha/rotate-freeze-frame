@@ -1,0 +1,15 @@
+# RS1 · Robustness of the last outlet
+
+Development analysis fixed before running RS1, after LO1. No external registration. No changes to LO1. Use only the seven pinned games. No held-out game acquisition or policy learning.
+
+## Retrospective measurement
+
+Use the LO1 early cohort with enough per-player error information. Keep all clips in each comparison, including negatives. Re-estimate the opening, role and last-outlet event from scratch through frame 25, requiring first confirmation by frame 10. A changed or missing early opening contributes zero to loss support and is separately counted as ineligible. Use the PT1 radius-to-sigma convention. Simulate independent player offsets and AR(1) drift with rho 0.98. Score each clip by mean loss support across 64 draws per family. Use new independent 100 draws per family for evaluation. Never call this a probability of a true missed pass.
+
+Compare with hard LO1, a game-excluded prevalence baseline and halfway shrinkage of the flag to that prevalence. Primary endpoint is average squared error against each simulated repeat loss label. Average games equally. Require improvement over all three baselines in both families, with a majority of games beating the hard label. Test review utility separately. Compare top 10 per game by support versus flag with deterministic key order, also report 5 and 20. Report expected simulated loss hits, original hits, whole-game differences, and repeated selection with a second independent scoring seed. Tied hard flags also receive a tie-averaged comparison. Require a gain over tie-averaged selection in each family at 10 for a repeat-hit claim. Cross-check retention of the same receiver as well as loss anywhere. No threshold optimization.
+
+## Prospective and outcome checks
+
+At original first confirmation, augment the six-input geometry and backup-count model with a continuous measure of backup feasibility and last 80 ms changes in original spare time and lane score. Soft backup uses the largest across other receivers of the minimum over the last three frames of gap surplus / 1 ft, spare time / 0.20 s and lane score surplus / 0.10, clipped to ±3. No future frames or full-clip error estimates. Match the original 664 plays, penalty 10 and whole-game folds. Compare four-class loss, Brier and loss retrieval at 5, 10 and 20 clips. Prefer the expanded model only with lower mean log loss and Brier, at least five log wins and no lower yield at ten per game. Otherwise retain the geometry-plus-count reference.
+
+Use a context ridge benchmark (offence, opponent, period, chance start, clocks, score) for chance points with training-only preprocessing, no retrospective coverage. Compare mean, context, context plus six and context plus expanded. For the 136 fully followed closures tabulate through the same chance end by immediate outlet status. Report shots, threes, quality, turnovers and free throws, and preserve overlapping events. All associations remain exploratory. No counterfactual benefit.

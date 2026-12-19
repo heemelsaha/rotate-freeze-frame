@@ -1,0 +1,17 @@
+# OR2 · Selective measurement and shrinkage
+
+Exploratory plan after seeing OR1, before this comparison. Only the seven studied development games. Preserve OR1 and its 0.60 s endpoint. No new games, tactical labels, policy training or final data.
+
+For each of 427 supported early clips use 50 new simulations per noise family to screen the original interruption call. Preserve the original label only when at least 45 of 50 agree under BOTH offset and drift. Otherwise return review. Never count a withheld call as correct. Compare retained and withheld cases against the original OR1 simulation streams (distinct seeds) at the same fixed opening. Report both classes, coverage, duration error and game variation. Target at least half of each class retained and fewer flips within each retained class under each perturbation. This addresses repeatability only.
+
+For each outcome use nested whole-game validation. Candidate features include handler depth, lateral position, movement over the last 0.20 seconds and distance to the nearest and second defender, alongside context and OR1 current geometry. Compare with and without four OR1 history features. In each outer fold use six inner leave-game-out errors to choose ridge penalty 10, 100 or 1000 and shrinkage toward the training mean (weights 0, .25, .5, .75, 1 on ridge). Use the simplest mixture within one paired standard error of the best, preferring smaller weights then larger penalties. All preprocessing uses the fit games. Clip binary predictions. Report all five outcomes even if the mean wins. Primary points model needs lower equal-game error than the mean and no-history challenger, each in at least five games, with both paired bootstrap upper bounds below zero. Otherwise retain the training mean as default benchmark. Resample seven differences 10000 times for descriptive intervals only. No deployment or independent validation claim.
+
+## Exploratory extension after the primary results
+
+The 90% screen missed its interrupted coverage goal and the points comparison tied the mean. Leave those criteria intact. Give every supported clip a soft score, the simulated interruption fraction under each noise family. Compare Brier error against the original hard label on distinct OR1 draws, both classes separately. This predicts the response to a specified perturbation only.
+
+At 0.20 s after first confirmation among plays with an option still present, forecast an observed interruption in the next ten samples before observation ends. Separate early stops without observed loss from fully observed negatives. They count as zero for the observed-event target. Use leave-one-game-out linear ridge, fixed penalty 10 with training standardization and probabilities clipped to [0,1]. Compare the training mean, confirmed count, count with best two joint eligibility margins, and history adding change in best margin, recent failing run of the strongest active option, mean count and previous interruption. Evaluate equal-game Brier and top ten per game, breaking ties in source order. Inspect paired differences. No replacement of the original five outcomes.
+
+## Diagnostic after seeing the next-event comparison
+
+Add a geometry-plus-failure-run comparator to isolate the detector's built-in memory, and a history variant removing that run. Repeat the complete comparison on resolved cases excluding early stops without observed interruption. This subset conditions on later observation and is a sensitivity check only.

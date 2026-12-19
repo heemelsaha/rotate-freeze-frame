@@ -1,0 +1,22 @@
+{
+  "study": "AW1 exploratory",
+  "base": "5a903ae479fa1f85722f2a10f8a5e17417776b1d plus local changes pinned below",
+  "revision": "4bbed2e35e8fdd2cf083e8c8b280b3e5381a2c66",
+  "split": "v1a non-final plus development pilot",
+  "environment": [
+    "3.12.13",
+    "Darwin",
+    "arm64"
+  ],
+  "command": "python scripts/advantage_study.py --data DATA",
+  "simulation": "none",
+  "seeds": "deterministic",
+  "sha256": {
+    "artifacts/manifests/aw1-inputs.json": "660a0fff420304890e3637e97212fa94da74e97fba8827fa8241b6e19baf2f09",
+    "artifacts/validation/aw1.json": "2b043d03ba7ccc12e082e8be55ddb7dd87b4e6c8b039c294b569e6e7164f8396",
+    "scripts/advantage_study.py": "39c06cbda24d48cac22978c24d781e87db15a3a5bfca7a2acc822372b4572d69",
+    "src/rotate/screens/advantage.py": "bd91e7d739d48bbb8129dfb33f2eb486cccb99489ef36c856a71c5ffefcbca81",
+    "src/rotate/screens/events.py": "d09cabbba7957f38e6440aad693cc59ee535cbaafc06e8088dd8ac9fac3fb9d6",
+    "docs/experiment_contracts/AW1.md": "e652c260a9d7d22410373c3be92259fd703a18047e4656b272bc4858c0c8e4d8"
+  }
+}

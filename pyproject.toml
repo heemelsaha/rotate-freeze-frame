@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rotate-freeze-frame"
-version = "0.3.1rc1"
-description = "The hidden cost of help defence in basketball. Review off-ball spacing and recovery."
+version = "0.12.0rc1"
+description = "The Pass That Never Happened. Review unused passing options."
 requires-python = ">=3.11,<3.15"
 license = "MIT"
 readme = "README.md"
@@ -20,6 +20,14 @@ Documentation = "https://heemelsaha.github.io/rotate-freeze-frame/guide.html"
 Repository = "https://github.com/heemelsaha/rotate-freeze-frame"
 
 [project.scripts]
+rotate-resilience = "rotate.screens.resilience:main"
+rotate-review = "rotate.screens.reliability:main"
+rotate-import = "rotate.screens.transfer:main"
+rotate-outlet = "rotate.screens.outlet:main"
+rotate-decide = "rotate.screens.decision:main"
+rotate-pass = "rotate.screens.unthrown:main"
+rotate-chains = "rotate.screens.chains:main"
+rotate-window = "rotate.screens.advantage:main"
 rotate-batch = "rotate.batch:main"
 rotate-film = "rotate.screens.film:main"
 

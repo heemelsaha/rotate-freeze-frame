@@ -1,0 +1,142 @@
+{
+  "114086": {
+    "10": {
+      "drift": 4.08,
+      "offset": 4.4,
+      "original": 7,
+      "overlap": 10
+    },
+    "20": {
+      "drift": 5.61,
+      "offset": 5.02,
+      "original": 7,
+      "overlap": 17
+    },
+    "5": {
+      "drift": 2.62,
+      "offset": 3.04,
+      "original": 5,
+      "overlap": 5
+    }
+  },
+  "114099": {
+    "10": {
+      "drift": 4.27,
+      "offset": 3.74,
+      "original": 6,
+      "overlap": 9
+    },
+    "20": {
+      "drift": 6.19,
+      "offset": 4.39,
+      "original": 6,
+      "overlap": 19
+    },
+    "5": {
+      "drift": 2.57,
+      "offset": 2.44,
+      "original": 5,
+      "overlap": 5
+    }
+  },
+  "114169": {
+    "10": {
+      "drift": 5.91,
+      "offset": 6.71,
+      "original": 10,
+      "overlap": 9
+    },
+    "20": {
+      "drift": 9.13,
+      "offset": 8.7,
+      "original": 13,
+      "overlap": 18
+    },
+    "5": {
+      "drift": 3.32,
+      "offset": 4.07,
+      "original": 5,
+      "overlap": 4
+    }
+  },
+  "114243": {
+    "10": {
+      "drift": 7.43,
+      "offset": 8.28,
+      "original": 10,
+      "overlap": 10
+    },
+    "20": {
+      "drift": 10.73,
+      "offset": 11.19,
+      "original": 15,
+      "overlap": 19
+    },
+    "5": {
+      "drift": 4.25,
+      "offset": 4.51,
+      "original": 5,
+      "overlap": 5
+    }
+  },
+  "179612": {
+    "10": {
+      "drift": 5.39,
+      "offset": 6.05,
+      "original": 10,
+      "overlap": 10
+    },
+    "20": {
+      "drift": 7.39,
+      "offset": 7.68,
+      "original": 10,
+      "overlap": 20
+    },
+    "5": {
+      "drift": 3.47,
+      "offset": 4.2,
+      "original": 5,
+      "overlap": 5
+    }
+  },
+  "188630": {
+    "10": {
+      "drift": 4.37,
+      "offset": 2.64,
+      "original": 5,
+      "overlap": 9
+    },
+    "20": {
+      "drift": 6.68,
+      "offset": 3.22,
+      "original": 5,
+      "overlap": 20
+    },
+    "5": {
+      "drift": 1.98,
+      "offset": 1.83,
+      "original": 5,
+      "overlap": 5
+    }
+  },
+  "191313": {
+    "10": {
+      "drift": 5.22,
+      "offset": 5.99,
+      "original": 10,
+      "overlap": 10
+    },
+    "20": {
+      "drift": 8.55,
+      "offset": 8.78,
+      "original": 13,
+      "overlap": 19
+    },
+    "5": {
+      "drift": 3.0,
+      "offset": 3.3,
+      "original": 5,
+      "overlap": 3
+    }
+  }
+}

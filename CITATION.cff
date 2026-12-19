@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite this software when using the reviewers or measures."
-title: "ROTATE — The Hidden Cost of Help Defence"
+title: "ROTATE — The Pass That Never Happened"
 type: software
 authors:
   - family-names: Saha
     given-names: Heemel
-version: 0.3.1rc1
+version: 0.12.0rc1
 license: MIT
 repository-code: "https://github.com/heemelsaha/rotate-freeze-frame"
 url: "https://heemelsaha.github.io/rotate-freeze-frame/"
