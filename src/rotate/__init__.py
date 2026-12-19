@@ -1,7 +1,7 @@
-"""ROTATE competition toolkit."""
+"""Second Look competition toolkit."""
 
 
-__version__ = "0.12.0rc1"
+__version__ = "0.12.0rc2"
 
 
 def __getattr__(name: str) -> object:

@@ -3,8 +3,8 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "rotate-freeze-frame"
-version = "0.12.0rc1"
+name = "second-look"
+version = "0.12.0rc2"
 description = "Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen."
 requires-python = ">=3.11,<3.15"
 license = "MIT"
@@ -15,9 +15,9 @@ dependencies = ["numpy>=2.2,<3", "pydantic>=2.10,<3"]
 
 
 [project.urls]
-Homepage = "https://heemelsaha.github.io/rotate-freeze-frame/"
-Documentation = "https://heemelsaha.github.io/rotate-freeze-frame/guide.html"
-Repository = "https://github.com/heemelsaha/rotate-freeze-frame"
+Homepage = "https://heemelsaha.github.io/second-look/"
+Documentation = "https://heemelsaha.github.io/second-look/guide.html"
+Repository = "https://github.com/heemelsaha/second-look"
 
 [project.scripts]
 rotate-resilience = "rotate.screens.resilience:main"
