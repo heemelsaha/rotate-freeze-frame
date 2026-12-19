@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen · ROTATE</title>
+<title>Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen · Second Look</title>
 <meta name="description"
  content="Passing options after a ball screen in 7 Liga ACB games.">
 <style>
@@ -17,7 +17,7 @@ a{color:var(--accent-text);text-underline-offset:3px}
 .band{display:flow-root;background:var(--ink);color:var(--band)}
 .top{border-bottom:1px solid var(--band-rule)}
 .top .wrap{display:flex;align-items:stretch;gap:28px;min-height:56px}
-.mark{align-self:center;color:var(--band);font-size:20px;font-weight:700;line-height:1;letter-spacing:.03em;text-decoration:none;transform:skewX(-9deg);border-bottom:3px solid var(--accent);padding-bottom:4px}
+.mark{align-self:center;color:var(--band);font-size:20px;font-weight:700;line-height:1;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transform:skewX(-9deg);border-bottom:3px solid var(--accent);padding-bottom:4px}
 .menu{display:flex;gap:4px}
 .menu a{display:flex;align-items:center;padding:0 12px;color:var(--band-soft);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
 .menu a:hover{color:var(--band)}.menu a[aria-current]{color:var(--band);box-shadow:inset 0 -2px 0 var(--accent)}
@@ -90,7 +90,7 @@ tr.on>*{background:rgba(255,107,44,.12)}
 @media(max-width:520px){.wrap{padding-left:16px;padding-right:16px}.top .wrap{gap:10px}.mark{font-size:16px}.menu{gap:0}.menu a{padding:0 8px;font-size:13px}h1{font-size:25px}.tiles dd{font-size:21px}.tiles div{padding:13px 14px}.card{padding:16px}th,td{padding:8px 5px}td{font-size:12px}thead th{letter-spacing:0}}
 h1{max-width:24em;line-height:1.2;text-wrap:balance}.context{flex-basis:100%}
 </style></head><body>
-<div class="band"><div class="top"><div class="wrap"><a class="mark" href="index.html">ROTATE</a><nav class="menu" id="menu" aria-label="Pages"><a href="index.html" aria-current=page>Overview</a><a href="decision.html">Pass or hold</a><a href="unthrown.html">Replay</a></nav></div></div>
+<div class="band"><div class="top"><div class="wrap"><a class="mark" href="index.html">Second Look</a><nav class="menu" id="menu" aria-label="Pages"><a href="index.html" aria-current=page>Overview</a><a href="decision.html">Pass or hold</a><a href="unthrown.html">Replay</a></nav></div></div>
 <div class="wrap"><div class="head"><div><h1>Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen</h1>
 <span class="context">7 games · Liga ACB 2025–26</span></div></div>
 <dl class="tiles"><div><dt>Plays with an opening</dt><dd>664<small>of 692 eligible plays</small></dd></div><div><dt>First opening closed</dt><dd>152<small>within 0.60 seconds</small></dd></div><div><dt>No other option</dt><dd>101 of 152<small>when the first one closed</small></dd></div><div><dt>Caught it anyway</dt><dd>46 of 206<small>by the first player to close</small></dd></div><div><dt>Forecast</dt><dd>40 of 70<small>picks where every option closed</small></dd></div></dl></div></div>
@@ -103,7 +103,7 @@ h1{max-width:24em;line-height:1.2;text-wrap:balance}.context{flex-basis:100%}
 are not known.</p>
 </main>
 <footer class="wrap"><span>Heemel Saha</span><span>Data from SkillCorner</span>
-<a href="https://github.com/heemelsaha/rotate-freeze-frame">Code on GitHub</a></footer>
+<a href="https://github.com/heemelsaha/second-look">Code on GitHub</a></footer>
 <script>
 const clips={"5":"<div><p><span>New forecast<\/span><b>25 of 35<\/b><\/p><div class=\"bar\"><i class=hot style=\"width:71.43%\"><\/i><\/div><\/div><div><p><span>Earlier model<\/span><b>18 of 35<\/b><\/p><div class=\"bar\"><i style=\"width:51.43%\"><\/i><\/div><\/div><div><p><span>Random picks<\/span><b>5.3 of 35<\/b><\/p><div class=\"bar\"><i style=\"width:15.14%\"><\/i><\/div><\/div>","10":"<div><p><span>New forecast<\/span><b>40 of 70<\/b><\/p><div class=\"bar\"><i class=hot style=\"width:57.14%\"><\/i><\/div><\/div><div><p><span>Earlier model<\/span><b>33 of 70<\/b><\/p><div class=\"bar\"><i style=\"width:47.14%\"><\/i><\/div><\/div><div><p><span>Random picks<\/span><b>10.6 of 70<\/b><\/p><div class=\"bar\"><i style=\"width:15.14%\"><\/i><\/div><\/div>","20":"<div><p><span>New forecast<\/span><b>58 of 140<\/b><\/p><div class=\"bar\"><i class=hot style=\"width:41.43%\"><\/i><\/div><\/div><div><p><span>Earlier model<\/span><b>48 of 140<\/b><\/p><div class=\"bar\"><i style=\"width:34.29%\"><\/i><\/div><\/div><div><p><span>Random picks<\/span><b>21.1 of 140<\/b><\/p><div class=\"bar\"><i style=\"width:15.07%\"><\/i><\/div><\/div>"};
 const buttons=document.querySelectorAll('[data-clips]');
