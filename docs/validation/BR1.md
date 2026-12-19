@@ -1,6 +1,6 @@
 # First opening, next event
 
-[Interactive estimates](../index.html#forecast) · [Protocol](../experiment_contracts/BR1.md) · [Game results](../../artifacts/validation/br1.json) · [Manifest](../../artifacts/manifests/br1.json)
+[Interactive estimates](../index.html#passing-windows) · [Protocol](../experiment_contracts/BR1.md) · [Game results](../../artifacts/validation/br1.json) · [Manifest](../../artifacts/manifests/br1.json)
 
 ## What is the question?
 
@@ -18,7 +18,7 @@ At 25 Hz follow one original option per play. A change needs three consecutive s
 |---|---:|---:|---:|
 | Still active | 415 | 62.5% | 49.0–73.9% |
 | Expired first | 152 | 22.5% | 15.0–31.8% |
-| Pass to original teammate | 42 | 5.9% | 3.7–8.6% |
+| Pass to original teammate | 42 | 5.9% | 3.8–8.6% |
 | Pass to different teammate | 33 | 5.5% | 3.5–8.1% |
 | Other or unresolved pass | 4 | 0.5% | 0.2–1.1% |
 | Other observed boundary | 18 | 3.0% | 1.6–4.8% |
