@@ -58,6 +58,8 @@ For predicting the first event, regression beat the Bayesian model in all seven 
 
 Pick ten clips using current geometry. Pause when the first teammate opens. Ask the player who they’d pass to, then [replay frame by frame](https://heemelsaha.github.io/second-look/unthrown.html) to see when the lane disappears. A gap tells me where to rewind. It can’t tell me whether the player made the right read.
 
+[Follow-up research](docs/validation/WL1.md) covers 27 sensitivity checks, movement simulations and pass value. Independent validation is pending.
+
 ## Run it
 
 The project uses [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python and every package.
