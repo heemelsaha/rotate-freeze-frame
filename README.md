@@ -1,81 +1,91 @@
 # Second Look · Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen
 
-**When the first passing window closes, is anyone else still open?**
+A ball screen gets a teammate open. The ball handler can throw the pass now or hold the ball and see what else comes. Holding only pays off if something better turns up, so I wanted to know how often it does.
 
-[Track every option](https://heemelsaha.github.io/second-look/#passing-windows). At 0.60 seconds, 25 of 478 plays with a confirmed option had already lost all options and recovered. Opening history failed to improve points prediction. [Reproduce the analysis and try second_look.analyze()](docs/validation/OR1.md).
+I used SkillCorner's tracking data from seven Liga ACB games and followed every teammate after 692 ball screens. I timed how long each passing window stayed open, then asked four questions:
 
-[Forecast the next interruption](https://heemelsaha.github.io/second-look/#interruptions) and [check tracking stability](docs/validation/OR2.md). History improved short-term interruption forecasts in all seven development games. Points prediction tied the training mean.
+1. How long does the first window last?
+2. When it closes, is anyone else open?
+3. How often does a better option replace it?
+4. Can a model say what will happen first in a game it has not seen?
 
-Watch the corner. A shooter has eleven feet of space, but a defender is moving across the passing lane. Would you throw it now or wait for the defence to shift again?
+![One invented play at half speed. A is open from 0.28 to 0.60 seconds, B from 0.72 to 1.56 and C from 1.72 to the end.](docs/figures/replay.svg)
 
-In the [offline exercise](https://heemelsaha.github.io/second-look/decision.html), make your choice before revealing the next frames. Try Cutoff in the [replay](https://heemelsaha.github.io/second-look/unthrown.html). Switch the lane rule at the same instant, then rewind. Orange circles attack and blue squares defend. All four examples use invented positions. The [study](https://heemelsaha.github.io/second-look/) reports aggregate results from seven previously studied SkillCorner Liga ACB games.
+*A is open in the corner until 0.60 seconds. For the next 0.12 seconds nobody is. Then B comes open, and later C. The play is invented, since the tracking data cannot be shared.*
 
-## The last outlet
+You can [make the call yourself](https://heemelsaha.github.io/second-look/decision.html) on four plays, or [step through them](https://heemelsaha.github.io/second-look/unthrown.html) frame by frame.
 
-In [101 of 152 closures](https://heemelsaha.github.io/second-look/#passing-windows) within 0.60 seconds, no teammate had a confirmed window at the instant of expiry. In 51, someone else was available. On 23 of 92 fully followed plays with no immediate option, a window was back by the deadline. A later pause can hide that interruption.
+## What counts as open
 
-Those 92 plays averaged 0.72 points against 0.98 on the 44 with an immediate alternative. The adjusted gap of 0.19 is exploratory. [Methods](docs/validation/LO1.md).
+Every 0.04 seconds I check each teammate against all five defenders. A passing window is open when three things are true:
 
-## Can we trust the flag?
+- The nearest defender is more than six feet away.
+- A direct pass gets there before any defender, given how each one is moving, can reach it.
+- There is still time to catch and shoot before pressure arrives. I allow 0.8 seconds for the release.
 
-The [forecast](https://heemelsaha.github.io/second-look/#forecast) checks how close another teammate is to qualifying and how rapidly the first option changes. At ten picks per game it found 40 losses in 70 clips against 33 for the earlier model. Log loss improved in all seven development folds. Scoring forecasts still lost to the training average.
+A window opens or closes only after three checks in a row agree, so one noisy frame does not count.
 
-Only 56% of early loss flags repeated under simulated offsets. A separate retrospective score estimates how often the flag survives perturbations. Use it to review sensitive plays. It cannot establish player intent. [Tests and reuse](docs/validation/RS1.md).
+The second test changes the answer. In the play called Cutoff, the corner shooter has more than eleven feet of space the whole time, but a defender is stepping into the passing lane. Switch the lane rule in the replay and his window lasts 0.40 seconds longer.
 
-## What happens if the handler waits?
+## What happened to the first window
 
-On 664 plays with a confirmed opening, 415 first openings lasted 0.60 seconds. Another 152 closed first. A pass began on 79 plays and another event ended 18 before we could observe continued waiting. Of the 136 closures with full follow-up, 73 left no confirmed option. Only 20 had a fresh replacement still available. Six offered at least 0.10 seconds more spare time without a worse lane score. These are observed sequences. We cannot infer what a different choice would have produced.
+![Bars for 664 first openings. At 0.60 seconds, 415 were still open, 51 had closed with someone else open, 101 had closed with nobody open and 97 were not known.](docs/figures/openings.svg)
 
-See [waiting, coverage, movement and film selection](docs/validation/WT1.md) for the denominators, uncertainty, shot outcomes and independent review protocol.
+*Each bar is the same 664 plays. "Not known" means a pass or another event ended the wait first.*
 
-## What happens first?
+Of the 692 plays, 664 had an opening. Most were still there 0.60 seconds later. On 152 the window closed first, and on 101 of those nobody else was open when it did.
 
-The [Bayesian analysis](docs/validation/BR1.md) separates a closing window from a pass that ends the decision. Within 0.60 seconds, 79 plays reached a pass first and 18 reached another basketball boundary. The first event was observable on all 664 plays. What would have happened after an earlier pass remains unknown.
+A pass came first on 79 plays. Once the ball leaves the handler's hands, I cannot see how long the window would have lasted. Dropping those plays would bias the answer, and so would calling them closed. A competing-risks model treats a pass as its own way for the wait to end.
 
-The model estimates a 16.1% fresh replacement rate among fully followed expiries, with a 4.8–34.5% range for a comparable game. A five-input regression beat the Bayesian first-event forecast in every held-out game (average log loss 0.9134 versus 0.9685, lower is better). Use the regression for an exploratory forecast and the probability ranges to understand group uncertainty. Neither grades the decision.
+I could follow 136 of the 152 closures for the full 0.60 seconds. By then 73 had no option left and 20 had a new one. Only six of the new ones gave the shooter at least 0.10 seconds more without a worse passing lane.
 
-## What the film can tell us
+## What the models add
 
-Of 1,036 ball screens, 692 first screens qualified. We followed four potential receivers against all five defenders. A window requires space, a feasible direct path and enough estimated time for a catch and release. An advantage chain connects successive openings for different teammates.
+**How often a new option appears.** A Bayesian competing-risks model puts it at 16.1% of closures, with a 95% range of 4.8% to 34.5% for a similar game. Seven games leave a lot of uncertainty.
 
-* **46 of 206** plays with an expired opening and a known subsequent completed pass still went to the first player whose window expired. Thirteen had reopened. In 33 the model still said closed. Another 230 plays with an expiry lacked a known completed destination. A catch alone tells us little about the quality of the next shot.
-* **15 of 161** links changed at both boundaries when we held one defender still. Use these clips to study rotations. The substitution cannot assign responsibility.
-* **0 of 7** games saw lower prediction error when moving-lane chains were added to context, spacing and individual windows. The earlier fixed-lane version improved in six games. Both lost to the training average.
+**What happens first.** I held out one game at a time and predicted it from the other six. A regression with five inputs beat the Bayesian model in all seven (log loss 0.913 against 0.969, lower is better). I use the regression to forecast and the Bayesian model for the range.
 
-Use expiry to choose where to rewind. Check the passing angle, the next receiver and what the defence did. Avoid grading a decision from the flag.
+**Which clips to watch.** With ten clips from each game, ranking by time to pressure found 46 closing windows in 70 clips. Ranking by advantage chains, where one teammate's window leads to another's, found 16.
 
-## Run locally
+**What did not work.** None of my models predicted points better than the average of the other games. I cannot say what a missed pass was worth.
 
-Run from the source folder in a fresh environment with Python 3.11 to 3.14.
+## Using it
+
+An analyst can sort a game's ball screens by time to pressure, pause each clip at the opening and ask the player what they saw. The replay then shows who was open and for how long.
+
+A closed window does not mean the handler was wrong. The model knows where players are and how they are moving. It does not know who can shoot, what the play call was or what a different pass would have led to. I also studied all seven games while building it, so it still needs a test on new ones. It is sensitive to tracking error too. On the 69 plays I flagged early for losing every option, adding simulated error brought the flag back only 56.5% of the time.
+
+## Run it
+
+You need Python 3.11 to 3.14. On Windows, activate with `.venv\Scripts\activate`.
 
 ```sh
+git clone https://github.com/heemelsaha/second-look.git
+cd second-look
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install .
-python scripts/reliability_study.py
+second-look-pass docs/study_b/pass-demo.json review.html --illustrative
+second-look-decide docs/study_b/pass-demo.json pause.html --illustrative --pause 12
 second-look-review docs/study_b/pass-demo.json --forecast expanded
-python -m second_look.screens.outlet docs/study_b/pass-demo.json
-python -m second_look.screens.decision docs/study_b/pass-demo.json pause.html --illustrative --pause 12
-python scripts/wait_study.py
-python scripts/race_study.py --clips docs/study_b/pass-demo.json
-python -m second_look.screens.unthrown docs/study_b/pass-demo.json review.html --illustrative
-python scripts/pass_study.py
 ```
 
-Open pause.html to make a decision and review.html to compare lane rules. For private clips, follow the example schema and omit the illustrative flag. The generated file embeds positions. Keep it private. The study command verifies the saved aggregates. Recompute with authorized local files using `python scripts/wait_study.py --data DATA` and `python scripts/pass_study.py --data DATA`. Rebuild the Bayesian analysis with `python scripts/race_study.py --data DATA`.
+Open `review.html` for the replay and `pause.html` for the pass-or-hold exercise.
 
-Read the [methods, negative results and replication instructions](docs/validation/PT1.md), [protocol and amendments](docs/experiment_contracts/PT1.md) and [fixed-lane comparison](docs/validation/AC1.md). Independent testing on new games remains pending.
+These check the published results without the tracking data:
 
-## Earlier studies
+```sh
+python scripts/wait_study.py
+python scripts/outlet_study.py
+python scripts/race_study.py
+python scripts/pass_study.py
+python scripts/reliability_study.py
+```
 
-The [Advantage Window](docs/validation/AW1.md) tested a single pause on 599 plays.
-Of 1,506 open options, 253 had unknown outcomes. Among resolved options,
-93.1% lasted with a positive forecast versus 45.1% otherwise. Accuracy was
-86.2% versus 84.4% for always predicting persistence. The simple rule won on
-the validation game. The [film benchmark](docs/validation/AW2.md) compared
-five rankings, including pressure alone. These samples stay separate from AC1.
+Add `--data DATA` to rebuild them from the SkillCorner files. The [folder layout](https://github.com/heemelsaha/second-look/blob/main/docs/reproduction.md) is documented.
 
-The separate [help-defence study](docs/validation/seven.md) observed gap
-growth on 205/371 helper matchups versus 197/742 others. Of 205 flags, 141
-had no sustained return. Its assignment rules do not define chains.
+For your own tracking, `second-look-import` turns a CSV in feet or metres into a clip that every command can read. The [format](docs/validation/RS1.md#use-with-local-clips) and the [Python functions](docs/validation/OR1.md) are short. Pages you make contain your player positions, so keep them private.
 
-Tracking © SkillCorner. Competition data excluded. [MIT licence](LICENSE.md).
-AI assisted with implementation, testing and drafting.
+The full methods are in [windows](docs/validation/PT1.md), [waiting](docs/validation/WT1.md), [other options](docs/validation/LO1.md), [models](docs/validation/BR1.md) and [tracking error](docs/validation/RS1.md). An [earlier study](docs/validation/seven.md) covers help defence.
+
+Tracking data © SkillCorner, not included here. Code under the [MIT licence](LICENSE.md). AI assisted with implementation, testing and drafting.
