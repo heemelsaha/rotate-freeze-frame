@@ -184,7 +184,7 @@ Only the first 76 frames are used. The offline page contains positions.
 
 ```sh
 python -m pip install .
-python -m rotate.screens.chains docs/study_b/chain-demo.json review.html --illustrative
+python -m second_look.screens.chains docs/study_b/chain-demo.json review.html --illustrative
 python scripts/chain_study.py
 ```
 

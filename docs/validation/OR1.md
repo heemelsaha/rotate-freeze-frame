@@ -56,10 +56,10 @@ After installing the package, run the following on the invented Relay clip.
 ```python
 import json
 from pathlib import Path
-import rotate
+import second_look
 
 clip = json.loads(Path("docs/study_b/pass-demo.json").read_text())[0]
-play = rotate.analyze(clip)
+play = second_look.analyze(clip)
 print(play.forecast())  # Only the prefix through first confirmation
 print(play.passing_windows())
 print(play.last_outlet())
@@ -70,7 +70,7 @@ print(play.movement_checks())
 Only forecast uses the opening prefix alone. Passing windows require at least eight pre-release samples. Movement checks return None when the first expiry does not leave the offence empty. The illustrative Relay gap lasts 0.12 seconds.
 
 ```sh
-rotate-resilience docs/study_b/pass-demo.json --frames 15
+second-look-resilience docs/study_b/pass-demo.json --frames 15
 python scripts/resilience_study.py
 node scripts/check_resilience.cjs
 ```

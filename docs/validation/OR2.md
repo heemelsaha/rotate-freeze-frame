@@ -58,10 +58,10 @@ Install the private toolkit and run from its root. Relay uses invented positions
 import json
 from pathlib import Path
 import numpy as np
-import rotate
+import second_look
 
 clip = json.loads(Path("docs/study_b/pass-demo.json").read_text())[0]
-play = rotate.analyze(clip)
+play = second_look.analyze(clip)
 print(play.next_interruption())
 radii = np.full((len(clip["frames"]), 10), 0.5)
 print(play.interruption_stability(radii))

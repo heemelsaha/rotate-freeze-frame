@@ -1,3 +1,7 @@
+## 0.12.0rc3
+
+Import the package as `second_look`. Commands now start with `second-look-`.
+
 ## 0.12.0rc2
 
 Renamed the project Second Look and added the competing-risks result to the Overview.
