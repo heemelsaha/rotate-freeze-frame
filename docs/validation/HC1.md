@@ -33,8 +33,7 @@ This is a within-game description. The two comparison observations share each pl
 The largest inward movement may mechanically select an outward gap. The attacker
 can move too. We cannot separate those effects, infer tactical switches, establish
 who was responsible, or infer shot value. The unobserved alternative without help
-is unknown. This game informed development. No population inference or independent
-human validation is claimed.
+is unknown. This game informed development. No population inference is claimed.
 
 ## Following the gap
 

@@ -160,8 +160,7 @@ braking, changing direction or being screened. Race and Brake are invented
 examples with identical histories and different endings.
 
 The endpoint is geometric. A closeout can still leave a clean shot, and a
-lasting gap can hide a blocked passing lane. Coach usefulness, scoring impact,
-independent human agreement and performance in fresh games remain open.
-A future replication should lock the current rules, compare pressure and
-distance on new whole games, and have blinded reviewers assess the same clips
-for actionable closeouts before seeing the rankings.
+lasting gap can hide a blocked passing lane. Coach usefulness, scoring impact
+and performance in fresh games remain open.
+A future replication should lock the current rules and compare pressure and
+distance on new whole games.
