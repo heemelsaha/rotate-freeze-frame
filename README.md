@@ -2,7 +2,7 @@
 
 A ball screen gets a teammate open. The ball handler can throw the pass now or hold the ball and see what else comes. Holding only pays off if something better turns up, so I wanted to know how often it does.
 
-**[Watch the video](https://youtu.be/iuQ_VWE-7aU)**
+**[Watch the video](https://youtu.be/bK1Tc5x0Kwc)**
 
 I used SkillCorner's tracking data from seven Liga ACB games and followed every teammate after 692 ball screens. I timed how long each passing window stayed open, then asked four questions:
 
