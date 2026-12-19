@@ -45,7 +45,9 @@ def test_links_menu_and_wording(page):
     assert "\u2014" not in html.split("const data=")[0]
 
 
-def test_overview_titles_are_plain():
+def test_overview_titles_are_plain(site):
+    assert f"<h1>{site.TITLE}</h1>" in (ROOT / "docs/index.html").read_text()
+    assert site.TITLE in (ROOT / "README.md").read_text().splitlines()[0]
     assert "?" not in visible("index.html")
 
 

@@ -1,4 +1,4 @@
-# ROTATE · The Pass That Never Happened
+# ROTATE · Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen
 
 **When the first passing window closes, is anyone else still open?**
 
