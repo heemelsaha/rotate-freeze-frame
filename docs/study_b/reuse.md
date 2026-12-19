@@ -40,10 +40,10 @@ The function measures one screen. It cannot estimate the association with shooti
 
 ## Earlier single-pair example
 
-From the repository root, run the example with Python 3.12 and uv. It uses invented positions and requires no tracking download.
+From the repository root, run the example after installing the package. It uses invented positions and requires no tracking download.
 
 ```sh
-uv run --locked --extra analysis python scripts/example_offball.py
+python scripts/example_offball.py
 ```
 
 The [example](../../scripts/example_offball.py) prints `6.6 7.2` feet. The defender closed 6.6 feet on the screener’s final spot. The attacker gained 7.2 feet relative to the defender’s original spot.

@@ -1,3 +1,7 @@
+## 0.12.0rc4
+
+Commands now explain mistakes in one line. Positions in metres that are labelled as feet are refused. Pages made outside the site folder link to the public site.
+
 ## 0.12.0rc3
 
 Import the package as `second_look`. Commands now start with `second-look-`.

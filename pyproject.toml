@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "second-look"
-version = "0.12.0rc3"
+version = "0.12.0rc4"
 description = "Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen."
 requires-python = ">=3.11,<3.15"
 license = "MIT"
@@ -20,16 +20,16 @@ Documentation = "https://heemelsaha.github.io/second-look/guide.html"
 Repository = "https://github.com/heemelsaha/second-look"
 
 [project.scripts]
-second-look-resilience = "second_look.screens.resilience:main"
-second-look-review = "second_look.screens.reliability:main"
-second-look-import = "second_look.screens.transfer:main"
-second-look-outlet = "second_look.screens.outlet:main"
-second-look-decide = "second_look.screens.decision:main"
-second-look-pass = "second_look.screens.unthrown:main"
-second-look-chains = "second_look.screens.chains:main"
-second-look-window = "second_look.screens.advantage:main"
-second-look-batch = "second_look.batch:main"
-second-look-film = "second_look.screens.film:main"
+second-look-resilience = "second_look.commands:resilience"
+second-look-review = "second_look.commands:review"
+second-look-import = "second_look.commands:import_clip"
+second-look-outlet = "second_look.commands:outlet"
+second-look-decide = "second_look.commands:decide"
+second-look-pass = "second_look.commands:replay"
+second-look-chains = "second_look.commands:chains"
+second-look-window = "second_look.commands:window"
+second-look-batch = "second_look.commands:batch"
+second-look-film = "second_look.commands:film"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rotate", "src/second_look"]
