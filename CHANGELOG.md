@@ -1,3 +1,7 @@
+## 0.12.0rc5
+
+New README with two figures drawn from the demo play and the saved results. The licence names Second Look.
+
 ## 0.12.0rc4
 
 Commands now explain mistakes in one line. Positions in metres that are labelled as feet are refused. Pages made outside the site folder link to the public site.
