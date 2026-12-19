@@ -112,6 +112,25 @@ def facts():
     )
 
 
+def first_events():
+    """First event within 0.60 seconds of an opening: label, plays, estimate and 95% range."""
+    labels = (
+        "Still open",
+        "Opening closed",
+        "Pass to that player",
+        "Pass to another player",
+        "Other pass",
+        "Other event",
+    )
+    group = saved("br1")["groups"]["all"]
+    at = 2  # rows are 0.20, 0.40, 0.60, 0.80 and 1.00 seconds
+    counts = [round(v * group["n"]) for v in group["incidence"][at]]
+    if sum(counts) != group["n"]:
+        raise ValueError("First events do not add up")
+    low, high = (bound[at] for bound in group["bounds"])
+    return list(zip(labels, counts, group["mean"][at], low, high, strict=True))
+
+
 def stack(horizons, n):
     kinds = (
         ("active", "kept", "Still open"),
@@ -157,6 +176,20 @@ def overview():
                 stack(f["horizons"], f["openings"]),
                 f"{f['openings']} plays, time since the opening",
                 "Not known means a pass or the end of tracking came first.",
+                wide=True,
+            ),
+            card(
+                "First event after an opening",
+                table(
+                    ["Within 0.60 seconds", "Plays", "Estimate", "95% range"],
+                    [
+                        [label, count, f"{mean:.1%}", f"{100 * low:.1f}–{high:.1%}"]
+                        for label, count, mean, low, high in first_events()
+                    ],
+                ),
+                f"{f['openings']} plays, Bayesian competing-risks model",
+                "A regression on spacing and timing forecast these events better "
+                "in all seven games.",
                 wide=True,
             ),
             card(

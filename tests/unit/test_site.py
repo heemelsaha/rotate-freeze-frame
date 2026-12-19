@@ -30,6 +30,11 @@ def test_overview_is_generated_from_saved_results(site):
     assert (f["same"], f["known"], f["reopened"], f["unknown"]) == (46, 206, 13, 230)
     assert f["clips"]["10"] == {"total": 70, "new": 40, "old": 33, "random": 10.6}
     assert (f["event"]["events"], f["event"]["n"]) == (74, 609)
+    events = site.first_events()
+    assert [e[1] for e in events] == [415, 152, 42, 33, 4, 18]
+    assert events[0][1] == at["active"] and events[1][1] == at["lost"] + at["covered"]
+    assert sum(e[1] for e in events[2:]) == at["stopped"]
+    assert all(low < mean < high for _, _, mean, low, high in events)
     for m in f["models"].values():
         assert min(m["metrics"], key=m["metrics"].get) == "average"
 
