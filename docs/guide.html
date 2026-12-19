@@ -13,7 +13,7 @@ h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.045em;line-height:1.03}h2{lin
 <p>Open the <a href="help.html">help reviewer</a> and select <strong>No sustained return</strong>. Follow attacker C as defender c helps. Who is closest to C a second later?</p>
 <p>Switch back to All screens. Compare Early and Late. The original defender makes the same move in both. Another defender arrives sooner in Early. Check the passing lane, the game plan and which other attacker that rotation leaves free before recommending a change.</p>
 <p>Across seven games, 141 of 205 flagged gaps had no sustained return by two seconds. Use that filter to prioritize replay. The examples here are invented. A gap cannot establish a mistake or the value of a shot.</p></section>
-<section><h2>02 &nbsp; Install and reproduce a review</h2><p>From a local copy of the <a href="https://github.com/heemelsaha/second-look">repository</a> in a Python 3.12 virtual environment, run the following.</p>
+<section><h2>02 &nbsp; Install and reproduce a review</h2><p>From a local copy of the <a href="https://github.com/heemelsaha/second-look">repository</a>, run the following.</p>
 <pre tabindex="0">uv sync
 uv run python -m second_look.screens.exposure docs/study_b/help-demo.json review.html --illustrative
 uv run second-look-batch docs/study_b/help-demo.json
