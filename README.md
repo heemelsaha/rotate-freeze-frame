@@ -2,7 +2,7 @@
 
 **[Watch the video](https://youtu.be/bK1Tc5x0Kwc)** · [Try the pass-or-hold exercise](https://heemelsaha.github.io/second-look/decision.html) · [Explore the results](docs/validation/OR1.md)
 
-Pause the video at frame 18 of the opening play. B is open on the wing. Easy pass, right?
+Pause the video at frame 18 of the opening play. A is open on the wing. Easy pass, right?
 
 Now rewind three frames. For 0.12 seconds, **nobody was open**. Watch only the first opening and the final freeze frame and you’d miss the gap.
 
