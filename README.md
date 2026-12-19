@@ -60,9 +60,11 @@ Pick ten clips using current geometry. Pause when the first teammate opens. Ask 
 
 [Follow-up research](docs/validation/WL1.md) covers 27 sensitivity checks, movement simulations and pass value. Independent validation is pending.
 
+[Python API and tutorials](docs/api.md) · [Experiment protocol](docs/validation/Efficiency.md)
+
 ## Run it
 
-The project uses [uv](https://docs.astral.sh/uv/getting-started/installation/), which installs Python and every package.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first.
 
 ```sh
 git clone https://github.com/heemelsaha/second-look.git

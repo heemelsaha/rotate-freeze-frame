@@ -1,7 +1,7 @@
 """Second Look competition toolkit."""
 
 
-__version__ = "0.12.0rc5"
+__version__ = "0.13.0rc1"
 
 
 def __getattr__(name: str) -> object:

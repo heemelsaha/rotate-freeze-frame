@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Second Look · Timed review</title>
+<style>
+body{background:#f7f4e9;color:#172824;max-width:740px;margin:2em auto;padding:0 15px;font:17px/1.45 system-ui}
+h1{font:38px Georgia}canvas{display:block;max-width:100%;margin:auto;background:#fffdf8}
+button{background:#196756;color:white;font:inherit;border:none;border-radius:5px;padding:9px 16px;margin:4px}
+button:disabled{opacity:.5}input[type=range]{width:58%}#count{font:700 16px monospace;color:#a73c17}#cue{min-height:24px}
+</style><body>
+<h1>Timed review</h1><p id="count"></p>
+<p>Orange attacks left. H has the ball. Did all four direct catch-and-shoot options disappear at any point? Give a first impression, then check your answer. Use the same criteria throughout. A switch of receiver alone is not a gap.</p>
+<p id="status"></p><button id="start">Start clip</button>
+<section hidden id="stage">
+<canvas width="460" height="490" id="court"></canvas>
+<button id="play">Replay</button><input id="frame" type="range" min="0" max="15" value="0"><span id="stamp"></span>
+<p id="cue"></p>
+<button data-vote="Y">Yes</button><button data-vote="N">No</button><button data-vote="?">Unsure</button>
+</section>
+<footer><button id="save">Save progress</button> Resume <input type="file" id="resume"></footer>
+<script>
+const trials=/*TRIALS*/[],reader=/*READER*/'',el=k=>document.getElementById(k);
+let responses=[],start,first,timer,active=false,played=false;
+const ctx=el('court').getContext('2d'),slider=el('frame'),buttons=document.querySelectorAll('[data-vote]');
+function show(){
+ const n=responses.length;el('count').textContent=reader+' · '+n+' / '+trials.length+' completed';
+ el('start').hidden=n===trials.length;
+ el('status').textContent=n===trials.length?'Finished. Save your responses.':n===trials.length/2?'End of block one. Save your progress and take a break.':'Ready for the next clip.';
+ el('stage').hidden=true;el('save').disabled=false;el('resume').disabled=false;active=false;
+}
+function draw(){
+ const t=+slider.value,a=trials[responses.length];el('stamp').textContent=t+' / 15';
+ ctx.clearRect(0,0,460,490);ctx.strokeStyle='#c4bdac';ctx.strokeRect(18,18,423,454);
+ ctx.strokeRect(18,171,175,148);ctx.beginPath();ctx.arc(65,245,7,0,7);ctx.stroke();
+ a.x[t].forEach(([x,y],i)=>{const u=18+(46+x)*9.2,v=245+y*9.2;
+ ctx.beginPath();ctx.fillStyle=i<5?'#b13e19':'#205777';ctx.arc(u,v,11,0,7);ctx.fill();
+ ctx.fillStyle='white';ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillText('HSABChsabc'[i],u,v+5)});
+ el('cue').textContent=first&&a.counts?'Model counts by frame   '+a.counts.join(' · '):'';
+}
+function replay(){
+ clearInterval(timer);slider.value=0;draw();slider.disabled=true;el('play').disabled=true;
+ timer=setInterval(()=>{slider.value++;draw();if(+slider.value===15){clearInterval(timer);played=true;slider.disabled=false;el('play').disabled=false;buttons.forEach(b=>b.disabled=false)}},80)
+}
+slider.oninput=draw;el('play').onclick=replay;
+el('start').onclick=()=>{
+ active=true;first=null;start=performance.now();played=false;buttons.forEach(b=>b.disabled=true);
+ el('stage').hidden=false;el('start').hidden=true;el('save').disabled=true;el('resume').disabled=true;
+ el('status').textContent='First impression';replay()
+};
+buttons.forEach(b=>b.onclick=()=>{
+ if(!active||!played)return;
+ const a=trials[responses.length],elapsed=performance.now()-start;
+ if(!first){first={initial:b.dataset.vote,initial_ms:elapsed};played=false;buttons.forEach(v=>v.disabled=true);
+ el('status').textContent=a.counts?'Final answer · 0 means no model option. Use your own judgement.':'Final answer · check the replay.';replay();return}
+ clearInterval(timer);responses.push({...first,id:a.id,aid:!!a.counts,final:b.dataset.vote,total_ms:elapsed});show()
+});
+el('save').onclick=()=>{const a=document.createElement('a');a.download=reader+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({reader,responses})]));a.click()};
+el('resume').onchange=async e=>{const d=JSON.parse(await e.target.files[0].text());
+ if(d.reader!==reader||!Array.isArray(d.responses)||d.responses.length<responses.length||d.responses.some((a,i)=>a.id!==trials[i]?.id))return alert('Wrong file');
+ responses=d.responses;show()};
+show();
+</script></body></html>
