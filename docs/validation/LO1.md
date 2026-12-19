@@ -54,13 +54,13 @@ A separate post hoc sensitivity varies one assumption at a time. Of 101 losses, 
 From an extracted installation run the following commands.
 
 ```sh
-python -m pip install .
-python -m second_look.screens.outlet docs/study_b/pass-demo.json --frames 15
-python scripts/outlet_study.py
+uv sync
+uv run python -m second_look.screens.outlet docs/study_b/pass-demo.json --frames 15
+uv run python scripts/outlet_study.py
 node scripts/check_outlet.cjs
 ```
 
-The CLI accepts a JSON list of consecutive 25 Hz half-court clips in centre-origin feet using the sample's ten roles. Cut at the first pass or other end of eligibility. If pass_frames is supplied the first pass frame is excluded. Quality arrays are validated for shape but do not filter frames. Screen clips for tracking quality first. Frame indices start at zero. Missing observations are null and observed empty sets are empty lists. Each variant recomputes all windows. Run `python scripts/outlet_study.py --data DATA` with authorized local inputs to compare every saved aggregate after rounding to eight decimal places. Other commands verify saved evidence or use invented examples. All results are exploratory.
+The CLI accepts a JSON list of consecutive 25 Hz half-court clips in centre-origin feet using the sample's ten roles. Cut at the first pass or other end of eligibility. If pass_frames is supplied the first pass frame is excluded. Quality arrays are validated for shape but do not filter frames. Screen clips for tracking quality first. Frame indices start at zero. Missing observations are null and observed empty sets are empty lists. Each variant recomputes all windows. Run `uv run python scripts/outlet_study.py --data DATA` with authorized local inputs to compare every saved aggregate after rounding to eight decimal places. Other commands verify saved evidence or use invented examples. All results are exploratory.
 
 ## Follow-up film budget comparison
 
@@ -72,4 +72,4 @@ Added after seeing LO1. Rank the same 664 openings at their first confirmation f
 | 10 | 70 | 10.6 | 23 | 23 | 30 | 33 | 33 |
 | 20 | 140 | 21.1 | 30 | 34 | 44 | 48 | 48 |
 
-At ten per game the geometry-plus-count model found ten more losses than pressure and three more than geometry. It retrieved 33 of the 101 losses. A count-first heuristic alone retrieved only 23. These are search results on known games. They establish neither decision quality nor points gained. The clip CLI reports measured events and rule variants, without trained probability weights. Use `python scripts/outlet_budget.py` to check the [aggregate rankings](../../artifacts/validation/outlet-budget.json), or add `--data DATA` for a full rebuild.
+At ten per game the geometry-plus-count model found ten more losses than pressure and three more than geometry. It retrieved 33 of the 101 losses. A count-first heuristic alone retrieved only 23. These are search results on known games. They establish neither decision quality nor points gained. The clip CLI reports measured events and rule variants, without trained probability weights. Use `uv run python scripts/outlet_budget.py` to check the [aggregate rankings](../../artifacts/validation/outlet-budget.json), or add `--data DATA` for a full rebuild.

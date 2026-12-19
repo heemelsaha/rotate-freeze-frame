@@ -51,7 +51,7 @@ History increased error by 0.01444 and lost in five games. A descriptive 10,000-
 
 ## Reproduce from the toolkit root
 
-After installing the package, run the following on the invented Relay clip.
+After `uv sync`, run the following on the invented Relay clip.
 
 ```python
 import json
@@ -70,8 +70,8 @@ print(play.movement_checks())
 Only forecast uses the opening prefix alone. Passing windows require at least eight pre-release samples. Movement checks return None when the first expiry does not leave the offence empty. The illustrative Relay gap lasts 0.12 seconds.
 
 ```sh
-second-look-resilience docs/study_b/pass-demo.json --frames 15
-python scripts/resilience_study.py
+uv run second-look-resilience docs/study_b/pass-demo.json --frames 15
+uv run python scripts/resilience_study.py
 node scripts/check_resilience.cjs
 ```
 

@@ -183,9 +183,9 @@ Optional pass_frames are zero-based and excluded from the first pass onward.
 Only the first 76 frames are used. The offline page contains positions.
 
 ```sh
-python -m pip install .
-python -m second_look.screens.chains docs/study_b/chain-demo.json review.html --illustrative
-python scripts/chain_study.py
+uv sync
+uv run python -m second_look.screens.chains docs/study_b/chain-demo.json review.html --illustrative
+uv run python scripts/chain_study.py
 ```
 
 Choose a new output filename each time. Remove the illustrative flag for

@@ -25,10 +25,8 @@ jobs:
           enable-cache: false
       - name: Install isolated wheel and exercise both reviewers
         run: |
-          uv venv --python "${{ matrix.python }}"
+          uv sync --locked --no-editable --python "${{ matrix.python }}"
           source .venv/bin/activate
-          uv build --wheel
-          uv pip install dist/*.whl pytest
           python -m pytest -q -o pythonpath=
           python scripts/audit.py
           python scripts/advantage_study.py

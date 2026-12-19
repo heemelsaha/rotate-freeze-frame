@@ -137,12 +137,12 @@ measure how an unattempted pass would travel or how a defender would respond.
 
 ## Reproduce and use
 
-After installing the package from the repository root, run the following.
+After `uv sync` from the repository root, run the following.
 
 ```sh
-python scripts/window_benchmark.py
-python -m second_look.screens.priority docs/study_b/window-demo.json --method pressure --budget 2
-python -m second_look.screens.advantage docs/study_b/window-demo.json review.html --illustrative
+uv run python scripts/window_benchmark.py
+uv run python -m second_look.screens.priority docs/study_b/window-demo.json --method pressure --budget 2
+uv run python -m second_look.screens.advantage docs/study_b/window-demo.json review.html --illustrative
 ```
 
 The first command verifies file digests, reconciles counts with AW1 and

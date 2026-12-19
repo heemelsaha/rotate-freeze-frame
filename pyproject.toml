@@ -19,6 +19,9 @@ Homepage = "https://heemelsaha.github.io/second-look/"
 Documentation = "https://heemelsaha.github.io/second-look/guide.html"
 Repository = "https://github.com/heemelsaha/second-look"
 
+[dependency-groups]
+dev = ["Pillow>=13,<14", "pytest>=8.3,<10"]
+
 [project.scripts]
 second-look-resilience = "second_look.commands:resilience"
 second-look-review = "second_look.commands:review"

@@ -95,13 +95,13 @@ Of receiver-sensitive openings, 50 involved moving at least half a foot closer t
 Run the following commands in a clean source folder. DATA is the authorized seven-game directory from PT1. PRIVATE must be a new folder outside published paths.
 
 ```sh
-python -m pip install .
-python scripts/wait_study.py
-python -m second_look.screens.decision docs/study_b/pass-demo.json pause.html --illustrative --pause 12
-python scripts/wait_study.py --data DATA --private PRIVATE
+uv sync
+uv run python scripts/wait_study.py
+uv run python -m second_look.screens.decision docs/study_b/pass-demo.json pause.html --illustrative --pause 12
+uv run python scripts/wait_study.py --data DATA --private PRIVATE
 ```
 
-The default study command checks the saved report and pinned files. The data command verifies inputs and recomputes all fields. Remove the private flag to skip packet generation. To select your own fastest-pressure pauses, run `python -m second_look.screens.decision clips.json queue.html --budget 10`. Use the example schema with ten roles, 25 Hz consecutive left-half coordinates in feet, at least 26 pre-pass samples per clip, and optional target S, A, B or C for a known terminating completion. Use `--method close` for nearest-gap closing speed. The teaching mode reveals the same observed continuation regardless of choice. Its 50-draw display tests three-sample eligibility at the pause with 0.5 ft standard deviation per axis, separate from the study's player-specific errors.
+The default study command checks the saved report and pinned files. The data command verifies inputs and recomputes all fields. Remove the private flag to skip packet generation. To select your own fastest-pressure pauses, run `uv run python -m second_look.screens.decision clips.json queue.html --budget 10`. Use the example schema with ten roles, 25 Hz consecutive left-half coordinates in feet, at least 26 pre-pass samples per clip, and optional target S, A, B or C for a known terminating completion. Use `--method close` for nearest-gap closing speed. The teaching mode reveals the same observed continuation regardless of choice. Its 50-draw display tests three-sample eligibility at the pause with 0.5 ft standard deviation per axis, separate from the study's player-specific errors.
 
 ### Run a review with your own staff
 
@@ -109,5 +109,5 @@ The original five ranked queues plus the seeded random queue yield 254 distinct 
 
 1. Have two separate basketball reviewers independently assess the same anonymized prefixes without outcomes or model overlays. Record eligibility and prior exposure separately. Exclude previously assisted raters for affected material.
 2. For each pause choose the pass, hold or unsure. Separately mark whether each receiver could take a direct pass and release a shot before pressure. Use Unsure when ambiguous. Mark Yes for discussion if a staff discussion of the passing decision would be useful, No otherwise, or Unsure. Save each complete first-response file separately before closing. The page locks selections in memory. Reloading resets the page, so a custodian must preserve original responses.
-3. After both sets are locked, run `python scripts/review_wait.py PRIVATE/GAME/key.json one.json two.json --independent` for each game. Attest only after checking independence. Archive all games, uncertain votes and overlapping membership. Compare raw agreement, Cohen's kappa and both-Yes yields per ten. A constant rating has undefined kappa. Do not treat matching the observed pass as correctness.
+3. After both sets are locked, run `uv run python scripts/review_wait.py PRIVATE/GAME/key.json one.json two.json --independent` for each game. Attest only after checking independence. Archive all games, uncertain votes and overlapping membership. Compare raw agreement, Cohen's kappa and both-Yes yields per ten. A constant rating has undefined kappa. Do not treat matching the observed pass as correctness.
 4. Only then inspect debrief.html. These ratings assess reviewer preference and discussion value. The withheld model flags are compared only against definite matching receiver judgements. Report disagreements and uncertainty separately. The four ratings per play are dependent and the queue is selected. Unseen-game validation and elapsed review time remain separate questions.

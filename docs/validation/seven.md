@@ -45,11 +45,11 @@ With [the offline folder layout](../guide.html) and authorized local files, run
 from the repository root with the package installed. Set DATA to the parent folder.
 
 ```sh
-python scripts/review_games.py "$DATA/114086" "$DATA/114099" "$DATA/114169" "$DATA/179612" "$DATA/191313" "$DATA/188630" "$DATA/114243" > review.json
-python scripts/audit.py review.json
+uv run python scripts/review_games.py "$DATA/114086" "$DATA/114099" "$DATA/114169" "$DATA/179612" "$DATA/191313" "$DATA/188630" "$DATA/114243" > review.json
+uv run python scripts/audit.py review.json
 ```
 
-Run `python scripts/audit.py` alone to verify the published arithmetic.
+Run `uv run python scripts/audit.py` alone to verify the published arithmetic.
 In [the aggregate file](../../seven-games.json), each setting gives the movement
 cutoff, gap cutoff (feet) and selection frame at 25 Hz. Its four counts are
 selected screens, helper flags, other flags and helper flags without sustained return.

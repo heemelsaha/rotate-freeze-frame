@@ -19,8 +19,8 @@ The film room does not collect responses or replace the independent review.
 From the repository root, with Python 3.12, choose a new output directory.
 
 ```sh
-python -m pip install .
-python -m second_look.screens.film docs/study_b/film-demo.json artifacts/local/first-review
+uv sync
+uv run python -m second_look.screens.film docs/study_b/film-demo.json artifacts/local/first-review
 ```
 
 The command needs only the core install. Open `review.html` locally. The page makes no
