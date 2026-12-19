@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "second-look"
-version = "0.12.0rc5"
+version = "0.13.0rc1"
 description = "Competing-Risks Modeling of How Fast Passing Windows Close After a Ball Screen."
 requires-python = ">=3.11,<3.15"
 license = "MIT"
@@ -16,7 +16,7 @@ dependencies = ["numpy>=2.2,<3", "pydantic>=2.10,<3"]
 
 [project.urls]
 Homepage = "https://heemelsaha.github.io/second-look/"
-Documentation = "https://heemelsaha.github.io/second-look/guide.html"
+Documentation = "https://github.com/heemelsaha/second-look/blob/main/docs/api.md"
 Repository = "https://github.com/heemelsaha/second-look"
 
 [dependency-groups]
@@ -39,3 +39,19 @@ packages = ["src/rotate", "src/second_look"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/rotate",
+  "/src/second_look",
+  "/README.md",
+  "/LICENSE.md",
+  "/THIRD_PARTY_NOTICES.md",
+  "/CHANGELOG.md",
+  "/CITATION.cff",
+  "/docs/api.md",
+  "/docs/study_b/pass-demo.json",
+  "/artifacts/validation/wl1.json",
+  "/examples",
+]
+exclude = ["**/__pycache__/**", "**/*.pyc", "**/.ipynb_checkpoints/**"]

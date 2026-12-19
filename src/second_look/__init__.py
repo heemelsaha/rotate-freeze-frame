@@ -42,7 +42,7 @@ class _Finder(MetaPathFinder):
     def find_spec(self, name: str, path: object = None, target: object = None) -> ModuleSpec | None:
         if not name.startswith(__name__ + "."):
             return None
-        if name == __name__ + ".commands":
+        if name in {__name__ + ".commands", __name__ + ".tracking"}:
             return None
         real = importlib.util.find_spec("rotate" + name[len(__name__) :])
         if real is None:

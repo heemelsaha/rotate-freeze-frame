@@ -2,6 +2,8 @@
 
 19 December 2026 · Exploratory development work on the original seven games. This follow-up preserves the original submission results and default models. [Download the aggregate results](../../artifacts/validation/wl1.json).
 
+[Open the sensitivity explorer](../sensitivity.html) · [Reader study protocol](Efficiency.md)
+
 ## What I would use for film review
 
 Start with current spacing and passing lanes to select ten plays per game. Add recent movement when estimating interruption risk. Check how long the gap lasts and replay uncertain cases before drawing a tactical conclusion. The most important new finding is that **the confirmation rule changes how often we find a hidden gap**.
@@ -88,3 +90,13 @@ uv run --locked pytest -q tests/unit/test_window_lab.py
 ```
 
 The local receipt under artifacts/local/window-lab records source and output hashes, the base commit, environment and commands. To check existing results, run just the last two commands. Intervals use 10,000 paired resamples of seven held-game errors. They are descriptive. Training folds overlap, and the analysis explored multiple variants after seeing results. Independent reviewers, an independent custodian and a new-game replication remain outstanding.
+
+### Custodian command
+
+Use a fresh directory and the exact code and lockfile used to create the frozen fit. Code or dependency changes can invalidate an earlier fingerprint. Preserve any existing freeze on its original revision. Before opening new games, register the printed model digest and a separate digest of the pins mapping with an independent custodian. Use window_freeze.digest for both canonical digests. Do not derive expected digests from the files being tested at scoring time.
+
+```sh
+uv run --locked python scripts/external_check.py --frozen frozen.json --lock MODEL_DIGEST --panel panel.json --pins pins.json --pin-lock PINS_DIGEST
+```
+
+Only run on separately authorized inputs. No external test has been conducted.

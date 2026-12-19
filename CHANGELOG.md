@@ -1,4 +1,11 @@
-## Unreleased
+## 0.13.0rc1
+
+Added Kloppy and long-format tracking import, three executable notebooks,
+interactive sensitivity comparisons and a counterbalanced reader study.
+The frozen forecasts and original conference results are unchanged.
+Independent validation and the timed study are pending.
+
+## 0.12.0rc5 updates
 
 The README links the video, and its first figure is now a real play from the SkillCorner data.
 
